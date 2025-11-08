@@ -1,0 +1,300 @@
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown } from "lucide-react";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@/components/ui/button";
+import logoImage from "@/assets/vision-minds-logo-new.png";
+import { useMusic } from "@/contexts/MusicContext";
+
+import gsap from "gsap";
+
+export const Navigation = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [showVolumeControl, setShowVolumeControl] = useState(false);
+  const location = useLocation();
+  const music = useMusic();
+
+  const isActive = (path: string) => location.pathname === path;
+
+  const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "Technology", path: "/products" },
+    { name: "About", path: "/about" },
+    { name: "Impact", path: "/impact" },
+    { name: "Space", path: "/space" },
+    { name: "Contact", path: "/contact" },
+    { name: "Minds", path: "/minds" },
+  ];
+
+  useEffect(() => {
+    // GSAP animation for nav on scroll
+    const nav = document.querySelector('nav');
+    let lastScroll = 0;
+    
+    const handleScroll = () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll <= 0) {
+        gsap.to(nav, { y: 0, duration: 0.3, ease: "power2.out" });
+      } else if (currentScroll > lastScroll && currentScroll > 100) {
+        gsap.to(nav, { y: -100, duration: 0.3, ease: "power2.out" });
+      } else {
+        gsap.to(nav, { y: 0, duration: 0.3, ease: "power2.out" });
+      }
+      lastScroll = currentScroll;
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <>
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/30">
+        <div className="container mx-auto max-w-7xl px-4 md:px-6">
+          <div className="flex items-center justify-between h-14 md:h-16">
+            {/* Logo */}
+            <Link to="/" className="flex items-center group">
+              <img 
+                src={logoImage}
+                alt="Vision Minds Logo"
+                className="h-16 md:h-20 w-auto transition-transform group-hover:scale-105 duration-300 object-contain" 
+              />
+            </Link>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center space-x-1">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  to={link.path}
+                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                    isActive(link.path) 
+                      ? "text-primary bg-primary/5" 
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </div>
+
+            {/* Music Control & CTA Button - Desktop */}
+            <div className="hidden lg:flex items-center gap-3">
+              {music && (
+                <div className="relative">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowVolumeControl(!showVolumeControl)}
+                    className="rounded-full"
+                  >
+                    {music.isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                  </Button>
+                  
+                  {showVolumeControl && (
+                    <motion.div
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      className="absolute right-0 top-full mt-2 bg-background/95 backdrop-blur-md border border-border/50 rounded-lg p-3 shadow-lg z-50 min-w-[120px]"
+                    >
+                      <div className="flex flex-col gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={music.togglePlay}
+                          className="w-full justify-start text-xs"
+                        >
+                          {music.isPlaying ? 'Pause' : 'Play'}
+                        </Button>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={music.decreaseVolume}
+                            className="p-1 h-auto"
+                          >
+                            <ChevronDown className="w-3 h-3" />
+                          </Button>
+                          <span className="text-xs text-muted-foreground flex-1 text-center">
+                            {Math.round(music.volume * 100)}%
+                          </span>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={music.increaseVolume}
+                            className="p-1 h-auto"
+                          >
+                            <ChevronUp className="w-3 h-3" />
+                          </Button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </div>
+              )}
+              
+              <Button 
+                asChild 
+                size="default"
+                className="rounded-full bg-primary hover:bg-primary/90 font-medium px-6"
+              >
+                <Link to="/contact">Get Started</Link>
+              </Button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              className="lg:hidden p-2 hover:bg-muted rounded-md transition-colors"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X className="w-5 h-5 text-foreground" /> : <Menu className="w-5 h-5 text-foreground" />}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Menu - Enhanced Design */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 bg-gradient-to-br from-background via-background to-background/95 z-50 lg:hidden backdrop-blur-xl"
+          >
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent" />
+            
+            <div className="relative flex flex-col h-full p-6">
+              {/* Header with Logo and Close */}
+              <div className="flex items-center justify-between mb-12">
+                <motion.img 
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  src={logoImage}
+                  alt="Vision Minds Logo"
+                  className="h-16 w-auto object-contain" 
+                />
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="w-12 h-12 flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors border border-border/30"
+                  aria-label="Close menu"
+                >
+                  <X className="h-6 w-6" />
+                </button>
+              </div>
+
+              {/* Menu Items */}
+              <nav className="flex-1 flex flex-col justify-center space-y-6">
+                {navLinks.map((link, index) => (
+                  <motion.div
+                    key={link.path}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.08 }}
+                  >
+                    <Link
+                      to={link.path}
+                      className={`group relative text-3xl font-bold transition-colors block py-2 ${
+                        isActive(link.path)
+                          ? "text-primary"
+                          : "text-foreground hover:text-primary"
+                      }`}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <span className="relative z-10">{link.name}</span>
+                      {isActive(link.path) && (
+                        <motion.div
+                          layoutId="mobile-active-link"
+                          className="absolute left-0 top-0 -z-0 w-full h-full bg-primary/5 rounded-lg -mx-4 px-4"
+                          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                        />
+                      )}
+                    </Link>
+                  </motion.div>
+                ))}
+                
+                {/* Music Controls - Mobile */}
+                {music && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: navLinks.length * 0.08 }}
+                    className="pt-6 pb-4"
+                  >
+                    <div className="p-4 rounded-xl border border-border/50 bg-muted/30 backdrop-blur-sm">
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-sm font-medium text-muted-foreground">Background Music</span>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={music.togglePlay}
+                          className="h-8 w-8 p-0"
+                        >
+                          {music.isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                        </Button>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={music.decreaseVolume}
+                          className="h-8 w-8 p-0"
+                        >
+                          <ChevronDown className="w-3 h-3" />
+                        </Button>
+                        <div className="flex-1 text-center">
+                          <span className="text-sm font-medium text-foreground">
+                            {Math.round(music.volume * 100)}%
+                          </span>
+                        </div>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={music.increaseVolume}
+                          className="h-8 w-8 p-0"
+                        >
+                          <ChevronUp className="w-3 h-3" />
+                        </Button>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+                
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: (navLinks.length + 1) * 0.08 }}
+                  className="pt-4"
+                >
+                  <Link
+                    to="/contact"
+                    className="inline-block w-full text-center px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-all hover:scale-105 text-lg shadow-lg shadow-primary/20"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Get Started
+                  </Link>
+                </motion.div>
+              </nav>
+
+              {/* Footer Links */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.6 }}
+                className="flex gap-6 justify-center text-sm text-muted-foreground pt-6 border-t border-border/30"
+              >
+                <a href="#" className="hover:text-foreground transition-colors">Privacy</a>
+                <span className="text-border">•</span>
+                <a href="#" className="hover:text-foreground transition-colors">Terms</a>
+                <span className="text-border">•</span>
+                <a href="#" className="hover:text-foreground transition-colors">Contact</a>
+              </motion.div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
