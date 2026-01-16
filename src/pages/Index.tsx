@@ -21,10 +21,11 @@ const Index = () => {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-30"
+          className="w-full h-full object-cover opacity-40"
         >
           <source src="/hero-main-video.mp4" type="video/mp4" />
         </video>
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/80" />
       </div>
 
       {/* Hero Section */}
@@ -213,17 +214,18 @@ const Index = () => {
       </section>
 
       {/* Technology Capabilities */}
-      <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
-        <div className="absolute inset-0">
+      <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20">
+        <div className="absolute inset-0 z-0">
           <video 
             autoPlay 
             loop 
             muted 
             playsInline
-            className="w-full h-full object-cover opacity-10"
+            className="w-full h-full object-cover opacity-20"
           >
             <source src="/hero-tech-video.mp4" type="video/mp4" />
           </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background/80" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
