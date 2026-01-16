@@ -21,16 +21,16 @@ const Index = () => {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-40"
+          className="w-full h-full object-cover opacity-60"
         >
           <source src="/hero-main-video.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/50 to-background/80" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/50" />
       </div>
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-background/60 backdrop-blur-sm z-10" />
+        <div className="absolute inset-0 bg-background/40 z-10" />
 
         <div className="container mx-auto px-4 relative z-20">
           <div className="max-w-6xl mx-auto text-center space-y-12">
@@ -221,11 +221,11 @@ const Index = () => {
             loop 
             muted 
             playsInline
-            className="w-full h-full object-cover opacity-20"
+            className="w-full h-full object-cover opacity-40"
           >
             <source src="/hero-tech-video.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background/50" />
         </div>
 
         <div className="container mx-auto px-4 relative z-10">
