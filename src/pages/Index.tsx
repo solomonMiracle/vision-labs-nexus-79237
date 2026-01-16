@@ -7,6 +7,7 @@ import { ArrowRight, Brain, Lightbulb, Users, Target, Shield, Zap } from "lucide
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FeaturesSectionWithHoverEffects } from "@/components/ui/feature-section-with-hover-effects";
+import heroLogo from "@/assets/vision-minds-hero-logo.png";
 
 const Index = () => {
   return (
@@ -39,9 +40,11 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <Badge variant="outline" className="px-4 py-2 text-sm border-primary/50 font-display mb-4">
-                Product-Led Technology Company
-              </Badge>
+              <img
+                src={heroLogo}
+                alt="VisionMinds"
+                className="mx-auto object-contain w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 mb-6"
+              />
               
               <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
                 <span className="block bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_auto]">
