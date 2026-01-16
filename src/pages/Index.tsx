@@ -43,7 +43,7 @@ const Index = () => {
               <img
                 src={heroLogo}
                 alt="VisionMinds"
-                className="mx-auto object-contain w-48 h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 mb-6"
+                className="mx-auto object-contain w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 mb-4"
               />
               
               <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
