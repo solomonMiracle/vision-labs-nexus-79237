@@ -3,17 +3,15 @@ import { Footer } from "@/components/ui/footer-section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AnimatedCarousel } from "@/components/ui/logo-carousel";
-import { ArrowRight, Sparkles, Brain, Network, Cpu, Shield } from "lucide-react";
+import { ArrowRight, Brain, Lightbulb, Users, Target, Shield, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FeaturesSectionWithHoverEffects } from "@/components/ui/feature-section-with-hover-effects";
-import { MusicProvider } from "@/contexts/MusicContext";
 
 const Index = () => {
   return (
-    <MusicProvider musicSrc="/minds-bg-music.mp3">
-      <div className="min-h-screen bg-background">
-        <Navigation />
+    <div className="min-h-screen bg-background">
+      <Navigation />
       
       {/* Video Background */}
       <div className="fixed inset-0 z-0">
@@ -28,7 +26,7 @@ const Index = () => {
         </video>
       </div>
 
-      {/* Hero Section - Minimal & Bold */}
+      {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
         <div className="absolute inset-0 bg-background/60 backdrop-blur-sm z-10" />
 
@@ -41,24 +39,49 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
+              <Badge variant="outline" className="px-4 py-2 text-sm border-primary/50 font-display mb-4">
+                Product-Led Technology Company
+              </Badge>
+              
               <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
                 <span className="block bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_auto]">
-                  What We Build
+                  Building Intelligent Systems
+                </span>
+                <span className="block text-foreground mt-2">
+                  That Reason, Adapt & Deliver
                 </span>
               </h1>
               
               <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light">
-                Cutting-edge solutions across AI, Blockchain, and IoT for Africa and global markets
+                We design and develop modern digital systems powered by agentic artificial intelligence—enabling technology to operate autonomously within clearly defined goals and governance frameworks across the UK, US, and Pan-African markets.
               </p>
             </motion.div>
 
+            {/* CTA Buttons */}
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <Button asChild size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-6 rounded-full shadow-glow group">
+                <Link to="/contact" className="flex items-center gap-2">
+                  Start a Conversation
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Link>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto px-10 py-6 rounded-full border-2 border-primary/50 hover:border-primary">
+                <Link to="/about">Learn About Us</Link>
+              </Button>
+            </motion.div>
+
             {/* Category tabs */}
-            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 lg:gap-12 pt-16">
+            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 lg:gap-12 pt-12">
               {[
-                { icon: Brain, label: "AI Solutions", href: "/products" },
-                { icon: Network, label: "Blockchain", href: "/products" },
-                { icon: Cpu, label: "IoT Systems", href: "/products" },
-                { icon: Sparkles, label: "Innovation", href: "/about" }
+                { icon: Brain, label: "Agentic AI Systems", href: "/products" },
+                { icon: Lightbulb, label: "Product Development", href: "/products" },
+                { icon: Users, label: "Consulting & Training", href: "/about" },
+                { icon: Target, label: "Strategic Advisory", href: "/contact" }
               ].map((item, index) => (
                 <Link
                   key={index}
@@ -74,11 +97,65 @@ const Index = () => {
             </div>
 
             {/* Scroll indicator */}
-            <div className="pt-20">
+            <div className="pt-16">
               <div className="inline-flex flex-col items-center gap-2 opacity-60">
                 <span className="text-xs text-muted-foreground uppercase tracking-widest">Explore</span>
                 <div className="w-px h-12 bg-gradient-to-b from-primary/50 to-transparent animate-pulse" />
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* What We Do Section */}
+      <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16 space-y-4">
+              <Badge variant="outline" className="px-4 py-2 text-sm border-primary/50 font-display">
+                What We Do
+              </Badge>
+              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
+                <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
+                  Intelligent Solutions
+                </span>
+              </h2>
+              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
+                We combine advanced software engineering, applied AI, and responsible system design to create solutions that are practical, secure, and built for long-term impact.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                {
+                  icon: Zap,
+                  title: "Product Development",
+                  description: "We design and build technology-focused applications with a strong emphasis on AI-enabled and agentic systems that scale and integrate seamlessly."
+                },
+                {
+                  icon: Brain,
+                  title: "Agentic AI Systems",
+                  description: "We embed agentic AI into products to enable systems that analyse information, make decisions, and take action autonomously—while remaining aligned with human oversight."
+                },
+                {
+                  icon: Users,
+                  title: "Consulting & Training",
+                  description: "We support organisations through technology strategy, system architecture, and technical training to bridge the gap between innovation and implementation."
+                }
+              ].map((service, index) => (
+                <motion.div
+                  key={index}
+                  className="glass-card p-8 rounded-2xl border border-border/30 hover:border-primary/50 transition-all duration-300 group"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                >
+                  <service.icon className="w-12 h-12 text-primary mb-6 group-hover:scale-110 transition-transform" />
+                  <h3 className="font-display text-xl font-bold text-foreground mb-4">{service.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
@@ -109,21 +186,21 @@ const Index = () => {
         padding="py-16 lg:py-24"
       />
 
-      {/* R&D Focus Section */}
+      {/* Focus Areas Section */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16 space-y-4">
               <Badge variant="outline" className="px-4 py-2 text-sm border-primary/50 font-display">
-                Research & Development
+                Focus Areas
               </Badge>
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
                 <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Our First R&D Project
+                  Transforming Critical Sectors
                 </span>
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-                Pioneering intelligent systems that transform how Africa learns, heals, and grows
+                Delivering intelligent technologies that support economic growth, institutional efficiency, and societal resilience
               </p>
             </div>
 
@@ -132,7 +209,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Technology Stack */}
+      {/* Technology Capabilities */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
         <div className="absolute inset-0">
           <video 
@@ -150,9 +227,9 @@ const Index = () => {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16 space-y-4">
               <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-foreground">Powered by</span>{" "}
+                <span className="text-foreground">Built on</span>{" "}
                 <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Leading Technology
+                  Modern Technology
                 </span>
               </h2>
             </div>
@@ -160,28 +237,28 @@ const Index = () => {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
                 {
-                  title: "Neural Networks",
-                  description: "Deep learning models that adapt to user behavior",
-                  stat: "99.2%",
-                  label: "Accuracy"
+                  title: "Agentic Intelligence",
+                  description: "AI systems that reason, adapt, and operate autonomously",
+                  stat: "Autonomous",
+                  label: "Decision Making"
                 },
                 {
-                  title: "Distributed Ledger",
-                  description: "Blockchain infrastructure for data integrity",
-                  stat: "100%",
-                  label: "Secure"
+                  title: "Secure by Design",
+                  description: "Data sovereignty and governance at every layer",
+                  stat: "Enterprise",
+                  label: "Grade Security"
                 },
                 {
-                  title: "Edge Computing",
-                  description: "Low-latency processing at the network edge",
-                  stat: "<50ms",
-                  label: "Response"
+                  title: "Scalable Systems",
+                  description: "Architecture built for growth across regions",
+                  stat: "Global",
+                  label: "Reach"
                 },
                 {
-                  title: "Cloud Native",
-                  description: "Scalable microservices architecture",
-                  stat: "24/7",
-                  label: "Uptime"
+                  title: "Responsible AI",
+                  description: "Aligned with ethical standards and regulations",
+                  stat: "Compliant",
+                  label: "Governance"
                 }
               ].map((tech, index) => (
                 <div
@@ -189,7 +266,7 @@ const Index = () => {
                   className="glass-card p-6 rounded-2xl border border-border/30 hover:border-primary/50 transition-all duration-300 space-y-4 group"
                 >
                   <div className="flex items-baseline gap-2">
-                    <div className="font-display text-3xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                    <div className="font-display text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
                       {tech.stat}
                     </div>
                     <div className="text-xs text-muted-foreground uppercase tracking-wider">{tech.label}</div>
@@ -203,33 +280,31 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Impact Vision */}
+      {/* Our Aim Section */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <div className="space-y-6">
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
                 <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Shaping Tomorrow
+                  Our Aim
                 </span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                Our research doesn't just solve today's problems—it anticipates tomorrow's challenges. 
-                We're building intelligent systems that grow with their users, adapt to changing needs, 
-                and scale across continents.
+                To embed agentic artificial intelligence into critical sectors, creating systems that can reason, adapt, and act responsibly within complex environments. We believe the future of technology lies in intelligent systems that work alongside humans, augmenting decision-making rather than replacing it.
               </p>
             </div>
 
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12">
               {[
-                { value: "10+", label: "AI Models" },
-                { value: "25+", label: "Research Papers" },
-                { value: "5+", label: "Countries" },
-                { value: "100K+", label: "Users Impacted" }
+                { value: "UK", label: "Headquarters" },
+                { value: "US", label: "Operations" },
+                { value: "Africa", label: "Markets" },
+                { value: "Global", label: "Impact" }
               ].map((stat, index) => (
                 <div key={index} className="space-y-2">
-                  <div className="font-display text-4xl md:text-5xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
+                  <div className="font-display text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
                     {stat.value}
                   </div>
                   <div className="text-sm text-muted-foreground uppercase tracking-wider">{stat.label}</div>
@@ -254,8 +329,7 @@ const Index = () => {
       </section>
 
       <Footer />
-      </div>
-    </MusicProvider>
+    </div>
   );
 };
 
