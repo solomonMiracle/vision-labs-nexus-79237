@@ -33,16 +33,16 @@ const Products = () => {
           <div className="max-w-4xl mx-auto text-center space-y-4 md:space-y-6">
             <Badge variant="secondary" className="px-3 md:px-4 py-1.5 text-xs md:text-sm bg-primary/10 text-primary border-primary/20 font-display">
               <Brain className="w-3 h-3 md:w-4 md:h-4 mr-2 inline" />
-              Our Technology
+              Products & Platforms
             </Badge>
             <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold px-4">
-              The{" "}
+              Proprietary{" "}
               <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                Agentic Platform
+                Software & Platforms
               </span>
             </h1>
             <p className="text-sm md:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-4 font-light">
-              Meet the next-generation intelligent system that learns, adapts, and assists in real-time
+              Scalable digital products built through internal R&D and designed for enterprise deployment
             </p>
           </div>
         </div>
@@ -54,17 +54,20 @@ const Products = () => {
           <div className="max-w-4xl mx-auto mb-12 md:mb-16">
             <div className="glass-card p-6 md:p-10">
               <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6">
-                Your Smart Digital Companion
+                In-House Innovation & Development
               </h2>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
+                Vizion Minds Technology Group develops proprietary software products and digital platforms through dedicated internal R&D. Our product portfolio addresses real-world challenges in critical sectors, bringing scalable technology solutions to market.
+              </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4 md:mb-6">
-                Our flagship agentic AI-powered platform serves as an intelligent digital companion designed to revolutionize how you interact with technology. Built on cutting-edge AI, blockchain, and cloud infrastructure.
+                Our platforms integrate applied AI capabilities, secure cloud infrastructure, and modern software architecture. Products are designed to meet enterprise-grade standards while remaining accessible to organisations across the United Kingdom and Nigeria.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button size="lg" asChild className="w-full sm:w-auto bg-primary hover:bg-primary/90 rounded-full">
-                  <Link to="/contact">Request Demo</Link>
+                  <Link to="/contact">Discuss Partnership</Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild className="w-full sm:w-auto rounded-full">
-                  <Link to="/about">Learn More</Link>
+                  <Link to="/about">About Our Group</Link>
                 </Button>
               </div>
             </div>
@@ -73,33 +76,33 @@ const Products = () => {
           {/* Platform Capabilities with Feature Component */}
           <div className="mb-12 md:mb-16">
             <Feature 
-              badge="Platform"
-              title="Platform Capabilities"
-              description="Comprehensive intelligent system powered by cutting-edge AI, blockchain, and cloud infrastructure"
+              badge="Capabilities"
+              title="Product Development Focus"
+              description="Our internal R&D produces scalable digital products with enterprise-grade architecture"
               features={[
                 {
-                  title: "Conversational AI",
-                  description: "Natural language processing powered by advanced LLMs for intelligent interactions"
+                  title: "Applied AI Integration",
+                  description: "Intelligent automation and decision support capabilities embedded into platform architecture"
                 },
                 {
-                  title: "Data Visualization",
-                  description: "Dynamic dashboards with real-time updates and comprehensive analytics"
+                  title: "Secure Cloud Infrastructure",
+                  description: "Enterprise-grade hosting with data sovereignty and compliance considerations"
                 },
                 {
-                  title: "Blockchain Trust",
-                  description: "Decentralized verification ensuring transparency and security"
+                  title: "Modular Architecture",
+                  description: "Flexible system design enabling rapid customisation and integration"
                 },
                 {
-                  title: "Learning Algorithms",
-                  description: "Self-improving AI that adapts to your patterns and preferences"
+                  title: "Analytics & Insights",
+                  description: "Data visualisation and reporting capabilities for informed decision-making"
                 },
                 {
-                  title: "Real-Time Processing",
-                  description: "Lightning-fast response times for instant decision-making"
+                  title: "Cross-Sector Application",
+                  description: "Products designed for deployment across agriculture, healthcare, and finance"
                 },
                 {
-                  title: "Cross-Sector Integration",
-                  description: "Unified intelligence across education, healthcare, and finance"
+                  title: "API-First Design",
+                  description: "Interoperability with existing enterprise systems and third-party services"
                 }
               ]}
             />
@@ -108,13 +111,13 @@ const Products = () => {
           {/* CTA Section */}
           <div className="glass-card p-8 md:p-12 text-center">
             <h2 className="font-display text-2xl md:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 px-4">
-              Ready to Experience the Future?
+              Partner With Us
             </h2>
             <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto mb-6 md:mb-8 px-4">
-              Join the waitlist for early access to our agentic AI platform.
+              Explore how our products and platforms can support your organisation's technology objectives.
             </p>
             <Button size="lg" asChild className="bg-primary hover:bg-primary/90 rounded-full">
-              <Link to="/contact">Request Early Access</Link>
+              <Link to="/contact">Get in Touch</Link>
             </Button>
           </div>
         </div>

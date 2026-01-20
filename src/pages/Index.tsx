@@ -43,21 +43,21 @@ const Index = () => {
             >
               <img
                 src={heroLogo}
-                alt="VisionMinds"
+                alt="Vizion Minds Technology Group"
                 className="mx-auto object-contain w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 mb-4"
               />
               
               <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
                 <span className="block bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_auto]">
-                  Building Intelligent Systems
+                  Product-Led Technology
                 </span>
                 <span className="block text-foreground mt-2">
-                  That Reason, Adapt & Deliver
+                  Consulting & Innovation
                 </span>
               </h1>
               
               <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light">
-                We design and develop modern digital systems powered by agentic artificial intelligence—enabling technology to operate autonomously within clearly defined goals and governance frameworks across the UK, US, and Pan-African markets.
+                A global technology consultancy building intelligent software, platforms, and applied AI systems. Operating across the United Kingdom and Nigeria, we combine strategic advisory with in-house product development to deliver scalable solutions for businesses, institutions, and emerging markets.
               </p>
             </motion.div>
 
@@ -82,9 +82,9 @@ const Index = () => {
             {/* Category tabs */}
             <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 lg:gap-12 pt-12">
               {[
-                { icon: Brain, label: "Agentic AI Systems", href: "/products" },
-                { icon: Lightbulb, label: "Product Development", href: "/products" },
-                { icon: Users, label: "Consulting & Training", href: "/about" },
+                { icon: Lightbulb, label: "Software Products", href: "/products" },
+                { icon: Brain, label: "Applied AI Systems", href: "/products" },
+                { icon: Users, label: "Technology Consulting", href: "/about" },
                 { icon: Target, label: "Strategic Advisory", href: "/contact" }
               ].map((item, index) => (
                 <Link
@@ -133,18 +133,18 @@ const Index = () => {
               {[
                 {
                   icon: Zap,
-                  title: "Product Development",
-                  description: "We design and build technology-focused applications with a strong emphasis on AI-enabled and agentic systems that scale and integrate seamlessly."
+                  title: "In-House Products",
+                  description: "We design, build, and operate proprietary software platforms and digital products, bringing scalable technology solutions to market across critical sectors."
                 },
                 {
                   icon: Brain,
-                  title: "Agentic AI Systems",
-                  description: "We embed agentic AI into products to enable systems that analyse information, make decisions, and take action autonomously—while remaining aligned with human oversight."
+                  title: "Applied AI Systems",
+                  description: "We develop intelligent systems that integrate applied AI capabilities, enabling automation, decision support, and operational efficiency for businesses and institutions."
                 },
                 {
                   icon: Users,
-                  title: "Consulting & Training",
-                  description: "We support organisations through technology strategy, system architecture, and technical training to bridge the gap between innovation and implementation."
+                  title: "Technology Consulting",
+                  description: "We advise organisations on technology strategy, system architecture, and digital transformation, helping bridge the gap between innovation and practical implementation."
                 }
               ].map((service, index) => (
                 <motion.div
@@ -303,10 +303,10 @@ const Index = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12">
               {[
-                { value: "UK", label: "Headquarters" },
-                { value: "US", label: "Operations" },
-                { value: "Africa", label: "Markets" },
-                { value: "Global", label: "Impact" }
+                { value: "UK", label: "Vizionminds LTD" },
+                { value: "Nigeria", label: "Vision Labs LTD" },
+                { value: "Global", label: "Reach" },
+                { value: "Products", label: "& Consulting" }
               ].map((stat, index) => (
                 <div key={index} className="space-y-2">
                   <div className="font-display text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
