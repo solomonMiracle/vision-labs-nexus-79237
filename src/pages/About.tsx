@@ -28,22 +28,25 @@ const About = () => {
         <AboutSection1 />
       </section>
 
-      {/* About VisionMinds Section */}
+      {/* About Vizion Minds Technology Group Section */}
       <section className="py-8 md:py-12 relative">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="glass-card p-6 md:p-10 mb-12 md:mb-16">
               <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
-                About VisionMinds
+                About Vizion Minds Technology Group
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                VisionMinds is a product-led technology company dedicated to building intelligent, scalable applications that address complex challenges across critical sectors. We design and develop modern digital systems powered by agentic artificial intelligence, enabling technology to reason, adapt, and operate autonomously within clearly defined goals and governance frameworks.
+                Vizion Minds Technology Group is a product-led technology consultancy operating across the United Kingdom and Nigeria. We design, build, and operate in-house software products, platforms, and applied AI systems for businesses, institutions, and emerging markets.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Our approach combines advanced software engineering, applied AI, and responsible system design to create solutions that are practical, secure, and built for long-term impact. We operate across the UK, United States, and Pan-African markets, delivering technologies that support economic growth, institutional efficiency, and societal resilience.
+                The group operates through two registered entities: <strong>Vizionminds LTD</strong> (United Kingdom) and <strong>Vision Labs LTD</strong> (Nigeria). This dual-company structure enables us to deliver technology solutions with both global standards and deep regional expertise.
+              </p>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
+                We balance advisory services with owned technology products. Our consulting practice supports clients through technology strategy, system architecture, and digital transformation. Simultaneously, our innovation and product development teams build proprietary platforms that address real-world challenges in critical sectors.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                In addition to product development, VisionMinds provides technology consulting, training, and development services, helping organisations and individuals adopt emerging technologies, build internal capability, and deploy intelligent systems effectively.
+                This product-led model allows us to bring practical, market-tested solutions to our consulting engagements, while our advisory work informs the direction of our internal R&D.
               </p>
             </div>
           </div>
@@ -57,20 +60,20 @@ const About = () => {
               {[
                 {
                   icon: Cpu,
-                  title: "Product Development",
-                  description: "We design and build technology-focused applications with a strong emphasis on AI-enabled and agentic systems. Our products are developed to scale, integrate seamlessly into real-world environments, and deliver measurable outcomes.",
+                  title: "In-House Products & Platforms",
+                  description: "We design, build, and operate proprietary software products and digital platforms. Our products address real-world challenges in critical sectors and are developed to scale globally while remaining adaptable to local requirements.",
                   gradient: "from-blue-500 to-cyan-500"
                 },
                 {
                   icon: Brain,
-                  title: "Agentic AI Systems",
-                  description: "We embed agentic AI into products to enable systems that can analyse information, make decisions, and take action autonomously—while remaining aligned with human oversight, ethical standards, and regulatory requirements.",
+                  title: "Applied AI & Intelligent Systems",
+                  description: "We develop intelligent systems that leverage applied AI capabilities for automation, decision support, and operational efficiency. Our approach prioritises practical outcomes, responsible deployment, and alignment with regulatory requirements.",
                   gradient: "from-purple-500 to-pink-500"
                 },
                 {
                   icon: GraduationCap,
-                  title: "Technology Consulting & Training",
-                  description: "We support organisations through technology strategy, system architecture, software development, and technical training. Our goal is to bridge the gap between innovation and implementation, ensuring advanced technologies deliver real value.",
+                  title: "Technology Consulting & Advisory",
+                  description: "We advise organisations on technology strategy, system architecture, and digital transformation. Our consulting practice bridges the gap between innovation and implementation, ensuring technology investments deliver measurable value.",
                   gradient: "from-yellow-500 to-orange-500"
                 }
               ].map((item, index) => (
@@ -162,13 +165,13 @@ const About = () => {
           <div className="max-w-4xl mx-auto mb-12 md:mb-16">
             <div className="glass-card p-6 md:p-10 border-2 border-primary/20">
               <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
-                Our Aim
+                Our Vision
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Our aim is to embed agentic artificial intelligence into critical sectors, creating systems that can reason, adapt, and act responsibly within complex environments. We believe the future of technology lies in intelligent systems that work alongside humans, augmenting decision-making rather than replacing it.
+                We aim to be a trusted partner for organisations seeking to adopt intelligent technologies responsibly. Our vision is to build software products and consulting capabilities that create lasting value—supporting economic growth, institutional efficiency, and societal resilience.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                At VisionMinds, we focus on building technologies that deliver measurable economic value, respect data sovereignty, and contribute meaningfully to sustainable development across regions and industries.
+                At Vizion Minds Technology Group, we balance commercial innovation with responsible technology development, ensuring our products and services meet the highest standards expected by enterprise clients, partners, and regulators.
               </p>
             </div>
           </div>
@@ -216,14 +219,20 @@ const About = () => {
             </div>
           </div>
 
-          {/* Leadership Section - Text Only */}
+          {/* Founder Section */}
           <div className="max-w-4xl mx-auto">
             <div className="glass-card p-6 md:p-10 border-2 border-primary/10">
               <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
-                Our Leadership
+                Leadership
               </h2>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed text-center max-w-3xl mx-auto">
-                VisionMinds brings together expertise in advanced software engineering, applied AI, and responsible system design. Our leadership team is committed to creating technologies that are not just innovative, but also practical, secure, and built for long-term impact across the UK, United States, and Pan-African markets.
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
+                Vizion Minds Technology Group was founded to bridge the gap between innovation and practical deployment of intelligent technologies. The group brings together expertise in software engineering, applied AI, and enterprise technology consulting.
+              </p>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
+                Our leadership team has experience delivering technology projects across the United Kingdom and Nigeria, with a focus on building products that meet enterprise-grade standards while remaining accessible to emerging markets.
+              </p>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                The company is positioned at the intersection of consulting and product development—leveraging insights from client engagements to inform internal R&D, while bringing market-tested solutions to our advisory practice.
               </p>
             </div>
           </div>

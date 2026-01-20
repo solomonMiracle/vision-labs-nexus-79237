@@ -65,15 +65,16 @@ export function Footer() {
         <AnimatedContainer className="space-y-4">
           <img 
             src={logoImage}
-            alt="Vision Minds Logo"
+            alt="Vizion Minds Technology Group"
             className="h-16 w-auto object-contain" 
           />
           <p className="text-muted-foreground mt-8 text-sm md:mt-0">
-            © {new Date().getFullYear()} Vision Minds. All rights reserved.
+            © {new Date().getFullYear()} Vizion Minds Technology Group. All rights reserved.
           </p>
-          <p className="text-muted-foreground text-xs">
-            Owned by Vision Labs LTD - A registered company in Nigeria
-          </p>
+          <div className="text-muted-foreground text-xs space-y-1">
+            <p><strong>Vizionminds LTD</strong> — Registered in England and Wales</p>
+            <p><strong>Vision Labs LTD</strong> — Registered in Nigeria</p>
+          </div>
         </AnimatedContainer>
 
         <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
