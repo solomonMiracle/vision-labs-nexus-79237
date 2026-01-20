@@ -3,7 +3,7 @@ import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown } from "lucide-react"
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import logoImage from "@/assets/vision-minds-logo-new.png";
+import logoImage from "@/assets/vizionmind-logo.jpeg";
 import { useMusic } from "@/contexts/MusicContext";
 
 import gsap from "gsap";

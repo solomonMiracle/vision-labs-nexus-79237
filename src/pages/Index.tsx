@@ -7,7 +7,7 @@ import { ArrowRight, Brain, Lightbulb, Users, Target, Shield, Zap } from "lucide
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FeaturesSectionWithHoverEffects } from "@/components/ui/feature-section-with-hover-effects";
-import heroLogo from "@/assets/vision-minds-hero-logo.png";
+import heroLogo from "@/assets/vizionmind-logo.jpeg";
 
 const Index = () => {
   return (
