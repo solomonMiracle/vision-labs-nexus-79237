@@ -69,11 +69,12 @@ export function Footer() {
             className="h-16 w-auto object-contain" 
           />
           <p className="text-muted-foreground mt-8 text-sm md:mt-0">
-            © {new Date().getFullYear()} Vizion Minds Technology Group. All rights reserved.
+            © {new Date().getFullYear()} VizionMinds Technology Group. All rights reserved.
           </p>
-          <div className="text-muted-foreground text-xs space-y-1">
-            <p><strong>Vizionminds LTD</strong> — Registered in England and Wales</p>
+          <div className="text-muted-foreground text-xs space-y-1 mt-3">
+            <p><strong>Vizionminds LTD</strong> — Registered in England and Wales (United Kingdom)</p>
             <p><strong>Vision Labs LTD</strong> — Registered in Nigeria</p>
+            <p className="mt-2 text-muted-foreground/70">Operating across UK, United States, and Pan-African markets</p>
           </div>
         </AnimatedContainer>
 
