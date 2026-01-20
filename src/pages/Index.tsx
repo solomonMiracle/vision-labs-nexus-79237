@@ -3,7 +3,7 @@ import { Footer } from "@/components/ui/footer-section";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { AnimatedCarousel } from "@/components/ui/logo-carousel";
-import { ArrowRight, Brain, Lightbulb, Users, Target, Shield, Zap } from "lucide-react";
+import { ArrowRight, Brain, Lightbulb, Users, Target, Shield, Zap, FlaskConical, GraduationCap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FeaturesSectionWithHoverEffects } from "@/components/ui/feature-section-with-hover-effects";
@@ -49,15 +49,15 @@ const Index = () => {
               
               <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
                 <span className="block bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_auto]">
-                  Product-Led Technology
+                  Research-Driven
                 </span>
                 <span className="block text-foreground mt-2">
-                  Consulting & Innovation
+                  Applied AI & Technology
                 </span>
               </h1>
               
               <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light">
-                A global technology consultancy building intelligent software, platforms, and applied AI systems. Operating across the United Kingdom and Nigeria, we combine strategic advisory with in-house product development to deliver scalable solutions for businesses, institutions, and emerging markets.
+                VizionMinds Technology Group is an early-stage, research-driven applied AI company. We specialise in consulting, capability-building, and R&D for agentic AI and intelligent systems—building toward in-house software and platforms. Operating across the <strong>UK</strong>, <strong>United States</strong>, and <strong>Pan-African markets</strong>.
               </p>
             </motion.div>
 
@@ -82,9 +82,9 @@ const Index = () => {
             {/* Category tabs */}
             <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 lg:gap-12 pt-12">
               {[
-                { icon: Lightbulb, label: "Software Products", href: "/products" },
-                { icon: Brain, label: "Applied AI Systems", href: "/products" },
-                { icon: Users, label: "Technology Consulting", href: "/about" },
+                { icon: FlaskConical, label: "R&D & Prototyping", href: "/products" },
+                { icon: Brain, label: "Agentic AI Systems", href: "/products" },
+                { icon: GraduationCap, label: "Consulting & Training", href: "/about" },
                 { icon: Target, label: "Strategic Advisory", href: "/contact" }
               ].map((item, index) => (
                 <Link
@@ -121,30 +121,30 @@ const Index = () => {
               </Badge>
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
                 <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Intelligent Solutions
+                  Early-Stage Innovation
                 </span>
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                We combine advanced software engineering, applied AI, and responsible system design to create solutions that are practical, secure, and built for long-term impact.
+                We combine research, consulting, and capability-building to advance applied AI and intelligent systems, with a vision to develop in-house software products.
               </p>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
               {[
                 {
-                  icon: Zap,
-                  title: "In-House Products",
-                  description: "We design, build, and operate proprietary software platforms and digital products, bringing scalable technology solutions to market across critical sectors."
+                  icon: FlaskConical,
+                  title: "Research & Development",
+                  description: "We conduct applied research into agentic AI and intelligent systems, exploring prototypes and early-stage product concepts across critical sectors."
                 },
                 {
                   icon: Brain,
-                  title: "Applied AI Systems",
-                  description: "We develop intelligent systems that integrate applied AI capabilities, enabling automation, decision support, and operational efficiency for businesses and institutions."
+                  title: "Applied AI Consulting",
+                  description: "We advise organisations on integrating AI capabilities, designing intelligent systems, and building internal capacity for emerging technologies."
                 },
                 {
-                  icon: Users,
-                  title: "Technology Consulting",
-                  description: "We advise organisations on technology strategy, system architecture, and digital transformation, helping bridge the gap between innovation and practical implementation."
+                  icon: GraduationCap,
+                  title: "Capability Building & Training",
+                  description: "We provide technical training and capability development programmes, helping teams build skills in AI, data, and modern software engineering."
                 }
               ].map((service, index) => (
                 <motion.div
@@ -190,21 +190,21 @@ const Index = () => {
         padding="py-16 lg:py-24"
       />
 
-      {/* Focus Areas Section */}
+      {/* Innovation Tracks Section */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16 space-y-4">
               <Badge variant="outline" className="px-4 py-2 text-sm border-primary/50 font-display">
-                Focus Areas
+                Innovation Tracks
               </Badge>
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
                 <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Transforming Critical Sectors
+                  R&D Focus Areas
                 </span>
               </h2>
               <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-                Delivering intelligent technologies that support economic growth, institutional efficiency, and societal resilience
+                Exploring intelligent technologies across sectors with high potential for future product development
               </p>
             </div>
 
@@ -232,9 +232,9 @@ const Index = () => {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16 space-y-4">
               <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-foreground">Built on</span>{" "}
+                <span className="text-foreground">Research Areas &</span>{" "}
                 <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Modern Technology
+                  Technical Focus
                 </span>
               </h2>
             </div>
@@ -243,27 +243,27 @@ const Index = () => {
               {[
                 {
                   title: "Agentic Intelligence",
-                  description: "AI systems that reason, adapt, and operate autonomously",
-                  stat: "Autonomous",
-                  label: "Decision Making"
-                },
-                {
-                  title: "Secure by Design",
-                  description: "Data sovereignty and governance at every layer",
-                  stat: "Enterprise",
-                  label: "Grade Security"
-                },
-                {
-                  title: "Scalable Systems",
-                  description: "Architecture built for growth across regions",
-                  stat: "Global",
-                  label: "Reach"
+                  description: "AI systems that reason, adapt, and operate with increasing autonomy",
+                  stat: "Research",
+                  label: "Focus"
                 },
                 {
                   title: "Responsible AI",
-                  description: "Aligned with ethical standards and regulations",
-                  stat: "Compliant",
-                  label: "Governance"
+                  description: "Ethical frameworks and governance for intelligent systems",
+                  stat: "Aligned",
+                  label: "Development"
+                },
+                {
+                  title: "Data-Driven Systems",
+                  description: "Analytics and decision support for complex environments",
+                  stat: "Insights",
+                  label: "Driven"
+                },
+                {
+                  title: "Scalable Architecture",
+                  description: "Modern infrastructure designed for future product deployment",
+                  stat: "Global",
+                  label: "Ready"
                 }
               ].map((tech, index) => (
                 <div
@@ -285,28 +285,28 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Our Aim Section */}
+      {/* Our Mission Section */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-8">
             <div className="space-y-6">
               <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
                 <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Our Aim
+                  Our Mission
                 </span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                To embed agentic artificial intelligence into critical sectors, creating systems that can reason, adapt, and act responsibly within complex environments. We believe the future of technology lies in intelligent systems that work alongside humans, augmenting decision-making rather than replacing it.
+                To advance applied AI research and development, building the foundation for intelligent systems that operate responsibly within complex environments. We believe in technology that augments human capability—designed thoughtfully, deployed ethically, and built to create lasting value.
               </p>
             </div>
 
-            {/* Stats */}
+            {/* Global Presence */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12">
               {[
                 { value: "UK", label: "Vizionminds LTD" },
                 { value: "Nigeria", label: "Vision Labs LTD" },
-                { value: "Global", label: "Reach" },
-                { value: "Products", label: "& Consulting" }
+                { value: "US", label: "Market Focus" },
+                { value: "Pan-Africa", label: "Emerging Markets" }
               ].map((stat, index) => (
                 <div key={index} className="space-y-2">
                   <div className="font-display text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
@@ -326,7 +326,7 @@ const Index = () => {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="w-full sm:w-auto px-10 py-6 rounded-full border-2 border-primary/50 hover:border-primary">
-                <Link to="/impact">See Our Impact</Link>
+                <Link to="/impact">Our Impact</Link>
               </Button>
             </div>
           </div>

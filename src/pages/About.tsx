@@ -1,7 +1,8 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import AboutSection1 from "@/components/ui/about-section-1";
-import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield } from "lucide-react";
+import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield, FlaskConical, BookOpen } from "lucide-react";
+
 const About = () => {
   return (
     <div className="min-h-screen">
@@ -34,19 +35,19 @@ const About = () => {
           <div className="max-w-4xl mx-auto">
             <div className="glass-card p-6 md:p-10 mb-12 md:mb-16">
               <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
-                About Vizion Minds Technology Group
+                About VizionMinds Technology Group
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Vizion Minds Technology Group is a product-led technology consultancy operating across the United Kingdom and Nigeria. We design, build, and operate in-house software products, platforms, and applied AI systems for businesses, institutions, and emerging markets.
+                VizionMinds Technology Group is an early-stage, research-driven applied AI company operating across the <strong>United Kingdom</strong>, <strong>United States</strong>, and <strong>Pan-African markets</strong>. We specialise in consulting, capability-building, and research & development for agentic AI and intelligent systems.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                The group operates through two registered entities: <strong>Vizionminds LTD</strong> (United Kingdom) and <strong>Vision Labs LTD</strong> (Nigeria). This dual-company structure enables us to deliver technology solutions with both global standards and deep regional expertise.
+                The group operates through two registered entities: <strong>Vizionminds LTD</strong> (United Kingdom) and <strong>Vision Labs LTD</strong> (Nigeria). This structure enables us to deliver technology solutions with global standards while maintaining deep regional expertise across emerging markets.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                We balance advisory services with owned technology products. Our consulting practice supports clients through technology strategy, system architecture, and digital transformation. Simultaneously, our innovation and product development teams build proprietary platforms that address real-world challenges in critical sectors.
+                As a research-focused organisation, we balance advisory services with exploratory R&D. Our consulting practice supports clients through technology strategy, AI implementation, and digital transformation. Simultaneously, our research teams explore prototypes and early-stage concepts with a goal to develop in-house software products and platforms in the future.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                This product-led model allows us to bring practical, market-tested solutions to our consulting engagements, while our advisory work informs the direction of our internal R&D.
+                This research-driven model allows us to stay at the forefront of applied AI developments, bringing emerging insights to our consulting engagements while building the foundations for future product innovation.
               </p>
             </div>
           </div>
@@ -59,21 +60,21 @@ const About = () => {
             <div className="grid md:grid-cols-3 gap-4 md:gap-6">
               {[
                 {
-                  icon: Cpu,
-                  title: "In-House Products & Platforms",
-                  description: "We design, build, and operate proprietary software products and digital platforms. Our products address real-world challenges in critical sectors and are developed to scale globally while remaining adaptable to local requirements.",
+                  icon: FlaskConical,
+                  title: "Research & Development",
+                  description: "We conduct applied research into agentic AI and intelligent systems. Our R&D explores prototypes, early-stage product concepts, and technical innovations across critical sectors—building toward future in-house software and platforms.",
                   gradient: "from-blue-500 to-cyan-500"
                 },
                 {
                   icon: Brain,
-                  title: "Applied AI & Intelligent Systems",
-                  description: "We develop intelligent systems that leverage applied AI capabilities for automation, decision support, and operational efficiency. Our approach prioritises practical outcomes, responsible deployment, and alignment with regulatory requirements.",
+                  title: "Applied AI Consulting",
+                  description: "We advise organisations on integrating AI capabilities, designing intelligent systems, and implementing responsible AI practices. Our consulting bridges the gap between emerging technology and practical business application.",
                   gradient: "from-purple-500 to-pink-500"
                 },
                 {
                   icon: GraduationCap,
-                  title: "Technology Consulting & Advisory",
-                  description: "We advise organisations on technology strategy, system architecture, and digital transformation. Our consulting practice bridges the gap between innovation and implementation, ensuring technology investments deliver measurable value.",
+                  title: "Capability Building & Training",
+                  description: "We provide technical training and capability development programmes. Our focus includes AI literacy, system design, and modern software engineering—helping teams build skills for the future of work.",
                   gradient: "from-yellow-500 to-orange-500"
                 }
               ].map((item, index) => (
@@ -88,10 +89,10 @@ const About = () => {
             </div>
           </div>
 
-          {/* Focus Areas & Projects */}
+          {/* Innovation Tracks & R&D Initiatives */}
           <div className="max-w-5xl mx-auto mb-12 md:mb-16">
             <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-6 md:mb-8 text-center">
-              Our Focus Areas & Projects
+              Innovation Tracks & R&D Initiatives
             </h2>
             
             {/* AgriSpace */}
@@ -102,17 +103,14 @@ const About = () => {
                 </div>
                 <div>
                   <h3 className="font-display text-xl md:text-2xl font-bold">AgriSpace</h3>
-                  <p className="text-sm text-primary font-medium">Intelligent Agriculture & Food Systems</p>
+                  <p className="text-sm text-primary font-medium">Research Track: Intelligent Agriculture</p>
                 </div>
               </div>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                In AgriSpace, we implement advanced digital technologies to support farmers across the UK, United States, and Pan-African communities. Our aim is to modernise agricultural systems by enabling smarter decision-making, improved productivity, and sustainable resource use.
-              </p>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                By integrating agentic AI, data analytics, and digital platforms, we develop solutions that assist with crop planning, resource optimisation, environmental monitoring, and supply chain intelligence. These systems are designed to adapt to local farming conditions while remaining scalable across regions—supporting both smallholder and commercial farming operations.
+                Our AgriSpace initiative explores how agentic AI and data-driven systems can support agricultural communities across the UK, United States, and Pan-African regions. This research track investigates intelligent crop planning, resource optimisation, and supply chain visibility.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Our objective is to empower agricultural communities with accessible, intelligent tools that strengthen food security, resilience, and long-term economic opportunity.
+                We are in early-stage development, prototyping concepts that could help farmers make smarter decisions, reduce waste, and strengthen food security. Our goal is to build the foundation for future agricultural technology products.
               </p>
             </div>
 
@@ -124,17 +122,14 @@ const About = () => {
                 </div>
                 <div>
                   <h3 className="font-display text-xl md:text-2xl font-bold">Medical</h3>
-                  <p className="text-sm text-primary font-medium">Intelligent Healthcare & Digital Health Systems</p>
+                  <p className="text-sm text-primary font-medium">Research Track: Healthcare Intelligence</p>
                 </div>
               </div>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Within the medical and healthcare space, we focus on building intelligent digital systems that support healthcare providers, clinicians, and institutions. Our work explores how agentic AI can enhance care delivery, operational efficiency, and decision support—without replacing critical human judgement.
-              </p>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                We design systems that assist with clinical workflows, operational coordination, data-driven insights, and healthcare system optimisation, while prioritising data security, ethical AI use, and regulatory compliance.
+                Within healthcare, our research explores how AI can support clinical decision-making, operational efficiency, and care coordination—without replacing human judgement. We prioritise responsible AI deployment and regulatory alignment.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                Our goal is to contribute to healthcare systems that are more efficient, responsive, and capable of meeting growing demand through intelligent, human-centred technology.
+                This is an early-stage R&D initiative focused on understanding how intelligent systems can augment healthcare professionals. We are researching prototypes for clinical workflow support and health system optimisation.
               </p>
             </div>
 
@@ -146,32 +141,68 @@ const About = () => {
                 </div>
                 <div>
                   <h3 className="font-display text-xl md:text-2xl font-bold">Finance</h3>
-                  <p className="text-sm text-primary font-medium">Intelligent Financial & Compliance-Aware Systems</p>
+                  <p className="text-sm text-primary font-medium">Research Track: Intelligent Financial Systems</p>
                 </div>
               </div>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                In finance, we develop technology solutions that enable smarter financial operations, intelligent automation, and risk-aware decision-making. By embedding agentic AI, we aim to build systems capable of operating autonomously within defined regulatory, compliance, and governance boundaries.
-              </p>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Our focus includes intelligent financial workflows, data-driven risk assessment, compliance automation, and operational optimisation. These systems are designed to enhance transparency, efficiency, and trust across financial environments.
+                Our finance research track investigates how agentic AI can enable smarter financial operations, risk-aware decision-making, and compliance automation. We focus on systems designed to operate within strict regulatory and governance frameworks.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                We prioritise building financial technologies that are secure, accountable, and aligned with institutional and regulatory expectations, while remaining adaptable to evolving market conditions.
+                This is exploratory R&D aimed at understanding the potential for AI in financial services. We are researching concepts for intelligent compliance, data-driven risk assessment, and operational automation.
               </p>
             </div>
           </div>
 
-          {/* Our Aim */}
+          {/* Technology Consulting & Training */}
+          <div className="max-w-5xl mx-auto mb-12 md:mb-16">
+            <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-6 md:mb-8 text-center">
+              Technology Consulting & Training
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="glass-card p-6 md:p-8 border border-border/50">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center mb-4">
+                  <Cpu className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="font-display text-xl font-bold mb-3">Strategic Technology Consulting</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  We advise organisations on technology strategy, AI implementation, and system architecture. Our consulting engagements help clients navigate the complexities of emerging technology adoption.
+                </p>
+                <ul className="text-sm text-muted-foreground space-y-2">
+                  <li>• AI Strategy & Roadmapping</li>
+                  <li>• System Architecture Design</li>
+                  <li>• Digital Transformation Advisory</li>
+                  <li>• Technology Due Diligence</li>
+                </ul>
+              </div>
+              <div className="glass-card p-6 md:p-8 border border-border/50">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 flex items-center justify-center mb-4">
+                  <BookOpen className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="font-display text-xl font-bold mb-3">Technical Training & Development</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">
+                  We deliver training programmes to help teams build skills in AI, data engineering, and modern software development. Our capability-building supports innovation and product development.
+                </p>
+                <ul className="text-sm text-muted-foreground space-y-2">
+                  <li>• AI & Machine Learning Fundamentals</li>
+                  <li>• Modern Software Engineering</li>
+                  <li>• Data Engineering & Analytics</li>
+                  <li>• Responsible AI Practices</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          {/* Our Vision */}
           <div className="max-w-4xl mx-auto mb-12 md:mb-16">
             <div className="glass-card p-6 md:p-10 border-2 border-primary/20">
               <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
                 Our Vision
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                We aim to be a trusted partner for organisations seeking to adopt intelligent technologies responsibly. Our vision is to build software products and consulting capabilities that create lasting value—supporting economic growth, institutional efficiency, and societal resilience.
+                We aim to become a trusted partner for organisations seeking to understand and adopt intelligent technologies responsibly. Our vision is to build research and consulting capabilities that create lasting value—advancing applied AI while maintaining the highest standards of ethics and governance.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                At Vizion Minds Technology Group, we balance commercial innovation with responsible technology development, ensuring our products and services meet the highest standards expected by enterprise clients, partners, and regulators.
+                As an early-stage company, we are focused on building strong foundations: deep technical expertise, meaningful client relationships, and exploratory R&D that will inform future product development. We balance ambition with responsible growth, ensuring our work meets the expectations of enterprise clients, partners, and regulators.
               </p>
             </div>
           </div>
@@ -184,27 +215,27 @@ const About = () => {
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
               {[
                 {
-                  icon: Target,
-                  title: "Innovation First",
-                  description: "Pushing boundaries with cutting-edge agentic AI technology",
+                  icon: FlaskConical,
+                  title: "Research-Driven",
+                  description: "Grounded in rigorous R&D and continuous learning",
                   gradient: "from-blue-500 to-cyan-500"
                 },
                 {
                   icon: Users,
                   title: "Human-Centred",
-                  description: "Building systems that augment, not replace, human decision-making",
+                  description: "Building systems that augment, not replace, human capability",
                   gradient: "from-purple-500 to-pink-500"
                 },
                 {
                   icon: Shield,
                   title: "Responsible AI",
-                  description: "Ethical, secure, and compliant with governance frameworks",
+                  description: "Ethical, secure, and aligned with governance frameworks",
                   gradient: "from-yellow-500 to-orange-500"
                 },
                 {
-                  icon: Rocket,
-                  title: "Impact Driven",
-                  description: "Creating measurable change across global markets",
+                  icon: Target,
+                  title: "Future-Focused",
+                  description: "Building foundations for long-term impact",
                   gradient: "from-cyan-500 to-blue-500"
                 }
               ].map((value, index) => (
@@ -219,20 +250,20 @@ const About = () => {
             </div>
           </div>
 
-          {/* Founder Section */}
+          {/* Leadership Section */}
           <div className="max-w-4xl mx-auto">
             <div className="glass-card p-6 md:p-10 border-2 border-primary/10">
               <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
                 Leadership
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Vizion Minds Technology Group was founded to bridge the gap between innovation and practical deployment of intelligent technologies. The group brings together expertise in software engineering, applied AI, and enterprise technology consulting.
+                VizionMinds Technology Group was founded to advance applied AI research and responsible technology development. The founding team brings together expertise in software engineering, AI systems, and enterprise technology consulting.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Our leadership team has experience delivering technology projects across the United Kingdom and Nigeria, with a focus on building products that meet enterprise-grade standards while remaining accessible to emerging markets.
+                Our leadership has experience delivering technology projects across the United Kingdom, United States, and Pan-African markets. We maintain a product-led mindset—even as an early-stage research company—ensuring our work is always oriented toward practical application and future commercialisation.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                The company is positioned at the intersection of consulting and product development—leveraging insights from client engagements to inform internal R&D, while bringing market-tested solutions to our advisory practice.
+                The company is positioned at the intersection of consulting, R&D, and capability-building. We leverage insights from client engagements to inform our research agenda, while our exploratory work strengthens the depth and credibility of our advisory practice.
               </p>
             </div>
           </div>
