@@ -1,9 +1,7 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import AboutSection1 from "@/components/ui/about-section-1";
-import { Target, Users, Lightbulb, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield } from "lucide-react";
-import founderImage from "@/assets/founder-new.jpg";
-
+import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield } from "lucide-react";
 const About = () => {
   return (
     <div className="min-h-screen">
@@ -218,27 +216,15 @@ const About = () => {
             </div>
           </div>
 
-          {/* Founder Section */}
+          {/* Leadership Section - Text Only */}
           <div className="max-w-4xl mx-auto">
-            <div className="glass-card p-6 md:p-10">
-              <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-6 md:mb-8 text-center">
+            <div className="glass-card p-6 md:p-10 border-2 border-primary/10">
+              <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
                 Our Leadership
               </h2>
-              <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center">
-                <div className="w-32 h-32 md:w-48 md:h-48 rounded-full overflow-hidden flex-shrink-0 border-4 border-primary/20">
-                  <img 
-                    src={founderImage} 
-                    alt="Founder" 
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="text-center md:text-left">
-                  <h3 className="font-display text-xl md:text-2xl font-bold mb-3 md:mb-4">Vision & Leadership</h3>
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                    VisionMinds brings together expertise in advanced software engineering, applied AI, and responsible system design. Our leadership team is committed to creating technologies that are not just innovative, but also practical, secure, and built for long-term impact across the UK, United States, and Pan-African markets.
-                  </p>
-                </div>
-              </div>
+              <p className="text-sm md:text-base text-muted-foreground leading-relaxed text-center max-w-3xl mx-auto">
+                VisionMinds brings together expertise in advanced software engineering, applied AI, and responsible system design. Our leadership team is committed to creating technologies that are not just innovative, but also practical, secure, and built for long-term impact across the UK, United States, and Pan-African markets.
+              </p>
             </div>
           </div>
         </div>
