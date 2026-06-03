@@ -79,6 +79,33 @@ const Index = () => {
               </Button>
             </motion.div>
 
+            {/* Enterprise trust signals */}
+            <motion.div
+              className="pt-10"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground/70 mb-6">
+                Trusted Engineering Principles
+              </p>
+              <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 md:gap-x-12">
+                {[
+                  { icon: Shield, label: "Responsible AI Governance" },
+                  { icon: Zap, label: "Enterprise-Grade Architecture" },
+                  { icon: Brain, label: "Agentic Intelligence" },
+                  { icon: Target, label: "Outcome-Driven Delivery" }
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-2 text-foreground/60 hover:text-foreground transition-colors">
+                    <item.icon className="w-4 h-4 text-primary" />
+                    <span className="text-xs md:text-sm font-medium tracking-wide uppercase">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
             {/* Category tabs */}
             <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 lg:gap-12 pt-12">
               {[
