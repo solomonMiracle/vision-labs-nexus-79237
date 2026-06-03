@@ -36,7 +36,7 @@ export function AIVoiceInput({
   }, [isActive]);
 
   useEffect(() => {
-    let intervalId: NodeJS.Timeout;
+    let intervalId: ReturnType<typeof setInterval>;
 
     if (submitted) {
       onStart?.();
