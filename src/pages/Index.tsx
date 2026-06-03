@@ -43,21 +43,24 @@ const Index = () => {
             >
               <img
                 src={heroLogo}
-                alt="Vizion Minds Technology Group"
+                alt="VizionMinds Technology Group"
                 className="mx-auto object-contain w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 mb-4"
               />
-              
+
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-background/40 backdrop-blur-sm text-[10px] md:text-xs uppercase tracking-[0.25em] text-foreground/70 font-medium mx-auto">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                Enterprise Applied AI · UK · US · Pan-Africa
+              </div>
+
               <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-                <span className="block bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_auto]">
-                  Research-Driven
-                </span>
-                <span className="block text-foreground mt-2">
-                  Applied AI & Technology
+                <span className="block text-foreground">Engineering the Future of</span>
+                <span className="block bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_auto] mt-2">
+                  Intelligent Enterprise
                 </span>
               </h1>
-              
+
               <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light">
-                VizionMinds Technology Group is an early-stage, research-driven applied AI company. We specialise in consulting, capability-building, and R&D for agentic AI and intelligent systems—building toward in-house software and platforms. Operating across the <strong>UK</strong>, <strong>United States</strong>, and <strong>Pan-African markets</strong>.
+                VizionMinds Technology Group is a research-driven applied AI consultancy. We design agentic systems, advise on AI transformation, and build enterprise-grade capability for organisations operating at the frontier of intelligent technology across the <strong className="text-foreground/90">UK</strong>, <strong className="text-foreground/90">United States</strong>, and <strong className="text-foreground/90">Pan-African markets</strong>.
               </p>
             </motion.div>
 
@@ -77,6 +80,33 @@ const Index = () => {
               <Button asChild size="lg" variant="outline" className="w-full sm:w-auto px-10 py-6 rounded-full border-2 border-primary/50 hover:border-primary">
                 <Link to="/about">Learn About Us</Link>
               </Button>
+            </motion.div>
+
+            {/* Enterprise trust signals */}
+            <motion.div
+              className="pt-10"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+            >
+              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground/70 mb-6">
+                Trusted Engineering Principles
+              </p>
+              <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 md:gap-x-12">
+                {[
+                  { icon: Shield, label: "Responsible AI Governance" },
+                  { icon: Zap, label: "Enterprise-Grade Architecture" },
+                  { icon: Brain, label: "Agentic Intelligence" },
+                  { icon: Target, label: "Outcome-Driven Delivery" }
+                ].map((item, index) => (
+                  <div key={index} className="flex items-center gap-2 text-foreground/60 hover:text-foreground transition-colors">
+                    <item.icon className="w-4 h-4 text-primary" />
+                    <span className="text-xs md:text-sm font-medium tracking-wide uppercase">
+                      {item.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </motion.div>
 
             {/* Category tabs */}
