@@ -43,9 +43,9 @@ const Impact = () => {
               Our Impact
             </Badge>
             <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold px-4">
-              Making a{" "}
+              Our Impact —{" "}
               <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                Difference
+                Making a Difference
               </span>
             </h1>
             <p className="text-sm md:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-4 font-light">
@@ -186,12 +186,12 @@ const Impact = () => {
                 <p className="text-sm md:text-base text-muted-foreground mb-6 flex-grow">
                   Discover how our innovative solutions are transforming education, healthcare, and financial services across Africa.
                 </p>
-                <Button size="lg" variant="outline" className="w-full rounded-full group-hover:bg-primary/10">
-                  <Link to="/about" className="flex items-center justify-center gap-2">
-                    Learn More
-                    <Users className="w-4 h-4" />
-                  </Link>
-                </Button>
+                  <Button size="lg" variant="outline" className="w-full rounded-full group-hover:bg-primary/10">
+                    <Link to="/about" className="flex items-center justify-center gap-2">
+                      Learn About Vizion Minds
+                      <Users className="w-4 h-4" />
+                    </Link>
+                  </Button>
               </div>
             </Card>
           </div>

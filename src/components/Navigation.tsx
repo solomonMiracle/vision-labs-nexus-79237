@@ -88,7 +88,7 @@ export const Navigation = () => {
             <Link to="/" className="flex items-center group">
               <img 
                 src={logoImage}
-                alt="Vision Minds Logo"
+                alt="Vizion Minds Technology Group Logo"
                 className="h-16 md:h-20 w-auto transition-transform group-hover:scale-105 duration-300 object-contain" 
               />
             </Link>
@@ -171,6 +171,7 @@ export const Navigation = () => {
                     size="sm"
                     onClick={() => setShowVolumeControl(!showVolumeControl)}
                     className="rounded-full"
+                    aria-label={music.isPlaying ? "Mute background music" : "Play background music"}
                   >
                     {music.isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
                   </Button>
@@ -196,6 +197,7 @@ export const Navigation = () => {
                             size="sm"
                             onClick={music.decreaseVolume}
                             className="p-1 h-auto"
+                            aria-label="Decrease volume"
                           >
                             <ChevronDown className="w-3 h-3" />
                           </Button>
@@ -207,6 +209,7 @@ export const Navigation = () => {
                             size="sm"
                             onClick={music.increaseVolume}
                             className="p-1 h-auto"
+                            aria-label="Increase volume"
                           >
                             <ChevronUp className="w-3 h-3" />
                           </Button>
@@ -257,7 +260,7 @@ export const Navigation = () => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   src={logoImage}
-                  alt="Vision Minds Logo"
+                  alt="Vizion Minds Technology Group Logo"
                   className="h-16 w-auto object-contain" 
                 />
                 <button
@@ -352,6 +355,7 @@ export const Navigation = () => {
                           size="sm"
                           onClick={music.togglePlay}
                           className="h-8 w-8 p-0"
+                          aria-label={music.isPlaying ? "Pause background music" : "Play background music"}
                         >
                           {music.isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
                         </Button>
@@ -362,6 +366,7 @@ export const Navigation = () => {
                           size="sm"
                           onClick={music.decreaseVolume}
                           className="h-8 w-8 p-0"
+                          aria-label="Decrease volume"
                         >
                           <ChevronDown className="w-3 h-3" />
                         </Button>
@@ -375,6 +380,7 @@ export const Navigation = () => {
                           size="sm"
                           onClick={music.increaseVolume}
                           className="h-8 w-8 p-0"
+                          aria-label="Increase volume"
                         >
                           <ChevronUp className="w-3 h-3" />
                         </Button>

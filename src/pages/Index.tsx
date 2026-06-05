@@ -74,7 +74,7 @@ const Index = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <img src={heroLogo} alt="VizionMinds" className="w-10 h-10 object-contain" />
+              <img src={heroLogo} alt="Vizion Minds Technology Group Logo" className="w-10 h-10 object-contain" />
               <span className="text-[11px] tracking-[0.45em] uppercase text-foreground/70 font-medium">
                 Here and Now
               </span>
@@ -87,15 +87,16 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.1 }}
             >
-              <span className="inline-flex items-baseline">
+              <span className="sr-only">Vizion Minds — Applied AI Research</span>
+              <span className="inline-flex items-baseline" aria-hidden="true">
                 <span className="relative inline-block">
                   <span className="absolute inset-y-1 -left-2 -right-1 bg-primary" />
                   <span className="relative z-10 text-primary-foreground px-2">V</span>
                 </span>
                 <span className="text-foreground">IZION</span>
               </span>
-              <br />
-              <span className="text-foreground/90">MINDS</span>
+              <br aria-hidden="true" />
+              <span className="text-foreground/90" aria-hidden="true">MINDS</span>
             </motion.h1>
 
             {/* Subline with left rule */}

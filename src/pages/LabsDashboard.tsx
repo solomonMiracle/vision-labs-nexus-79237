@@ -82,6 +82,7 @@ const LabsDashboard = () => {
       {/* Main Dashboard */}
       <section className="py-8 px-4 relative z-10">
         <div className="container mx-auto">
+          <h2 className="sr-only">Labs Dashboard</h2>
           <div className="grid lg:grid-cols-3 gap-6">
             
             {/* AI Chat Interface */}
@@ -128,7 +129,7 @@ const LabsDashboard = () => {
                     onKeyPress={(e) => e.key === 'Enter' && handleSendMessage()}
                     className="flex-1"
                   />
-                  <Button onClick={handleSendMessage} size="icon" className="bg-primary hover:bg-primary/90">
+                  <Button onClick={handleSendMessage} size="icon" className="bg-primary hover:bg-primary/90" aria-label="Send message">
                     <Send className="w-4 h-4" />
                   </Button>
                 </div>
