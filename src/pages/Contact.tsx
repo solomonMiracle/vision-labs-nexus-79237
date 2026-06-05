@@ -91,6 +91,7 @@ const Contact = () => {
                 </div>
                 
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
+                  Contact Us —{" "}
                   Ready to{" "}
                   <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent">
                     Transform

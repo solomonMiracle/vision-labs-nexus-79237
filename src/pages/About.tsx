@@ -34,9 +34,9 @@ const About = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="glass-card p-6 md:p-10 mb-12 md:mb-16">
-              <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
+              <h1 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-4 md:mb-6 text-center">
                 About VizionMinds Technology Group
-              </h2>
+              </h1>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
                 VizionMinds Technology Group is an early-stage, research-driven applied AI company operating across the <strong>United Kingdom</strong>, <strong>United States</strong>, and <strong>Pan-African markets</strong>. We specialise in consulting, capability-building, and research & development for agentic AI and intelligent systems.
               </p>
