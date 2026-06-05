@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import AboutSection1 from "@/components/ui/about-section-1";
-import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield, FlaskConical, BookOpen } from "lucide-react";
+import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield, FlaskConical, BookOpen, Building2, MapPin, Hash } from "lucide-react";
 
 const About = () => {
   return (
