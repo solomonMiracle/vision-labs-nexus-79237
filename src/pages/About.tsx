@@ -2,7 +2,7 @@ import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import AboutSection1 from "@/components/ui/about-section-1";
-import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield, FlaskConical, BookOpen } from "lucide-react";
+import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf, Brain, Shield, FlaskConical, BookOpen, Building2, MapPin, Hash } from "lucide-react";
 
 const About = () => {
   return (
@@ -275,6 +275,41 @@ const About = () => {
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                 The company is positioned at the intersection of consulting, R&D, and capability-building. We draw on insights from client engagements to inform our research agenda, while our exploratory work strengthens the depth and credibility of our advisory practice.
               </p>
+            </div>
+          </div>
+
+          {/* Corporate Information */}
+          <div className="max-w-4xl mx-auto mt-12 md:mt-16">
+            <div className="glass-card p-6 md:p-10 border-2 border-primary/10">
+              <h2 className="font-display text-2xl md:text-3xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent mb-6 md:mb-8 text-center">
+                Corporate Information
+              </h2>
+              <div className="grid sm:grid-cols-3 gap-6">
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-3">
+                    <Building2 className="w-6 h-6 text-white" />
+                  </div>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Registered Entity</p>
+                  <p className="text-sm font-semibold text-foreground">VIZIONMINDS LTD</p>
+                  <p className="text-xs text-muted-foreground mt-1">England and Wales</p>
+                </div>
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary to-tertiary flex items-center justify-center mb-3">
+                    <Hash className="w-6 h-6 text-white" />
+                  </div>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Company Number</p>
+                  <p className="text-sm font-semibold text-foreground">16939575</p>
+                  <p className="text-xs text-muted-foreground mt-1">Companies House (UK)</p>
+                </div>
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-tertiary to-primary flex items-center justify-center mb-3">
+                    <MapPin className="w-6 h-6 text-white" />
+                  </div>
+                  <p className="text-xs uppercase tracking-wide text-muted-foreground mb-1">Registered Office</p>
+                  <p className="text-sm font-semibold text-foreground">170 West Road</p>
+                  <p className="text-xs text-muted-foreground mt-1">Westcliff-On-Sea, SS0 9DD, England</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

@@ -6,8 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Github, Send, MessageSquare, Clock, Globe } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Twitter, Github, Send, MessageSquare, Clock, Globe, Building2 } from "lucide-react";
 import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 
@@ -20,10 +21,24 @@ const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Thank you for your message! We'll get back to you soon.");
-    setFormData({ name: "", email: "", company: "", subject: "", message: "" });
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.functions.invoke("send-contact-message", {
+        body: formData,
+      });
+      if (error) throw error;
+      toast.success("Thank you for your message! We'll get back to you soon.");
+      setFormData({ name: "", email: "", company: "", subject: "", message: "" });
+    } catch (err) {
+      console.error(err);
+      toast.error("Could not send your message. Please try again shortly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -32,10 +47,10 @@ const Contact = () => {
 
   const contactCards = [
     {
-      icon: Mail,
-      title: "Email",
-      value: "info@visionminds.com",
-      description: "Send us an email anytime",
+      icon: Building2,
+      title: "Registered Office",
+      value: "VIZIONMINDS LTD",
+      description: "170 West Road, Westcliff-On-Sea, SS0 9DD, England",
       gradient: "from-primary to-secondary"
     },
     {
@@ -48,15 +63,15 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Offices",
-      value: "UK • US • Nigeria",
-      description: "Global presence",
+      value: "UK · US · Nigeria",
+      description: "Operating across global markets",
       gradient: "from-cyan-500 to-blue-500"
     },
     {
       icon: Clock,
       title: "Response Time",
       value: "Within 24 hours",
-      description: "We prioritize your queries",
+      description: "We prioritise your enquiries",
       gradient: "from-amber-500 to-orange-500"
     }
   ];
@@ -259,11 +274,12 @@ const Contact = () => {
 
                     <Button 
                       type="submit" 
-                      size="lg" 
+                      size="lg"
+                      disabled={submitting}
                       className="w-full h-12 bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg shadow-primary/25"
                     >
                       <Send className="w-4 h-4 mr-2" />
-                      Send Message
+                      {submitting ? "Sending..." : "Send Message"}
                     </Button>
                   </form>
                 </div>
