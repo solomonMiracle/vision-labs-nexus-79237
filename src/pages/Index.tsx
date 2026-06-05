@@ -132,9 +132,9 @@ const Index = () => {
             >
               <Link
                 to="/contact"
-                className="group inline-flex items-center justify-center px-12 py-5 border border-foreground/30 hover:border-primary hover:bg-primary/10 text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
+                className="group inline-flex items-center justify-center px-12 py-5 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
               >
-                Let's Go
+                Get Started
                 <ArrowRight className="ml-4 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -489,49 +489,66 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Our Mission Section */}
+      {/* Our Mission — editorial statement */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
-            <div className="space-y-6">
-              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
-                <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Our Mission
-                </span>
-              </h2>
-              <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                To advance applied research and development, building the foundation for intelligent systems that operate responsibly within complex environments. We believe in technology that augments human capability: designed thoughtfully, deployed ethically, and built to create lasting value.
-              </p>
+        <div className="container mx-auto px-6 lg:px-10 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-12 gap-10 items-end mb-16">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-5">
+                  Section — Our mission
+                </p>
+                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                  Technology that augments
+                  <span className="block text-primary">human capability.</span>
+                </h2>
+              </div>
+              <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
+                <p className="text-foreground/70 leading-relaxed">
+                  To advance applied research and development, building the foundation for intelligent systems that operate responsibly within complex environments — designed thoughtfully, deployed ethically, and built to create lasting value.
+                </p>
+              </div>
             </div>
 
-            {/* Global Presence */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12">
+            {/* Presence ledger */}
+            <div className="border-y border-border/50 divide-y divide-border/50 mb-16">
               {[
-                { value: "UK", label: "Vizionminds LTD" },
-                { value: "Nigeria", label: "Vision Labs LTD" },
-                { value: "US", label: "Market Focus" },
-                { value: "Pan-Africa", label: "Emerging Markets" }
-              ].map((stat, index) => (
-                <div key={index} className="space-y-2">
-                  <div className="font-display text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm text-muted-foreground uppercase tracking-wider">{stat.label}</div>
-                </div>
+                { code: "GB", entity: "Vizionminds LTD", location: "United Kingdom", status: "Registered" },
+                { code: "NG", entity: "Vision Labs LTD", location: "Nigeria", status: "Operating" },
+                { code: "US", entity: "Market Development", location: "United States", status: "Active" },
+                { code: "AF", entity: "Emerging Markets", location: "Pan-Africa", status: "Building" },
+              ].map((row, i) => (
+                <motion.div
+                  key={row.code}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  className="grid grid-cols-2 md:grid-cols-4 gap-4 py-5 px-2 hover:bg-foreground/[0.02] transition-colors"
+                >
+                  <p className="font-mono text-xs text-primary">{row.code}</p>
+                  <p className="font-display text-sm font-medium">{row.entity}</p>
+                  <p className="text-sm text-muted-foreground hidden md:block">{row.location}</p>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-foreground/60 text-right">{row.status}</p>
+                </motion.div>
               ))}
             </div>
 
-            {/* CTA */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-12">
-              <Button asChild size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-6 rounded-full shadow-glow group">
-                <Link to="/contact" className="flex items-center gap-2">
-                  Partner With Us
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto px-10 py-6 rounded-full border-2 border-primary/50 hover:border-primary">
-                <Link to="/impact">Our Impact</Link>
-              </Button>
+            {/* Squared CTAs */}
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center justify-center px-12 py-5 border border-foreground/30 hover:border-primary hover:bg-primary/10 text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
+              >
+                Partner With Us
+                <ArrowRight className="ml-4 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                to="/impact"
+                className="inline-flex items-center justify-center px-10 py-5 text-foreground/60 hover:text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-colors"
+              >
+                Our Impact
+              </Link>
             </div>
           </div>
         </div>
