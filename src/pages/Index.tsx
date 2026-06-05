@@ -403,72 +403,86 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Technology Capabilities */}
+      {/* Research Areas & Technical Focus — editorial index */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20">
         <div className="absolute inset-0 z-0">
-          <video 
-            autoPlay 
-            loop 
-            muted 
-            playsInline
-            className="w-full h-full object-cover opacity-40"
-          >
+          <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-25">
             <source src="/hero-tech-video.mp4" type="video/mp4" />
           </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background/50" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/90 to-background" />
         </div>
 
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-6 lg:px-10 relative z-10">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16 space-y-4">
-              <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold">
-                <span className="text-foreground">Research Areas &</span>{" "}
-                <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Technical Focus
-                </span>
-              </h2>
+            <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-5">
+                  Section — Research areas & technical focus
+                </p>
+                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                  Four lines of inquiry
+                  <span className="block text-primary">that shape the practice.</span>
+                </h2>
+              </div>
+              <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
+                <p className="text-foreground/70 leading-relaxed">
+                  Each area is an active research commitment — informing client engagements, prototypes, and the architecture of the platforms we are building toward.
+                </p>
+              </div>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="border-y border-border/50 divide-y divide-border/50">
               {[
                 {
+                  code: "RA-01",
                   title: "Agentic Intelligence",
-                  description: "AI systems that reason, adapt, and operate with increasing autonomy",
-                  stat: "Research",
-                  label: "Focus"
+                  tag: "Systems Research",
+                  description:
+                    "AI systems that reason, adapt, and operate with increasing autonomy inside bounded, supervised environments.",
                 },
                 {
+                  code: "RA-02",
                   title: "Responsible AI",
-                  description: "Ethical frameworks and governance for intelligent systems",
-                  stat: "Aligned",
-                  label: "Development"
+                  tag: "Governance",
+                  description:
+                    "Ethical frameworks, evaluation methods, and governance practice for the safe deployment of intelligent systems.",
                 },
                 {
+                  code: "RA-03",
                   title: "Data-Driven Systems",
-                  description: "Analytics and decision support for complex environments",
-                  stat: "Insights",
-                  label: "Driven"
+                  tag: "Decision Support",
+                  description:
+                    "Analytics and decision-support architectures for complex environments where evidence and traceability matter.",
                 },
                 {
+                  code: "RA-04",
                   title: "Scalable Architecture",
-                  description: "Modern infrastructure designed for future product deployment",
-                  stat: "Global",
-                  label: "Ready"
-                }
-              ].map((tech, index) => (
-                <div
-                  key={index}
-                  className="glass-card p-6 rounded-2xl border border-border/30 hover:border-primary/50 transition-all duration-300 space-y-4 group"
+                  tag: "Infrastructure",
+                  description:
+                    "Modern, well-governed infrastructure designed for long-horizon platforms and regulated product deployment.",
+                },
+              ].map((r, i) => (
+                <motion.div
+                  key={r.code}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.5, delay: i * 0.05 }}
+                  className="grid lg:grid-cols-12 gap-6 py-8 lg:py-10 px-2 hover:bg-foreground/[0.02] transition-colors group"
                 >
-                  <div className="flex items-baseline gap-2">
-                    <div className="font-display text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                      {tech.stat}
-                    </div>
-                    <div className="text-xs text-muted-foreground uppercase tracking-wider">{tech.label}</div>
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-foreground">{tech.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{tech.description}</p>
-                </div>
+                  <p className="lg:col-span-2 font-mono text-xs uppercase tracking-widest text-primary">
+                    {r.code}
+                  </p>
+                  <h3 className="lg:col-span-4 font-display text-2xl lg:text-3xl font-medium tracking-tight leading-tight">
+                    {r.title}
+                  </h3>
+                  <p className="lg:col-span-2 font-mono text-[10px] uppercase tracking-widest text-foreground/60 pt-2">
+                    {r.tag}
+                  </p>
+                  <p className="lg:col-span-4 text-sm lg:text-base text-muted-foreground leading-relaxed">
+                    {r.description}
+                  </p>
+                </motion.div>
               ))}
             </div>
           </div>
