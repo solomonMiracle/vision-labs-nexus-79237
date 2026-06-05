@@ -8,7 +8,7 @@ import { ArrowRight, Brain, Lightbulb, Users, Target, Shield, Zap, FlaskConical,
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { FeaturesSectionWithHoverEffects } from "@/components/ui/feature-section-with-hover-effects";
-import heroLogo from "@/assets/vizionmind-logo-new.png";
+
 
 const Index = () => {
   return (
