@@ -88,7 +88,7 @@ const Platforms = () => {
                   to={p.slug}
                   className="group grid md:grid-cols-12 gap-6 p-8 md:p-10 border border-border/40 hover:border-primary/50 transition-colors bg-background/40"
                 >
-                  <div className="md:col-span-1 flex md:flex-col items-center md:items-start gap-3 text-[10px] tracking-[0.4em] uppercase text-foreground/40">
+                  <div className="md:col-span-1 flex md:flex-col items-center md:items-start gap-3 text-[10px] tracking-[0.4em] uppercase text-foreground/70">
                     <span>0{i + 1}</span>
                   </div>
                   <div className="md:col-span-2">
@@ -105,7 +105,7 @@ const Platforms = () => {
                     <p className="text-foreground/70 leading-relaxed">{p.description}</p>
                   </div>
                   <div className="md:col-span-2 flex md:justify-end items-start">
-                    <ArrowUpRight className="w-8 h-8 text-foreground/40 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                    <ArrowUpRight className="w-8 h-8 text-foreground/70 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
                   </div>
                 </Link>
               </motion.div>
@@ -139,7 +139,7 @@ const Platforms = () => {
                   <init.icon className="w-8 h-8 text-primary" />
                   <h3 className="font-display text-xl font-bold">{init.name}</h3>
                   <p className="text-sm text-foreground/60">{init.focus}</p>
-                  <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-foreground/40 pt-2 border-t border-border/40 w-full">
+                  <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-foreground/70 pt-2 border-t border-border/40 w-full">
                     R&D Prototype
                   </span>
                 </div>

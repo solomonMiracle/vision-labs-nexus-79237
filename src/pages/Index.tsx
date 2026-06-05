@@ -50,7 +50,7 @@ const Index = () => {
         </div>
 
         {/* Vertical social rail */}
-        <div className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 z-20 flex-col gap-7 text-[10px] tracking-[0.3em] uppercase text-foreground/50">
+        <div className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 z-20 flex-col gap-7 text-[10px] tracking-[0.3em] uppercase text-foreground/75">
           {["Li", "Tw", "Gh", "Be"].map((s) => (
             <a key={s} href="#" className="hover:text-primary transition-colors">
               {s}
@@ -279,14 +279,14 @@ const Index = () => {
                 >
                   <div className="flex items-start justify-between">
                     <p.icon className="w-10 h-10 text-primary" />
-                    <ArrowUpRight className="w-6 h-6 text-foreground/40 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                    <ArrowUpRight className="w-6 h-6 text-foreground/70 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
                   </div>
                   <div className="space-y-3 flex-1">
                     <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-primary/80 border border-primary/30 px-2 py-1">
                       In Development
                     </span>
                     <h3 className="font-display text-2xl font-bold leading-tight">{p.name}</h3>
-                    <p className="text-xs text-foreground/50 italic">{p.tagline}</p>
+                    <p className="text-xs text-foreground/75 italic">{p.tagline}</p>
                     <p className="text-sm text-foreground/70 leading-relaxed">{p.desc}</p>
                   </div>
                 </Link>
