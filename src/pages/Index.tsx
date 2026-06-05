@@ -180,53 +180,64 @@ const Index = () => {
       </section>
 
 
-      {/* What We Do Section */}
+      {/* What We Do — editorial */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
-        <div className="container mx-auto px-4 relative z-10">
+        <div className="container mx-auto px-6 lg:px-10 relative z-10">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16 space-y-4">
-              <Badge variant="outline" className="px-4 py-2 text-sm border-primary/50 font-display">
-                What We Do
-              </Badge>
-              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
-                <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  Early-Stage Innovation
-                </span>
-              </h2>
-              <p className="text-base md:text-lg text-muted-foreground max-w-3xl mx-auto">
-                We combine research, consulting, and capability-building to advance applied AI and intelligent systems, with a vision to develop in-house software products.
-              </p>
+            <div className="grid lg:grid-cols-12 gap-10 items-end mb-16">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-5">
+                  Section — What we do
+                </p>
+                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                  Three disciplines,
+                  <span className="block text-primary">one operating practice.</span>
+                </h2>
+              </div>
+              <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
+                <p className="text-foreground/70 leading-relaxed">
+                  Advisory, research, and capability-building work in parallel — each one informing the next, and all of it scoped against the regulatory expectations of the markets we serve.
+                </p>
+              </div>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-px bg-border/50 border border-border/50">
               {[
                 {
+                  n: "01",
                   icon: FlaskConical,
                   title: "Research & Development",
-                  description: "We conduct applied research into agentic AI and intelligent systems, exploring prototypes and early-stage product concepts across critical sectors."
+                  description: "Applied research into agentic AI and intelligent systems. Prototypes and early-stage concepts across regulated sectors.",
                 },
                 {
+                  n: "02",
                   icon: Brain,
                   title: "Applied AI Consulting",
-                  description: "We advise organisations on integrating AI capabilities, designing intelligent systems, and building internal capacity for emerging technologies."
+                  description: "Advisory on integrating AI capabilities, designing intelligent systems, and building internal capacity for emerging technology.",
                 },
                 {
+                  n: "03",
                   icon: GraduationCap,
-                  title: "Capability Building & Training",
-                  description: "We provide technical training and capability development programmes, helping teams build skills in AI, data, and modern software engineering."
-                }
-              ].map((service, index) => (
+                  title: "Capability Building",
+                  description: "Technical training and development programmes covering AI, data engineering, and modern software practice.",
+                },
+              ].map((s, i) => (
                 <motion.div
-                  key={index}
-                  className="glass-card p-8 rounded-2xl border border-border/30 hover:border-primary/50 transition-all duration-300 group"
+                  key={s.n}
+                  className="group bg-background p-8 lg:p-10 flex flex-col gap-6 min-h-[18rem] hover:bg-foreground/[0.02] transition-colors"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
                   viewport={{ once: true }}
                 >
-                  <service.icon className="w-12 h-12 text-primary mb-6 group-hover:scale-110 transition-transform" />
-                  <h3 className="font-display text-xl font-bold text-foreground mb-4">{service.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+                  <div className="flex items-start justify-between">
+                    <span className="font-mono text-xs text-primary">{s.n}</span>
+                    <s.icon className="w-6 h-6 text-foreground/60 group-hover:text-primary transition-colors" />
+                  </div>
+                  <div className="space-y-3 mt-auto">
+                    <h3 className="font-display text-2xl font-medium tracking-tight">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{s.description}</p>
+                  </div>
                 </motion.div>
               ))}
             </div>
@@ -316,30 +327,58 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Partners Carousel */}
-      <AnimatedCarousel 
-        title="Powered by Leading Technologies"
-        logos={[
-          "https://cdn.worldvectorlogo.com/logos/react-2.svg",
-          "https://cdn.worldvectorlogo.com/logos/typescript.svg",
-          "https://cdn.worldvectorlogo.com/logos/tailwindcss.svg",
-          "https://cdn.worldvectorlogo.com/logos/postgresql.svg",
-          "https://cdn.worldvectorlogo.com/logos/openai-2.svg",
-          "https://cdn.worldvectorlogo.com/logos/stripe-4.svg",
-          "https://cdn.worldvectorlogo.com/logos/docker.svg",
-          "https://cdn.worldvectorlogo.com/logos/kubernetes.svg",
-          "https://cdn.worldvectorlogo.com/logos/aws-2.svg",
-          "https://cdn.worldvectorlogo.com/logos/python-5.svg"
-        ]}
-        autoPlay={true}
-        autoPlayInterval={3000}
-        itemsPerViewMobile={3}
-        itemsPerViewDesktop={5}
-        logoContainerWidth="w-40"
-        logoContainerHeight="h-20"
-        logoImageHeight="h-12"
-        padding="py-16 lg:py-24"
-      />
+      {/* Technology Stack — institutional ledger */}
+      <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
+        <div className="container mx-auto px-6 lg:px-10 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-5">
+                  Section — Technology stack
+                </p>
+                <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
+                  Built on production-grade
+                  <span className="block text-primary">infrastructure and tooling.</span>
+                </h2>
+              </div>
+              <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
+                <p className="text-foreground/70 leading-relaxed">
+                  Our engineering practice favours mature, well-governed building blocks — the same stack used by regulated enterprises and research institutions.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-border/50 border border-border/50">
+              {[
+                { name: "React", category: "Interface" },
+                { name: "TypeScript", category: "Language" },
+                { name: "PostgreSQL", category: "Data" },
+                { name: "OpenAI", category: "Models" },
+                { name: "Python", category: "Research" },
+                { name: "AWS", category: "Cloud" },
+                { name: "Kubernetes", category: "Orchestration" },
+                { name: "Docker", category: "Containers" },
+                { name: "Tailwind", category: "Design" },
+                { name: "Stripe", category: "Payments" },
+              ].map((t, i) => (
+                <motion.div
+                  key={t.name}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: i * 0.03 }}
+                  className="bg-background p-6 lg:p-7 flex flex-col gap-3 min-h-[7rem] hover:bg-foreground/[0.02] transition-colors"
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                    {String(i + 1).padStart(2, "0")} — {t.category}
+                  </p>
+                  <p className="font-display text-lg font-medium tracking-tight mt-auto">{t.name}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Innovation Tracks Section */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
