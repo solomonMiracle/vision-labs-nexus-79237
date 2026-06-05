@@ -402,30 +402,23 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Research Areas & Technical Focus — editorial index */}
-      <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20">
-        <div className="absolute inset-0 z-0">
-          <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-25">
-            <source src="/hero-tech-video.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/90 to-background" />
-        </div>
-
+      {/* How We Engage — methodology */}
+      <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
         <div className="container mx-auto px-6 lg:px-10 relative z-10">
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
               <div className="lg:col-span-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-5">
-                  Section — Research areas & technical focus
+                  Section — How we engage
                 </p>
                 <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
-                  Four lines of inquiry
-                  <span className="block text-primary">that shape the practice.</span>
+                  A deliberate process
+                  <span className="block text-primary">for complex work.</span>
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
                 <p className="text-foreground/70 leading-relaxed">
-                  Each area is an active research commitment — informing client engagements, prototypes, and the architecture of the platforms we are building toward.
+                  Each engagement follows a structured lifecycle: from initial discovery through to deployment and ongoing governance. Built for regulated environments and long-horizon outcomes.
                 </p>
               </div>
             </div>
@@ -433,32 +426,32 @@ const Index = () => {
             <div className="border-y border-border/50 divide-y divide-border/50">
               {[
                 {
-                  code: "RA-01",
-                  title: "Agentic Intelligence",
-                  tag: "Systems Research",
+                  code: "EG-01",
+                  title: "Discovery & Assessment",
+                  tag: "4–6 weeks",
                   description:
-                    "AI systems that reason, adapt, and operate with increasing autonomy inside bounded, supervised environments.",
+                    "Deep audit of existing systems, data maturity, and regulatory constraints. We map opportunity, risk, and feasibility before any build commitment.",
                 },
                 {
-                  code: "RA-02",
-                  title: "Responsible AI",
-                  tag: "Governance",
+                  code: "EG-02",
+                  title: "Architecture & Prototyping",
+                  tag: "8–12 weeks",
                   description:
-                    "Ethical frameworks, evaluation methods, and governance practice for the safe deployment of intelligent systems.",
+                    "Design of system architecture, agent workflows, and evaluation frameworks. Early prototypes validate assumptions against real data and stakeholder feedback.",
                 },
                 {
-                  code: "RA-03",
-                  title: "Data-Driven Systems",
-                  tag: "Decision Support",
+                  code: "EG-03",
+                  title: "Integration & Deployment",
+                  tag: "12–16 weeks",
                   description:
-                    "Analytics and decision-support architectures for complex environments where evidence and traceability matter.",
+                    "Production-grade implementation with observability, security, and compliance built in from day one. Staged rollout with rollback safeguards.",
                 },
                 {
-                  code: "RA-04",
-                  title: "Scalable Architecture",
-                  tag: "Infrastructure",
+                  code: "EG-04",
+                  title: "Governance & Evolution",
+                  tag: "Ongoing",
                   description:
-                    "Modern, well-governed infrastructure designed for long-horizon platforms and regulated product deployment.",
+                    "Continuous monitoring, model evaluation, and governance practice. We build internal capability so the work outlasts the engagement.",
                 },
               ].map((r, i) => (
                 <motion.div
