@@ -14,132 +14,160 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      {/* Video Background */}
-      <div className="fixed inset-0 z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover opacity-60"
-        >
-          <source src="/hero-main-video.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/20 to-background/50" />
-      </div>
+      {/* Hero Section — cinematic N.JEY-inspired */}
+      <section className="relative min-h-screen flex items-center overflow-hidden">
+        {/* Background video */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-55"
+          >
+            <source src="/hero-main-video.mp4" type="video/mp4" />
+          </video>
+          {/* Cinematic gradient overlays */}
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/85 to-background/30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,hsl(var(--background)/0.75)_100%)]" />
+        </div>
 
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-background/40 z-10" />
+        {/* Annotation labels — top right */}
+        <div className="hidden lg:flex absolute top-32 right-20 z-20 items-center gap-3">
+          <div className="h-px w-16 bg-primary/70" />
+          <span className="text-[10px] tracking-[0.4em] uppercase text-foreground/70 font-medium">
+            Artificial Intelligence
+          </span>
+        </div>
 
-        <div className="container mx-auto px-4 relative z-20">
-          <div className="max-w-6xl mx-auto text-center space-y-12">
-            {/* Main headline */}
-            <motion.div 
-              className="space-y-6"
+        {/* Annotation labels — mid right */}
+        <div className="hidden lg:flex absolute bottom-56 right-[28%] z-20 items-center gap-3">
+          <div className="h-px w-12 bg-primary/70" />
+          <span className="text-[10px] tracking-[0.4em] uppercase text-foreground/70 font-medium">
+            Agentic Systems
+          </span>
+        </div>
+
+        {/* Vertical social rail */}
+        <div className="hidden lg:flex absolute right-8 top-1/2 -translate-y-1/2 z-20 flex-col gap-7 text-[10px] tracking-[0.3em] uppercase text-foreground/50">
+          {["Li", "Tw", "Gh", "Be"].map((s) => (
+            <a key={s} href="#" className="hover:text-primary transition-colors">
+              {s}
+            </a>
+          ))}
+        </div>
+
+        {/* Left tick marks */}
+        <div className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 z-20 flex-col gap-2">
+          <div className="w-5 h-px bg-primary" />
+          <div className="w-2 h-px bg-foreground/40" />
+          <div className="w-3 h-px bg-foreground/40" />
+        </div>
+
+        <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10 pt-28 pb-32">
+          <div className="max-w-5xl">
+            {/* Eyebrow */}
+            <motion.div
+              className="flex items-center gap-4 mb-8"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <img src={heroLogo} alt="VizionMinds" className="w-10 h-10 object-contain" />
+              <span className="text-[11px] tracking-[0.45em] uppercase text-foreground/70 font-medium">
+                Here and Now
+              </span>
+            </motion.div>
+
+            {/* Massive cinematic headline with accent block on V */}
+            <motion.h1
+              className="font-display font-bold tracking-tight leading-[0.9] mb-10 text-6xl md:text-8xl lg:text-[8.5rem]"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.9, delay: 0.1 }}
             >
-              <img
-                src={heroLogo}
-                alt="VizionMinds Technology Group"
-                className="mx-auto object-contain w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 mb-4"
-              />
-
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-background/40 backdrop-blur-sm text-[10px] md:text-xs uppercase tracking-[0.25em] text-foreground/70 font-medium mx-auto">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                Enterprise Applied AI · UK · US · Pan-Africa
-              </div>
-
-              <h1 className="font-display text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-                <span className="block text-foreground">Engineering the Future of</span>
-                <span className="block bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent animate-gradient-shift bg-[length:200%_auto] mt-2">
-                  Intelligent Enterprise
+              <span className="inline-flex items-baseline">
+                <span className="relative inline-block">
+                  <span className="absolute inset-y-1 -left-2 -right-1 bg-primary" />
+                  <span className="relative z-10 text-primary-foreground px-2">V</span>
                 </span>
-              </h1>
+                <span className="text-foreground">IZION</span>
+              </span>
+              <br />
+              <span className="text-foreground/90">MINDS</span>
+            </motion.h1>
 
-              <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-4xl mx-auto leading-relaxed font-light">
-                VizionMinds Technology Group is a research-driven applied AI consultancy. We design agentic systems, advise on AI transformation, and build enterprise-grade capability for organisations operating at the frontier of intelligent technology across the <strong className="text-foreground/90">UK</strong>, <strong className="text-foreground/90">United States</strong>, and <strong className="text-foreground/90">Pan-African markets</strong>.
-              </p>
-            </motion.div>
-
-            {/* CTA Buttons */}
-            <motion.div 
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4"
+            {/* Subline with left rule */}
+            <motion.div
+              className="flex items-start gap-4 max-w-xl mb-14"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
             >
-              <Button asChild size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground px-10 py-6 rounded-full shadow-glow group">
-                <Link to="/contact" className="flex items-center gap-2">
-                  Start a Conversation
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline" className="w-full sm:w-auto px-10 py-6 rounded-full border-2 border-primary/50 hover:border-primary">
-                <Link to="/about">Learn About Us</Link>
-              </Button>
-            </motion.div>
-
-            {/* Enterprise trust signals */}
-            <motion.div
-              className="pt-10"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground/70 mb-6">
-                Trusted Engineering Principles
+              <div className="w-px h-16 bg-primary mt-1 shrink-0" />
+              <p className="text-sm md:text-base text-foreground/70 leading-relaxed font-light">
+                A research-driven applied AI group engineering agentic systems and intelligent
+                enterprise capability across the United Kingdom, United States, and Pan-African markets.
               </p>
-              <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 md:gap-x-12">
-                {[
-                  { icon: Shield, label: "Responsible AI Governance" },
-                  { icon: Zap, label: "Enterprise-Grade Architecture" },
-                  { icon: Brain, label: "Agentic Intelligence" },
-                  { icon: Target, label: "Outcome-Driven Delivery" }
-                ].map((item, index) => (
-                  <div key={index} className="flex items-center gap-2 text-foreground/60 hover:text-foreground transition-colors">
-                    <item.icon className="w-4 h-4 text-primary" />
-                    <span className="text-xs md:text-sm font-medium tracking-wide uppercase">
-                      {item.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
             </motion.div>
 
-            {/* Category tabs */}
-            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 lg:gap-12 pt-12">
-              {[
-                { icon: FlaskConical, label: "R&D & Prototyping", href: "/products" },
-                { icon: Brain, label: "Agentic AI Systems", href: "/products" },
-                { icon: GraduationCap, label: "Consulting & Training", href: "/about" },
-                { icon: Target, label: "Strategic Advisory", href: "/contact" }
-              ].map((item, index) => (
-                <Link
-                  key={index}
-                  to={item.href}
-                  className="group flex items-center gap-3 px-6 py-3 rounded-full glass-card border border-border/30 hover:border-primary/50 transition-all duration-300 hover:shadow-glow"
-                >
-                  <item.icon className="w-5 h-5 text-primary group-hover:scale-110 transition-transform" />
-                  <span className="text-sm md:text-base text-foreground/80 group-hover:text-foreground transition-colors font-medium">
-                    {item.label}
-                  </span>
-                </Link>
-              ))}
-            </div>
-
-            {/* Scroll indicator */}
-            <div className="pt-16">
-              <div className="inline-flex flex-col items-center gap-2 opacity-60">
-                <span className="text-xs text-muted-foreground uppercase tracking-widest">Explore</span>
-                <div className="w-px h-12 bg-gradient-to-b from-primary/50 to-transparent animate-pulse" />
-              </div>
-            </div>
+            {/* Squared CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.45 }}
+              className="flex flex-wrap items-center gap-2"
+            >
+              <Link
+                to="/contact"
+                className="group inline-flex items-center justify-center px-12 py-5 border border-foreground/30 hover:border-primary hover:bg-primary/10 text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
+              >
+                Let's Go
+                <ArrowRight className="ml-4 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <Link
+                to="/about"
+                className="inline-flex items-center justify-center px-10 py-5 text-foreground/60 hover:text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-colors"
+              >
+                Discover
+              </Link>
+            </motion.div>
           </div>
         </div>
+
+        {/* Bottom info cards — TECHNOLOGY / INNOVATION */}
+        <motion.div
+          className="absolute bottom-0 right-0 z-10 hidden md:grid grid-cols-2 max-w-3xl w-full"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          {[
+            {
+              label: "Technology",
+              text: "Agentic AI, intelligent systems, and enterprise-grade architecture engineered for the next decade.",
+            },
+            {
+              label: "Innovation",
+              text: "Applied research and capability-building across frontier technologies and emerging markets.",
+            },
+          ].map((card) => (
+            <div
+              key={card.label}
+              className="border-l border-t border-foreground/10 bg-background/50 backdrop-blur-md p-6 lg:p-8"
+            >
+              <h3 className="text-[11px] tracking-[0.4em] uppercase text-foreground font-semibold mb-3">
+                {card.label}
+              </h3>
+              <p className="text-xs text-foreground/60 leading-relaxed font-light">
+                {card.text}
+              </p>
+            </div>
+          ))}
+        </motion.div>
       </section>
+
 
       {/* What We Do Section */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
