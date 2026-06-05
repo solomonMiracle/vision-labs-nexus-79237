@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logoImage from '@/assets/vizionmind-logo.jpeg';
+import logoImage from '@/assets/vizionmind-logo-new.png';
 
 interface FooterLink {
   title: string;
