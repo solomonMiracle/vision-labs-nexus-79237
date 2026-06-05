@@ -223,6 +223,88 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Platforms Section — group hub */}
+      <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-12 gap-10 mb-16 items-end">
+              <div className="lg:col-span-7 space-y-5">
+                <Badge variant="outline" className="border-primary/40 text-[11px] tracking-[0.4em] uppercase">
+                  Platforms in Development
+                </Badge>
+                <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95]">
+                  Long-horizon platforms.
+                  <br />
+                  <span className="text-primary">Engineered with intent.</span>
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-foreground/70 leading-relaxed">
+                  Three institutional-grade platforms are under active research and development across the
+                  group. Each is positioned to mature into enterprise software for institutions operating in
+                  complex, regulated, or data-intensive environments.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-px bg-border/40">
+              {[
+                {
+                  icon: BarChart3,
+                  name: "Analytical Intelligence",
+                  tagline: "Sophisticated analytical infrastructure",
+                  desc: "Unified data, agentic reasoning, and governed decision workflows for enterprise environments.",
+                  href: "/platforms/analytical-intelligence",
+                },
+                {
+                  icon: Satellite,
+                  name: "Space Intelligence",
+                  tagline: "Geospatial & Earth observation",
+                  desc: "Satellite-derived analytics, change detection, and location intelligence for institutional use.",
+                  href: "/platforms/space-intelligence",
+                },
+                {
+                  icon: Boxes,
+                  name: "Digital Twin",
+                  tagline: "Operational system mirrors",
+                  desc: "Live digital representations of physical and operational systems for simulation and decision support.",
+                  href: "/platforms/digital-twin",
+                },
+              ].map((p) => (
+                <Link
+                  key={p.name}
+                  to={p.href}
+                  className="group bg-background p-8 md:p-10 hover:bg-background/60 transition-colors flex flex-col gap-6 min-h-[340px]"
+                >
+                  <div className="flex items-start justify-between">
+                    <p.icon className="w-10 h-10 text-primary" />
+                    <ArrowUpRight className="w-6 h-6 text-foreground/40 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                  </div>
+                  <div className="space-y-3 flex-1">
+                    <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-primary/80 border border-primary/30 px-2 py-1">
+                      In Development
+                    </span>
+                    <h3 className="font-display text-2xl font-bold leading-tight">{p.name}</h3>
+                    <p className="text-xs text-foreground/50 italic">{p.tagline}</p>
+                    <p className="text-sm text-foreground/70 leading-relaxed">{p.desc}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-12 flex justify-center">
+              <Link
+                to="/platforms"
+                className="group inline-flex items-center gap-3 text-[11px] tracking-[0.4em] uppercase text-foreground/70 hover:text-primary transition-colors"
+              >
+                Explore all platforms
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Partners Carousel */}
       <AnimatedCarousel 
         title="Powered by Leading Technologies"
