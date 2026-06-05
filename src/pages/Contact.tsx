@@ -274,11 +274,12 @@ const Contact = () => {
 
                     <Button 
                       type="submit" 
-                      size="lg" 
+                      size="lg"
+                      disabled={submitting}
                       className="w-full h-12 bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg shadow-primary/25"
                     >
                       <Send className="w-4 h-4 mr-2" />
-                      Send Message
+                      {submitting ? "Sending..." : "Send Message"}
                     </Button>
                   </form>
                 </div>
