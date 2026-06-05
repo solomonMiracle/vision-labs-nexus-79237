@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin, Linkedin, Twitter, Facebook, Sparkles } from "lucide-react";
-import logo from "@/assets/vizionmind-logo.jpeg";
+import logo from "@/assets/vizionmind-logo-new.png";
 
 export const Footer = () => {
   return (

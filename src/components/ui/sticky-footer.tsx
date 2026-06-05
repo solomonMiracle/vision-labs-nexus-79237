@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
 import { Button } from './button';
 import { Link } from 'react-router-dom';
-import logo from "@/assets/vizionmind-logo.jpeg";
+import logo from "@/assets/vizionmind-logo-new.png";
 
 interface FooterLink {
   title: string;

@@ -3,7 +3,7 @@ import { TimelineContent } from "@/components/ui/timeline-animation";
 import { VerticalCutReveal } from "@/components/ui/vertical-cut-reveal";
 import { ArrowRight } from "lucide-react";
 import { useRef } from "react";
-import heroLogo from "@/assets/vizionmind-logo.jpeg";
+import heroLogo from "@/assets/vizionmind-logo-new.png";
 
 export default function AboutSection1() {
   const heroRef = useRef<HTMLDivElement>(null);

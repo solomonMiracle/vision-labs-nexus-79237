@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FacebookIcon, InstagramIcon, LinkedinIcon, YoutubeIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logoImage from '@/assets/vizionmind-logo.jpeg';
+import logoImage from '@/assets/vizionmind-logo-new.png';
 
 interface FooterLink {
   title: string;
@@ -68,12 +68,12 @@ export function Footer() {
             className="h-16 w-auto object-contain" 
           />
           <p className="text-muted-foreground mt-8 text-sm md:mt-0">
-            © {new Date().getFullYear()} VizionMinds Technology Group. All rights reserved.
+            © 2026 VizionMinds Technology Group. All rights reserved.
           </p>
           <div className="text-muted-foreground text-xs space-y-1 mt-3">
-            <p><strong>Vizionminds LTD</strong> — Registered in England and Wales (United Kingdom)</p>
-            <p><strong>Vision Labs LTD</strong> — Registered in Nigeria</p>
-            <p className="mt-2 text-muted-foreground/70">Operating across UK, United States, and Pan-African markets</p>
+            <p>Vizionminds LTD — Registered in England and Wales (United Kingdom)</p>
+            <p>Vision Labs LTD — Registered in Nigeria</p>
+            <p className="mt-2 text-muted-foreground/70">Operating across UK, United States, and Pan-African markets.</p>
           </div>
         </AnimatedContainer>
 

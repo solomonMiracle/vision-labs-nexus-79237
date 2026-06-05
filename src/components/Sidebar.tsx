@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Home, Package, Info, TrendingUp, Mail, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logo from "@/assets/vizionmind-logo.jpeg";
+import logo from "@/assets/vizionmind-logo-new.png";
 
 export const Sidebar = () => {
   const [isOpen, setIsOpen] = useState(false);
