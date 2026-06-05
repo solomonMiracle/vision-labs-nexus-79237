@@ -80,9 +80,9 @@ const Services = () => {
               capability, and applied R&D.
             </h1>
             <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-              VizionMinds Technology Group delivers professional services across applied AI, agentic systems,
-              and technology research — partnering with institutions and enterprises that need to move
-              deliberately on intelligent infrastructure.
+              VizionMinds Technology Group delivers professional services across applied research,
+              intelligent systems, and technology advisory, partnering with institutions and enterprises
+              that need to move deliberately on modern infrastructure.
             </p>
           </div>
         </div>
@@ -116,7 +116,7 @@ const Services = () => {
                     {service.deliverables.map((d) => (
                       <li
                         key={d}
-                        className="text-sm text-foreground/60 flex items-start gap-2 before:content-['—'] before:text-primary before:font-bold"
+                        className="text-sm text-foreground/60 flex items-start gap-2 before:content-['•'] before:text-primary before:font-bold"
                       >
                         <span>{d}</span>
                       </li>

@@ -21,10 +21,10 @@ const Impact = () => {
     <>
       <Helmet>
         <title>Our Impact | VizionMinds</title>
-        <meta name="description" content="Transforming lives through innovative solutions across education, healthcare, and financial services in Africa and beyond." />
+        <meta name="description" content="Our work across education, healthcare, and financial services in the UK, US, and Pan-African markets." />
         <link rel="canonical" href="https://www.viziontechnology.com/impact" />
         <meta property="og:title" content="Our Impact | VizionMinds" />
-        <meta property="og:description" content="Transforming lives through innovative solutions across education, healthcare, and financial services in Africa and beyond." />
+        <meta property="og:description" content="Our work across education, healthcare, and financial services in the UK, US, and Pan-African markets." />
         <meta property="og:url" content="https://www.viziontechnology.com/impact" />
       </Helmet>
     <div className="min-h-screen">
@@ -53,13 +53,13 @@ const Impact = () => {
               Our Impact
             </Badge>
             <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold px-4">
-              Our Impact —{" "}
+              Our Impact:{" "}
               <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
                 Making a Difference
               </span>
             </h1>
             <p className="text-sm md:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-4 font-light">
-              Transforming lives through innovative solutions across Africa and beyond
+              Practical work across education, healthcare, and financial services in the UK, US, and Pan-African markets.
             </p>
             <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full group">
               <Link to="/products" className="flex items-center gap-2">
@@ -111,7 +111,7 @@ const Impact = () => {
                   designation: "1M+ Students Reached",
                   content: (
                     <div className="space-y-3">
-                      <p className="text-sm">Empowering students and educators with AI-powered learning platforms that adapt to individual needs.</p>
+                      <p className="text-sm">Supporting students and educators with adaptive learning platforms that respond to individual needs.</p>
                       <div className="flex flex-wrap gap-2">
                         <span className="px-3 py-1 bg-primary/10 rounded-full text-xs">1M+ Students</span>
                         <span className="px-3 py-1 bg-primary/10 rounded-full text-xs">200+ Schools</span>
@@ -127,7 +127,7 @@ const Impact = () => {
                   designation: "500K+ Patients Served",
                   content: (
                     <div className="space-y-3">
-                      <p className="text-sm">Revolutionizing patient care through intelligent diagnostic tools and predictive health analytics.</p>
+                      <p className="text-sm">Improving patient care through intelligent diagnostic tools and predictive health analytics.</p>
                       <div className="flex flex-wrap gap-2">
                         <span className="px-3 py-1 bg-secondary/10 rounded-full text-xs">500K+ Patients</span>
                         <span className="px-3 py-1 bg-secondary/10 rounded-full text-xs">100+ Clinics</span>
@@ -143,7 +143,7 @@ const Impact = () => {
                   designation: "50K+ Active Users",
                   content: (
                     <div className="space-y-3">
-                      <p className="text-sm">Blockchain-powered financial services for underserved communities across Africa.</p>
+                      <p className="text-sm">Blockchain financial services for underserved communities across Africa.</p>
                       <div className="flex flex-wrap gap-2">
                         <span className="px-3 py-1 bg-tertiary/10 rounded-full text-xs">50K+ Users</span>
                         <span className="px-3 py-1 bg-tertiary/10 rounded-full text-xs">15 Countries</span>
@@ -174,7 +174,7 @@ const Impact = () => {
                   Transform Your Organization
                 </h3>
                 <p className="text-sm md:text-base text-muted-foreground mb-6 flex-grow">
-                  Partner with us to bring cutting-edge AI solutions to your institution and create lasting impact in your community.
+                  Partner with us to bring practical, research-led technology to your institution and create lasting impact in your community.
                 </p>
                 <Button size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-full">
                   <Link to="/contact" className="flex items-center justify-center gap-2">

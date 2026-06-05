@@ -57,39 +57,45 @@ const footerLinks: FooterSection[] = [
 
 export function Footer() {
   return (
-    <footer className="md:rounded-t-6xl relative w-full max-w-6xl mx-auto flex flex-col items-center justify-center rounded-t-4xl border-t border-border bg-[radial-gradient(35%_128px_at_50%_0%,hsl(var(--primary)/8%),transparent)] px-6 py-12 lg:py-16">
+    <footer className="relative w-full max-w-7xl mx-auto border-t border-border bg-[radial-gradient(40%_140px_at_50%_0%,hsl(var(--primary)/8%),transparent)] px-6 py-14 lg:py-20">
       <div className="bg-foreground/20 absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 rounded-full blur" />
 
-      <div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
-        <AnimatedContainer className="space-y-4">
-          <img 
+      <div className="grid w-full gap-12 lg:grid-cols-12 lg:gap-16">
+        <AnimatedContainer className="lg:col-span-5 space-y-6">
+          <img
             src={logoImage}
-            alt="Vizion Minds Technology Group"
-            className="h-16 w-auto object-contain" 
+            alt="VizionMinds Technology"
+            className="h-14 w-auto object-contain"
           />
-          <p className="text-muted-foreground mt-8 text-sm md:mt-0">
-            © 2026 VizionMinds Technology Group. All rights reserved.
-          </p>
-          <div className="text-muted-foreground text-xs space-y-1 mt-3">
-            <p>Vizionminds LTD — Registered in England and Wales (United Kingdom)</p>
-            <p>Vision Labs LTD — Registered in Nigeria</p>
-            <p className="mt-2 text-muted-foreground/70">Operating across UK, United States, and Pan-African markets.</p>
+          <div className="space-y-3 text-sm leading-relaxed">
+            <p className="text-foreground font-medium">
+              © 2026 VizionMinds Technology Group. All rights reserved.
+            </p>
+            <p className="text-muted-foreground">
+              Vizionminds LTD, Registered in England and Wales (United Kingdom)
+            </p>
+            <p className="text-muted-foreground">
+              Vision Labs LTD, Registered in Nigeria
+            </p>
+            <p className="text-muted-foreground/80 pt-2 text-xs tracking-wide">
+              Operating across the UK, United States, and Pan-African markets.
+            </p>
           </div>
         </AnimatedContainer>
 
-        <div className="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4 xl:col-span-2 xl:mt-0">
+        <div className="lg:col-span-7 grid grid-cols-2 gap-8 md:grid-cols-4">
           {footerLinks.map((section, index) => (
             <AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
-              <div className="mb-10 md:mb-0">
-                <h3 className="text-xs font-semibold text-foreground">{section.label}</h3>
-                <ul className="text-muted-foreground mt-4 space-y-2 text-sm">
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">{section.label}</h3>
+                <ul className="text-muted-foreground mt-4 space-y-2.5 text-sm">
                   {section.links.map((link) => (
                     <li key={link.title}>
                       <Link
                         to={link.href}
                         className="hover:text-foreground inline-flex items-center transition-all duration-300"
                       >
-                        {link.icon && <link.icon className="me-1 size-4" />}
+                        {link.icon && <link.icon className="me-1.5 size-4" />}
                         {link.title}
                       </Link>
                     </li>

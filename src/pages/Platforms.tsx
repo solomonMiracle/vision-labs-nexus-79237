@@ -22,7 +22,7 @@ const platforms = [
     icon: Satellite,
     tagline: "Geospatial and Earth observation intelligence",
     description:
-      "Applied research into satellite-derived analytics, change detection, and location intelligence — building toward a platform for institutional and enterprise users.",
+      "Applied research into satellite-derived analytics, change detection, and location intelligence, building toward a platform for institutional and enterprise users.",
     status: "In Development",
   },
   {

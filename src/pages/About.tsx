@@ -72,7 +72,7 @@ const About = () => {
                 {
                   icon: FlaskConical,
                   title: "Research & Development",
-                  description: "We conduct applied research into agentic AI and intelligent systems. Our R&D explores prototypes, early-stage product concepts, and technical innovations across critical sectors—building toward future in-house software and platforms.",
+                  description: "We conduct applied research into intelligent systems. Our R&D explores prototypes, early-stage product concepts, and technical innovations across critical sectors, building toward future in-house software and platforms.",
                   gradient: "from-blue-500 to-cyan-500"
                 },
                 {
@@ -84,7 +84,7 @@ const About = () => {
                 {
                   icon: GraduationCap,
                   title: "Capability Building & Training",
-                  description: "We provide technical training and capability development programmes. Our focus includes AI literacy, system design, and modern software engineering—helping teams build skills for the future of work.",
+                  description: "We provide technical training and capability development programmes. Our focus includes technical literacy, system design, and modern software engineering, helping teams build skills for the future of work.",
                   gradient: "from-yellow-500 to-orange-500"
                 }
               ].map((item, index) => (
@@ -136,7 +136,7 @@ const About = () => {
                 </div>
               </div>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Within healthcare, our research explores how AI can support clinical decision-making, operational efficiency, and care coordination—without replacing human judgement. We prioritise responsible AI deployment and regulatory alignment.
+                Within healthcare, our research explores how intelligent systems can support clinical decision-making, operational efficiency, and care coordination, without replacing human judgement. We prioritise responsible deployment and regulatory alignment.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                 This is an early-stage R&D initiative focused on understanding how intelligent systems can augment healthcare professionals. We are researching prototypes for clinical workflow support and health system optimisation.
@@ -209,7 +209,7 @@ const About = () => {
                 Our Vision
               </h2>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                We aim to become a trusted partner for organisations seeking to understand and adopt intelligent technologies responsibly. Our vision is to build research and consulting capabilities that create lasting value—advancing applied AI while maintaining the highest standards of ethics and governance.
+                We aim to become a trusted partner for organisations seeking to understand and adopt intelligent technologies responsibly. Our vision is to build research and consulting capabilities that create lasting value, advancing applied research while maintaining the highest standards of ethics and governance.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                 As an early-stage company, we are focused on building strong foundations: deep technical expertise, meaningful client relationships, and exploratory R&D that will inform future product development. We balance ambition with responsible growth, ensuring our work meets the expectations of enterprise clients, partners, and regulators.
@@ -270,10 +270,10 @@ const About = () => {
                 VizionMinds Technology Group was founded to advance applied AI research and responsible technology development. The founding team brings together expertise in software engineering, AI systems, and enterprise technology consulting.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-4">
-                Our leadership has experience delivering technology projects across the United Kingdom, United States, and Pan-African markets. We maintain a product-led mindset—even as an early-stage research company—ensuring our work is always oriented toward practical application and future commercialisation.
+                Our leadership has experience delivering technology projects across the United Kingdom, United States, and Pan-African markets. We maintain a product-led mindset, even as an early-stage research company, ensuring our work is always oriented toward practical application and future commercialisation.
               </p>
               <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                The company is positioned at the intersection of consulting, R&D, and capability-building. We leverage insights from client engagements to inform our research agenda, while our exploratory work strengthens the depth and credibility of our advisory practice.
+                The company is positioned at the intersection of consulting, R&D, and capability-building. We draw on insights from client engagements to inform our research agenda, while our exploratory work strengthens the depth and credibility of our advisory practice.
               </p>
             </div>
           </div>

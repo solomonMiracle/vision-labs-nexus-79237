@@ -48,7 +48,7 @@ const Page = () => (
             <span className="text-primary">Twin</span> Platform.
           </h1>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-            A research initiative engineering digital twin infrastructure for physical and operational systems —
+            A research initiative engineering digital twin infrastructure for physical and operational systems,
             enabling simulation, monitoring, and intelligent decision support across critical sectors.
           </p>
         </div>
