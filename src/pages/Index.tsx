@@ -379,25 +379,58 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Innovation Tracks Section */}
+      {/* Capabilities — what we work on */}
       <section className="py-24 md:py-32 relative overflow-hidden border-t border-border/50 z-20 bg-background">
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-16 space-y-4">
-              <Badge variant="outline" className="px-4 py-2 text-sm border-primary/50 font-display">
-                Innovation Tracks
-              </Badge>
-              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold">
-                <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                  R&D Focus Areas
-                </span>
-              </h2>
-              <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-                Exploring intelligent technologies across sectors with high potential for future product development
-              </p>
+        <div className="container mx-auto px-6 lg:px-10 relative z-10">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
+              <div className="lg:col-span-7">
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
+                  CP — Capabilities
+                </p>
+                <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.05]">
+                  The disciplines underneath the work.
+                </h2>
+              </div>
+              <div className="lg:col-span-5">
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+                  Eight technical practices that compose into every engagement — research, prototypes, and applied systems alike.
+                </p>
+              </div>
             </div>
 
-            <FeaturesSectionWithHoverEffects />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-border/40">
+              {[
+                { code: "CP-01", title: "Agentic Systems", body: "Multi-step reasoning agents, tool use, and orchestration patterns for enterprise workflows." },
+                { code: "CP-02", title: "Applied ML", body: "Domain-specific model adaptation, fine-tuning, and evaluation under real operating constraints." },
+                { code: "CP-03", title: "Geospatial AI", body: "Earth observation, remote sensing, and spatial inference applied to agriculture and infrastructure." },
+                { code: "CP-04", title: "Decision Intelligence", body: "Forecasting, optimisation, and analytics layered on top of operational data." },
+                { code: "CP-05", title: "Data Engineering", body: "Pipelines, governance, and infrastructure that make AI viable at production scale." },
+                { code: "CP-06", title: "Human–AI Interfaces", body: "Interaction design for agentic and analytical systems used by domain experts." },
+                { code: "CP-07", title: "Evaluation & Safety", body: "Benchmarks, red-teaming, and monitoring practices for systems in regulated environments." },
+                { code: "CP-08", title: "Capability Building", body: "Embedded teams, internal upskilling, and research transfer for client organisations." },
+              ].map((c, i) => (
+                <motion.div
+                  key={c.code}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.04 }}
+                  className={`group relative p-7 lg:p-8 border-b border-border/40 md:[&:nth-child(odd)]:border-r lg:[&]:border-r lg:[&:nth-child(4n)]:border-r-0 border-border/40 hover:bg-muted/20 transition-colors`}
+                >
+                  <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
+                    {c.code}
+                  </p>
+                  <h3 className="font-display text-lg md:text-xl font-medium tracking-tight mb-3">
+                    {c.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {c.body}
+                  </p>
+                  <ArrowUpRight className="absolute top-7 right-7 h-4 w-4 text-muted-foreground/40 group-hover:text-foreground transition-colors" strokeWidth={1.5} />
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
