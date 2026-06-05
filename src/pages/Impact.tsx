@@ -210,6 +210,7 @@ const Impact = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 

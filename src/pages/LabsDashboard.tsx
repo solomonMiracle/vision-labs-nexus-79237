@@ -268,6 +268,7 @@ const LabsDashboard = () => {
 
       <StickyFooter />
     </div>
+  </>
   );
 };
 

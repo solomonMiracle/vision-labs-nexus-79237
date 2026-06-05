@@ -282,6 +282,7 @@ const About = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 

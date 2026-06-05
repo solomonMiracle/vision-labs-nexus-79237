@@ -161,6 +161,7 @@ const Platforms = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 

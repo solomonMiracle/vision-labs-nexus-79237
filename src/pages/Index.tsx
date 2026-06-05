@@ -486,6 +486,7 @@ const Index = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 
