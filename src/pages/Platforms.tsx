@@ -1,0 +1,157 @@
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/ui/footer-section";
+import { Badge } from "@/components/ui/badge";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import { ArrowUpRight, BarChart3, Satellite, Boxes, Leaf, Stethoscope, Landmark } from "lucide-react";
+
+const platforms = [
+  {
+    name: "Analytical Intelligence Platform",
+    slug: "/platforms/analytical-intelligence",
+    icon: BarChart3,
+    tagline: "Sophisticated analytical infrastructure",
+    description:
+      "A research initiative engineering a unified analytical platform for enterprise data, decision intelligence, and agentic reasoning across operational domains.",
+    status: "In Development",
+  },
+  {
+    name: "Space Intelligence Platform",
+    slug: "/platforms/space-intelligence",
+    icon: Satellite,
+    tagline: "Geospatial and Earth observation intelligence",
+    description:
+      "Applied research into satellite-derived analytics, change detection, and location intelligence — building toward a platform for institutional and enterprise users.",
+    status: "In Development",
+  },
+  {
+    name: "Digital Twin Platform",
+    slug: "/platforms/digital-twin",
+    icon: Boxes,
+    tagline: "Simulated systems and operational mirrors",
+    description:
+      "Researching digital twin architectures that mirror physical and operational systems for monitoring, simulation, and decision support across critical sectors.",
+    status: "In Development",
+  },
+];
+
+const initiatives = [
+  { icon: Leaf, name: "AgriSpace", focus: "Intelligent agriculture and food systems" },
+  { icon: Stethoscope, name: "Medical", focus: "Responsible AI for healthcare operations" },
+  { icon: Landmark, name: "Finance", focus: "Agentic systems for financial intelligence" },
+];
+
+const Platforms = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+
+      {/* Hero */}
+      <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-25">
+            <source src="/hero-tech-video.mp4" type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/60 to-background" />
+        </div>
+        <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10">
+          <div className="max-w-4xl">
+            <Badge variant="outline" className="mb-6 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
+              Platforms
+            </Badge>
+            <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
+              Platforms in
+              <br />
+              <span className="text-primary">development.</span>
+            </h1>
+            <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
+              Our platforms are research and engineering initiatives, designed to mature into institutional-grade
+              software products. Each represents a long-horizon commitment to a specific category of intelligence.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Platforms list */}
+      <section className="py-20 md:py-28">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20">
+          <div className="max-w-6xl mx-auto space-y-4">
+            {platforms.map((p, i) => (
+              <motion.div
+                key={p.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: i * 0.1 }}
+              >
+                <Link
+                  to={p.slug}
+                  className="group grid md:grid-cols-12 gap-6 p-8 md:p-10 border border-border/40 hover:border-primary/50 transition-colors bg-background/40"
+                >
+                  <div className="md:col-span-1 flex md:flex-col items-center md:items-start gap-3 text-[10px] tracking-[0.4em] uppercase text-foreground/40">
+                    <span>0{i + 1}</span>
+                  </div>
+                  <div className="md:col-span-2">
+                    <p.icon className="w-10 h-10 text-primary" />
+                  </div>
+                  <div className="md:col-span-7 space-y-3">
+                    <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-primary/80 border border-primary/30 px-2 py-1">
+                      {p.status}
+                    </span>
+                    <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight group-hover:text-primary transition-colors">
+                      {p.name}
+                    </h2>
+                    <p className="text-sm text-foreground/60 italic">{p.tagline}</p>
+                    <p className="text-foreground/70 leading-relaxed">{p.description}</p>
+                  </div>
+                  <div className="md:col-span-2 flex md:justify-end items-start">
+                    <ArrowUpRight className="w-8 h-8 text-foreground/40 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Research Initiatives */}
+      <section className="py-20 md:py-28 border-t border-border/40">
+        <div className="container mx-auto px-6 md:px-12 lg:px-20">
+          <div className="max-w-6xl mx-auto">
+            <div className="mb-12 max-w-2xl">
+              <Badge variant="outline" className="mb-4 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
+                Research Initiatives
+              </Badge>
+              <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
+                Sector R&D prototypes.
+              </h2>
+              <p className="text-foreground/70 leading-relaxed">
+                Cross-cutting research streams exploring how our platforms could apply to specific sectors.
+                These are early-stage prototypes, not finished consumer products.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {initiatives.map((init) => (
+                <div
+                  key={init.name}
+                  className="p-8 border border-border/40 hover:border-primary/40 transition-colors bg-background/40 space-y-4"
+                >
+                  <init.icon className="w-8 h-8 text-primary" />
+                  <h3 className="font-display text-xl font-bold">{init.name}</h3>
+                  <p className="text-sm text-foreground/60">{init.focus}</p>
+                  <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-foreground/40 pt-2 border-t border-border/40 w-full">
+                    R&D Prototype
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+};
+
+export default Platforms;

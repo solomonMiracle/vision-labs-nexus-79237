@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import logoImage from "@/assets/vizionmind-logo.jpeg";
@@ -8,23 +8,55 @@ import { useMusic } from "@/contexts/MusicContext";
 
 import gsap from "gsap";
 
+interface NavLink {
+  name: string;
+  path?: string;
+  children?: { name: string; path: string; description?: string }[];
+}
+
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showVolumeControl, setShowVolumeControl] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const dropdownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
   const music = useMusic();
 
   const isActive = (path: string) => location.pathname === path;
+  const isParentActive = (children?: { path: string }[]) =>
+    children?.some((c) => location.pathname.startsWith(c.path)) ?? false;
 
-  const navLinks = [
+  const navLinks: NavLink[] = [
     { name: "Home", path: "/" },
-    { name: "Technology", path: "/products" },
-    { name: "About", path: "/about" },
+    {
+      name: "Platforms",
+      children: [
+        { name: "All Platforms", path: "/platforms", description: "Overview of platforms in development" },
+        { name: "Analytical Intelligence", path: "/platforms/analytical-intelligence", description: "Enterprise analytical platform" },
+        { name: "Space Intelligence", path: "/platforms/space-intelligence", description: "Geospatial & Earth observation" },
+        { name: "Digital Twin", path: "/platforms/digital-twin", description: "Operational system mirrors" },
+      ],
+    },
+    { name: "Services", path: "/services" },
     { name: "Impact", path: "/impact" },
-    { name: "Space", path: "/space" },
-    { name: "Contact", path: "/contact" },
-    { name: "Minds", path: "/minds" },
+    {
+      name: "Company",
+      children: [
+        { name: "About", path: "/about", description: "Group overview & leadership" },
+        { name: "Contact", path: "/contact", description: "Get in touch" },
+      ],
+    },
   ];
+
+  const openDrop = (name: string) => {
+    if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+    setOpenDropdown(name);
+  };
+  const closeDrop = () => {
+    if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+    dropdownTimer.current = setTimeout(() => setOpenDropdown(null), 150);
+  };
 
   useEffect(() => {
     // GSAP animation for nav on scroll
@@ -63,20 +95,72 @@ export const Navigation = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
-                    isActive(link.path) 
-                      ? "text-primary bg-primary/5" 
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                if (link.children) {
+                  const active = isParentActive(link.children);
+                  return (
+                    <div
+                      key={link.name}
+                      className="relative"
+                      onMouseEnter={() => openDrop(link.name)}
+                      onMouseLeave={closeDrop}
+                    >
+                      <button
+                        className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                          active
+                            ? "text-primary bg-primary/5"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        }`}
+                      >
+                        {link.name}
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                      <AnimatePresence>
+                        {openDropdown === link.name && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 6 }}
+                            transition={{ duration: 0.15 }}
+                            className="absolute left-0 top-full pt-2 w-72 z-50"
+                          >
+                            <div className="bg-background/95 backdrop-blur-md border border-border/60 rounded-lg shadow-2xl overflow-hidden">
+                              {link.children.map((child) => (
+                                <Link
+                                  key={child.path}
+                                  to={child.path}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className="block px-4 py-3 hover:bg-primary/5 border-b border-border/30 last:border-b-0 transition-colors"
+                                >
+                                  <div className="text-sm font-medium text-foreground">{child.name}</div>
+                                  {child.description && (
+                                    <div className="text-xs text-muted-foreground mt-0.5">{child.description}</div>
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path!}
+                    className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                      isActive(link.path!)
+                        ? "text-primary bg-primary/5"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
             </div>
+
 
             {/* Music Control & CTA Button - Desktop */}
             <div className="hidden lg:flex items-center gap-3">
@@ -186,34 +270,71 @@ export const Navigation = () => {
               </div>
 
               {/* Menu Items */}
-              <nav className="flex-1 flex flex-col justify-center space-y-6">
+              <nav className="flex-1 flex flex-col justify-center space-y-4 overflow-y-auto">
                 {navLinks.map((link, index) => (
                   <motion.div
-                    key={link.path}
+                    key={link.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.08 }}
+                    transition={{ delay: index * 0.06 }}
                   >
-                    <Link
-                      to={link.path}
-                      className={`group relative text-3xl font-bold transition-colors block py-2 ${
-                        isActive(link.path)
-                          ? "text-primary"
-                          : "text-foreground hover:text-primary"
-                      }`}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <span className="relative z-10">{link.name}</span>
-                      {isActive(link.path) && (
-                        <motion.div
-                          layoutId="mobile-active-link"
-                          className="absolute left-0 top-0 -z-0 w-full h-full bg-primary/5 rounded-lg -mx-4 px-4"
-                          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                        />
-                      )}
-                    </Link>
+                    {link.children ? (
+                      <div>
+                        <button
+                          onClick={() =>
+                            setMobileExpanded(mobileExpanded === link.name ? null : link.name)
+                          }
+                          className={`w-full flex items-center justify-between text-2xl font-bold py-2 ${
+                            isParentActive(link.children) ? "text-primary" : "text-foreground"
+                          }`}
+                        >
+                          <span>{link.name}</span>
+                          <ChevronDown
+                            className={`w-5 h-5 transition-transform ${
+                              mobileExpanded === link.name ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <AnimatePresence>
+                          {mobileExpanded === link.name && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              className="overflow-hidden pl-4 mt-2 space-y-2 border-l border-border/40"
+                            >
+                              {link.children.map((child) => (
+                                <Link
+                                  key={child.path}
+                                  to={child.path}
+                                  onClick={() => setIsOpen(false)}
+                                  className={`block py-2 text-base ${
+                                    isActive(child.path)
+                                      ? "text-primary"
+                                      : "text-muted-foreground hover:text-foreground"
+                                  }`}
+                                >
+                                  {child.name}
+                                </Link>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    ) : (
+                      <Link
+                        to={link.path!}
+                        className={`group relative text-2xl font-bold transition-colors block py-2 ${
+                          isActive(link.path!) ? "text-primary" : "text-foreground hover:text-primary"
+                        }`}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        <span className="relative z-10">{link.name}</span>
+                      </Link>
+                    )}
                   </motion.div>
                 ))}
+
                 
                 {/* Music Controls - Mobile */}
                 {music && (
