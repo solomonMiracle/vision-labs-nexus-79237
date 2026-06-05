@@ -47,10 +47,10 @@ const Contact = () => {
 
   const contactCards = [
     {
-      icon: Mail,
-      title: "Email",
-      value: "info@visionminds.com",
-      description: "Send us an email anytime",
+      icon: Building2,
+      title: "Registered Office",
+      value: "VIZIONMINDS LTD",
+      description: "170 West Road, Westcliff-On-Sea, SS0 9DD, England",
       gradient: "from-primary to-secondary"
     },
     {
@@ -63,15 +63,15 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Offices",
-      value: "UK • US • Nigeria",
-      description: "Global presence",
+      value: "UK · US · Nigeria",
+      description: "Operating across global markets",
       gradient: "from-cyan-500 to-blue-500"
     },
     {
       icon: Clock,
       title: "Response Time",
       value: "Within 24 hours",
-      description: "We prioritize your queries",
+      description: "We prioritise your enquiries",
       gradient: "from-amber-500 to-orange-500"
     }
   ];
