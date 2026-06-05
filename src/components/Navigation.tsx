@@ -95,20 +95,72 @@ export const Navigation = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-1">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.path}
-                  to={link.path}
-                  className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
-                    isActive(link.path) 
-                      ? "text-primary bg-primary/5" 
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-                  }`}
-                >
-                  {link.name}
-                </Link>
-              ))}
+              {navLinks.map((link) => {
+                if (link.children) {
+                  const active = isParentActive(link.children);
+                  return (
+                    <div
+                      key={link.name}
+                      className="relative"
+                      onMouseEnter={() => openDrop(link.name)}
+                      onMouseLeave={closeDrop}
+                    >
+                      <button
+                        className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                          active
+                            ? "text-primary bg-primary/5"
+                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        }`}
+                      >
+                        {link.name}
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                      <AnimatePresence>
+                        {openDropdown === link.name && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: 6 }}
+                            transition={{ duration: 0.15 }}
+                            className="absolute left-0 top-full pt-2 w-72 z-50"
+                          >
+                            <div className="bg-background/95 backdrop-blur-md border border-border/60 rounded-lg shadow-2xl overflow-hidden">
+                              {link.children.map((child) => (
+                                <Link
+                                  key={child.path}
+                                  to={child.path}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className="block px-4 py-3 hover:bg-primary/5 border-b border-border/30 last:border-b-0 transition-colors"
+                                >
+                                  <div className="text-sm font-medium text-foreground">{child.name}</div>
+                                  {child.description && (
+                                    <div className="text-xs text-muted-foreground mt-0.5">{child.description}</div>
+                                  )}
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+                return (
+                  <Link
+                    key={link.path}
+                    to={link.path!}
+                    className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                      isActive(link.path!)
+                        ? "text-primary bg-primary/5"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
             </div>
+
 
             {/* Music Control & CTA Button - Desktop */}
             <div className="hidden lg:flex items-center gap-3">
