@@ -84,7 +84,6 @@ const Index = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <img src={heroLogo} alt="Vizion Minds Technology Group Logo" className="w-10 h-10 object-contain" />
               <span className="text-[11px] tracking-[0.45em] uppercase text-foreground/70 font-medium">
                 Here and Now
               </span>

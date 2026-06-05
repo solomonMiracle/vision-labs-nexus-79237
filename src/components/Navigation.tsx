@@ -49,6 +49,8 @@ export const Navigation = () => {
     },
   ];
 
+  const navIndex = ["01", "02", "03", "04", "05"];
+
   const openDrop = (name: string) => {
     if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
     setOpenDropdown(name);
@@ -59,7 +61,6 @@ export const Navigation = () => {
   };
 
   useEffect(() => {
-    // GSAP animation for nav on scroll
     const nav = document.querySelector('nav');
     let lastScroll = 0;
     
@@ -82,38 +83,41 @@ export const Navigation = () => {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/30">
-        <div className="container mx-auto max-w-7xl px-4 md:px-6">
-          <div className="flex items-center justify-between h-14 md:h-16">
+        <div className="container mx-auto max-w-7xl">
+          <div className="flex items-stretch h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center group">
+            <Link to="/" className="flex items-center px-6 lg:px-8 border-r border-border/20 shrink-0 group">
               <img 
                 src={logoImage}
                 alt="Vizion Minds Technology Group Logo"
-                className="h-16 md:h-20 w-auto transition-transform group-hover:scale-105 duration-300 object-contain" 
+                className="h-12 md:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300"
               />
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1">
-              {navLinks.map((link) => {
+            <div className="hidden lg:flex flex-1 items-stretch overflow-x-auto">
+              {navLinks.map((link, i) => {
                 if (link.children) {
                   const active = isParentActive(link.children);
                   return (
                     <div
                       key={link.name}
-                      className="relative"
+                      className="relative border-r border-border/20 flex items-stretch"
                       onMouseEnter={() => openDrop(link.name)}
                       onMouseLeave={closeDrop}
                     >
                       <button
-                        className={`flex items-center gap-1 px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
-                          active
-                            ? "text-primary bg-primary/5"
-                            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        className={`flex items-center px-5 group transition-colors ${
+                          active ? "text-primary" : "text-foreground/60 hover:text-foreground"
                         }`}
                       >
-                        {link.name}
-                        <ChevronDown className="w-3.5 h-3.5" />
+                        <span className="text-[10px] font-mono mr-2 text-primary/40 group-hover:text-primary transition-colors">
+                          {navIndex[i]}
+                        </span>
+                        <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
+                          {link.name}
+                        </span>
+                        <ChevronDown className="ml-2 w-3 h-3 text-foreground/20 group-hover:text-foreground transition-colors" />
                       </button>
                       <AnimatePresence>
                         {openDropdown === link.name && (
@@ -149,28 +153,32 @@ export const Navigation = () => {
                   <Link
                     key={link.path}
                     to={link.path!}
-                    className={`relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                    className={`flex items-center px-5 border-r border-border/20 group transition-colors ${
                       isActive(link.path!)
-                        ? "text-primary bg-primary/5"
-                        : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                        ? "text-primary"
+                        : "text-foreground/60 hover:text-foreground hover:bg-foreground/[0.02]"
                     }`}
                   >
-                    {link.name}
+                    <span className="text-[10px] font-mono mr-2 text-primary/40 group-hover:text-primary transition-colors">
+                      {navIndex[i]}
+                    </span>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
+                      {link.name}
+                    </span>
                   </Link>
                 );
               })}
             </div>
 
-
             {/* Music Control & CTA Button - Desktop */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3 ml-auto px-6">
               {music && (
                 <div className="relative">
                   <Button
-                    variant="outline"
+                    variant="ghost"
                     size="sm"
                     onClick={() => setShowVolumeControl(!showVolumeControl)}
-                    className="rounded-full"
+                    className="text-foreground/40 hover:text-foreground"
                     aria-label={music.isPlaying ? "Mute background music" : "Play background music"}
                   >
                     {music.isPlaying ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
@@ -222,8 +230,8 @@ export const Navigation = () => {
               
               <Button 
                 asChild 
-                size="default"
-                className="rounded-full bg-primary hover:bg-primary/90 font-medium px-6"
+                size="sm"
+                className="bg-primary hover:bg-primary/90 font-medium px-5 text-[11px] tracking-[0.25em] uppercase rounded-none h-10"
               >
                 <Link to="/contact">Get Started</Link>
               </Button>
@@ -231,7 +239,7 @@ export const Navigation = () => {
 
             {/* Mobile Menu Button */}
             <button
-              className="lg:hidden p-2 hover:bg-muted rounded-md transition-colors"
+              className="lg:hidden flex items-center px-4 ml-auto hover:bg-foreground/[0.02] transition-colors"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle menu"
             >
@@ -241,7 +249,7 @@ export const Navigation = () => {
         </div>
       </nav>
 
-      {/* Mobile Menu - Enhanced Design */}
+      {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -397,7 +405,7 @@ export const Navigation = () => {
                 >
                   <Link
                     to="/contact"
-                    className="inline-block w-full text-center px-8 py-4 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary/90 transition-all hover:scale-105 text-lg shadow-lg shadow-primary/20"
+                    className="inline-block w-full text-center px-8 py-4 bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-all hover:scale-105 text-lg shadow-lg shadow-primary/20"
                     onClick={() => setIsOpen(false)}
                   >
                     Get Started
