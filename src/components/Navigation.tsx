@@ -270,34 +270,71 @@ export const Navigation = () => {
               </div>
 
               {/* Menu Items */}
-              <nav className="flex-1 flex flex-col justify-center space-y-6">
+              <nav className="flex-1 flex flex-col justify-center space-y-4 overflow-y-auto">
                 {navLinks.map((link, index) => (
                   <motion.div
-                    key={link.path}
+                    key={link.name}
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.08 }}
+                    transition={{ delay: index * 0.06 }}
                   >
-                    <Link
-                      to={link.path}
-                      className={`group relative text-3xl font-bold transition-colors block py-2 ${
-                        isActive(link.path)
-                          ? "text-primary"
-                          : "text-foreground hover:text-primary"
-                      }`}
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <span className="relative z-10">{link.name}</span>
-                      {isActive(link.path) && (
-                        <motion.div
-                          layoutId="mobile-active-link"
-                          className="absolute left-0 top-0 -z-0 w-full h-full bg-primary/5 rounded-lg -mx-4 px-4"
-                          transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                        />
-                      )}
-                    </Link>
+                    {link.children ? (
+                      <div>
+                        <button
+                          onClick={() =>
+                            setMobileExpanded(mobileExpanded === link.name ? null : link.name)
+                          }
+                          className={`w-full flex items-center justify-between text-2xl font-bold py-2 ${
+                            isParentActive(link.children) ? "text-primary" : "text-foreground"
+                          }`}
+                        >
+                          <span>{link.name}</span>
+                          <ChevronDown
+                            className={`w-5 h-5 transition-transform ${
+                              mobileExpanded === link.name ? "rotate-180" : ""
+                            }`}
+                          />
+                        </button>
+                        <AnimatePresence>
+                          {mobileExpanded === link.name && (
+                            <motion.div
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              className="overflow-hidden pl-4 mt-2 space-y-2 border-l border-border/40"
+                            >
+                              {link.children.map((child) => (
+                                <Link
+                                  key={child.path}
+                                  to={child.path}
+                                  onClick={() => setIsOpen(false)}
+                                  className={`block py-2 text-base ${
+                                    isActive(child.path)
+                                      ? "text-primary"
+                                      : "text-muted-foreground hover:text-foreground"
+                                  }`}
+                                >
+                                  {child.name}
+                                </Link>
+                              ))}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    ) : (
+                      <Link
+                        to={link.path!}
+                        className={`group relative text-2xl font-bold transition-colors block py-2 ${
+                          isActive(link.path!) ? "text-primary" : "text-foreground hover:text-primary"
+                        }`}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        <span className="relative z-10">{link.name}</span>
+                      </Link>
+                    )}
                   </motion.div>
                 ))}
+
                 
                 {/* Music Controls - Mobile */}
                 {music && (
