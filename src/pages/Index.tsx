@@ -132,9 +132,9 @@ const Index = () => {
             >
               <Link
                 to="/contact"
-                className="group inline-flex items-center justify-center px-12 py-5 border border-foreground/30 hover:border-primary hover:bg-primary/10 text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
+                className="group inline-flex items-center justify-center px-12 py-5 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
               >
-                Let's Go
+                Get Started
                 <ArrowRight className="ml-4 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
