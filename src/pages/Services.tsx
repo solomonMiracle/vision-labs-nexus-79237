@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Brain, GraduationCap, FlaskConical, ArrowRight } from "lucide-react";
@@ -47,6 +48,15 @@ const services = [
 
 const Services = () => {
   return (
+    <>
+      <Helmet>
+        <title>Enterprise Services | VizionMinds</title>
+        <meta name="description" content="Applied AI consulting, capability building, and technology R&D engagements for enterprises and institutions." />
+        <link rel="canonical" href="https://www.viziontechnology.com/services" />
+        <meta property="og:title" content="Enterprise Services | VizionMinds" />
+        <meta property="og:description" content="Applied AI consulting, capability building, and technology R&D engagements for enterprises and institutions." />
+        <meta property="og:url" content="https://www.viziontechnology.com/services" />
+      </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
 
@@ -141,6 +151,7 @@ const Services = () => {
 
       <Footer />
     </div>
+  </>
   );
 };
 

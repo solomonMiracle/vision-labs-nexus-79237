@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +16,15 @@ const capabilities = [
 ];
 
 const Page = () => (
+  <>
+    <Helmet>
+      <title>Digital Twin Platform | VizionMinds</title>
+      <meta name="description" content="Researching digital twin architectures that mirror physical and operational systems for simulation and decision support." />
+      <link rel="canonical" href="https://www.viziontechnology.com/platforms/digital-twin" />
+      <meta property="og:title" content="Digital Twin Platform | VizionMinds" />
+      <meta property="og:description" content="Researching digital twin architectures that mirror physical and operational systems for simulation and decision support." />
+      <meta property="og:url" content="https://www.viziontechnology.com/platforms/digital-twin" />
+    </Helmet>
   <div className="min-h-screen bg-background">
     <Navigation />
     <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
@@ -86,6 +96,7 @@ const Page = () => (
 
     <Footer />
   </div>
+  </>
 );
 
 export default Page;

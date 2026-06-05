@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +16,15 @@ const capabilities = [
 ];
 
 const Page = () => (
+  <>
+    <Helmet>
+      <title>Analytical Intelligence Platform | VizionMinds</title>
+      <meta name="description" content="Research into a unified analytical platform for enterprise data, agentic reasoning, and governed decision workflows." />
+      <link rel="canonical" href="https://www.viziontechnology.com/platforms/analytical-intelligence" />
+      <meta property="og:title" content="Analytical Intelligence Platform | VizionMinds" />
+      <meta property="og:description" content="Research into a unified analytical platform for enterprise data, agentic reasoning, and governed decision workflows." />
+      <meta property="og:url" content="https://www.viziontechnology.com/platforms/analytical-intelligence" />
+    </Helmet>
   <div className="min-h-screen bg-background">
     <Navigation />
     <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
@@ -87,6 +97,7 @@ const Page = () => (
 
     <Footer />
   </div>
+  </>
 );
 
 export default Page;
