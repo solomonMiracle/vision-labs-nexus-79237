@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Card } from "@/components/ui/card";
@@ -17,6 +18,15 @@ const Impact = () => {
   ];
 
   return (
+    <>
+      <Helmet>
+        <title>Our Impact | VizionMinds</title>
+        <meta name="description" content="Transforming lives through innovative solutions across education, healthcare, and financial services in Africa and beyond." />
+        <link rel="canonical" href="https://www.viziontechnology.com/impact" />
+        <meta property="og:title" content="Our Impact | VizionMinds" />
+        <meta property="og:description" content="Transforming lives through innovative solutions across education, healthcare, and financial services in Africa and beyond." />
+        <meta property="og:url" content="https://www.viziontechnology.com/impact" />
+      </Helmet>
     <div className="min-h-screen">
       <Navigation />
 

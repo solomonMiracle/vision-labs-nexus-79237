@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Button } from "@/components/ui/button";
@@ -11,6 +12,15 @@ import heroLogo from "@/assets/vizionmind-logo.jpeg";
 
 const Index = () => {
   return (
+    <>
+      <Helmet>
+        <title>VizionMinds Technology Group | Applied AI</title>
+        <meta name="description" content="Research-driven applied AI consultancy. Agentic systems, enterprise R&D, and capability building across the UK, US, and Pan-African markets." />
+        <link rel="canonical" href="https://www.viziontechnology.com/" />
+        <meta property="og:title" content="VizionMinds Technology Group | Applied AI" />
+        <meta property="og:description" content="Research-driven applied AI consultancy. Agentic systems, enterprise R&D, and capability building across the UK, US, and Pan-African markets." />
+        <meta property="og:url" content="https://www.viziontechnology.com/" />
+      </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
       

@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Card } from "@/components/ui/card";
@@ -61,6 +62,15 @@ const Contact = () => {
   ];
 
   return (
+    <>
+      <Helmet>
+        <title>Contact Us | VizionMinds</title>
+        <meta name="description" content="Partner with VizionMinds to build intelligent systems that drive real impact. Get in touch for AI consulting and R&D." />
+        <link rel="canonical" href="https://www.viziontechnology.com/contact" />
+        <meta property="og:title" content="Contact Us | VizionMinds" />
+        <meta property="og:description" content="Partner with VizionMinds to build intelligent systems that drive real impact. Get in touch for AI consulting and R&D." />
+        <meta property="og:url" content="https://www.viziontechnology.com/contact" />
+      </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
       

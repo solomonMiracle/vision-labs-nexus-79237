@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Badge } from "@/components/ui/badge";
@@ -43,6 +44,15 @@ const initiatives = [
 
 const Platforms = () => {
   return (
+    <>
+      <Helmet>
+        <title>Platforms in Development | VizionMinds</title>
+        <meta name="description" content="Research initiatives engineering institutional-grade platforms: analytical intelligence, space intelligence, and digital twin systems." />
+        <link rel="canonical" href="https://www.viziontechnology.com/platforms" />
+        <meta property="og:title" content="Platforms in Development | VizionMinds" />
+        <meta property="og:description" content="Research initiatives engineering institutional-grade platforms: analytical intelligence, space intelligence, and digital twin systems." />
+        <meta property="og:url" content="https://www.viziontechnology.com/platforms" />
+      </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
 

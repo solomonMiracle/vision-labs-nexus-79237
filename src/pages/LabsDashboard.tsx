@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { StickyFooter } from "@/components/ui/sticky-footer";
 import { Button } from "@/components/ui/button";
@@ -42,6 +43,15 @@ const LabsDashboard = () => {
   };
 
   return (
+    <>
+      <Helmet>
+        <title>My Labs | VizionMinds</title>
+        <meta name="description" content="Your AI-powered learning companion. Access tutoring, voice learning, and smart analytics in one dashboard." />
+        <link rel="canonical" href="https://www.viziontechnology.com/labs/dashboard" />
+        <meta property="og:title" content="My Labs | VizionMinds" />
+        <meta property="og:description" content="Your AI-powered learning companion. Access tutoring, voice learning, and smart analytics in one dashboard." />
+        <meta property="og:url" content="https://www.viziontechnology.com/labs/dashboard" />
+      </Helmet>
     <div className="min-h-screen bg-background relative">
       {/* Video Background */}
       <div className="fixed inset-0 z-0">

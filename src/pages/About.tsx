@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import AboutSection1 from "@/components/ui/about-section-1";
@@ -5,6 +6,15 @@ import { Target, Users, Rocket, Cpu, GraduationCap, Stethoscope, Landmark, Leaf,
 
 const About = () => {
   return (
+    <>
+      <Helmet>
+        <title>About Us | VizionMinds Technology Group</title>
+        <meta name="description" content="Research-driven applied AI company operating across the UK, US, and Pan-African markets through Vizionminds LTD and Vision Labs LTD." />
+        <link rel="canonical" href="https://www.viziontechnology.com/about" />
+        <meta property="og:title" content="About Us | VizionMinds Technology Group" />
+        <meta property="og:description" content="Research-driven applied AI company operating across the UK, US, and Pan-African markets through Vizionminds LTD and Vision Labs LTD." />
+        <meta property="og:url" content="https://www.viziontechnology.com/about" />
+      </Helmet>
     <div className="min-h-screen">
       <Navigation />
       

@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,15 @@ const capabilities = [
 ];
 
 const Page = () => (
+  <>
+    <Helmet>
+      <title>Space Intelligence Platform | VizionMinds</title>
+      <meta name="description" content="Applied research in satellite-derived analytics, change detection, and geospatial intelligence for institutional use." />
+      <link rel="canonical" href="https://www.viziontechnology.com/platforms/space-intelligence" />
+      <meta property="og:title" content="Space Intelligence Platform | VizionMinds" />
+      <meta property="og:description" content="Applied research in satellite-derived analytics, change detection, and geospatial intelligence for institutional use." />
+      <meta property="og:url" content="https://www.viziontechnology.com/platforms/space-intelligence" />
+    </Helmet>
   <div className="min-h-screen bg-background">
     <Navigation />
 

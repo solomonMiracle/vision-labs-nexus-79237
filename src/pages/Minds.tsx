@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { VoiceAgent } from "@/components/VoiceAgent";
@@ -9,6 +10,15 @@ const MindsContent = () => {
   const [isAgentSpeaking, setIsAgentSpeaking] = useState(false);
 
   return (
+    <>
+      <Helmet>
+        <title>Minds AI | VizionMinds</title>
+        <meta name="description" content="Experience Cael, your AI companion powered by advanced voice technology. Think beyond limits with VizionMinds." />
+        <link rel="canonical" href="https://www.viziontechnology.com/minds" />
+        <meta property="og:title" content="Minds AI | VizionMinds" />
+        <meta property="og:description" content="Experience Cael, your AI companion powered by advanced voice technology. Think beyond limits with VizionMinds." />
+        <meta property="og:url" content="https://www.viziontechnology.com/minds" />
+      </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
       
