@@ -19,42 +19,41 @@ interface FooterSection {
 
 const footerLinks: FooterSection[] = [
   {
-    label: 'Product',
+    label: 'Platforms',
     links: [
-      { title: 'Features', href: '/#features' },
-      { title: 'Products', href: '/products' },
+      { title: 'All Platforms', href: '/platforms' },
+      { title: 'Analytical Intelligence', href: '/platforms/analytical-intelligence' },
+      { title: 'Space Intelligence', href: '/platforms/space-intelligence' },
+      { title: 'Digital Twin', href: '/platforms/digital-twin' },
+    ],
+  },
+  {
+    label: 'Group',
+    links: [
+      { title: 'Services', href: '/services' },
       { title: 'Impact', href: '/impact' },
-      { title: 'My Labs', href: '/mylabs' },
-    ],
-  },
-  {
-    label: 'Company',
-    links: [
-      { title: 'About Us', href: '/about' },
+      { title: 'About', href: '/about' },
       { title: 'Contact', href: '/contact' },
+    ],
+  },
+  {
+    label: 'Legal',
+    links: [
       { title: 'Privacy Policy', href: '/privacy' },
-      { title: 'Terms of Services', href: '/terms' },
+      { title: 'Terms of Service', href: '/terms' },
     ],
   },
   {
-    label: 'Resources',
+    label: 'Connect',
     links: [
-      { title: 'Blog', href: '/blog' },
-      { title: 'Changelog', href: '/changelog' },
-      { title: 'Brand', href: '/brand' },
-      { title: 'Help', href: '/help' },
-    ],
-  },
-  {
-    label: 'Social Links',
-    links: [
+      { title: 'LinkedIn', href: '#', icon: LinkedinIcon },
       { title: 'Facebook', href: '#', icon: FacebookIcon },
       { title: 'Instagram', href: '#', icon: InstagramIcon },
       { title: 'Youtube', href: '#', icon: YoutubeIcon },
-      { title: 'LinkedIn', href: '#', icon: LinkedinIcon },
     ],
   },
 ];
+
 
 export function Footer() {
   return (
