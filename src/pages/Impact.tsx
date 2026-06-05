@@ -1,216 +1,260 @@
 import { Helmet } from "react-helmet-async";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { CardStack } from "@/components/ui/card-stack";
-import { Users, Building2, GraduationCap, Heart, Sparkles, Globe } from "lucide-react";
-import { Link } from "react-router-dom";
-import bgVision4 from "@/assets/bg-vision-4.jpg";
+import { ArrowUpRight } from "lucide-react";
+
+const focusAreas = [
+  {
+    n: "01",
+    region: "United Kingdom",
+    title: "Public-sector and enterprise advisory.",
+    body: "Strategy, architecture, and responsible-AI engagements supporting regulated organisations across the UK. Delivered through Vizionminds LTD.",
+  },
+  {
+    n: "02",
+    region: "United States",
+    title: "Research partnerships and consulting.",
+    body: "Collaborative R&D and applied-AI consulting with US-based partners, focused on intelligent systems for regulated industries.",
+  },
+  {
+    n: "03",
+    region: "Pan-African markets",
+    title: "Capability-building and field research.",
+    body: "Through Vision Labs LTD (Nigeria), we run capability-building programmes and exploratory research aligned with local priorities in agriculture, health, and finance.",
+  },
+];
+
+const principles = [
+  {
+    code: "P-01",
+    label: "Outcome over output",
+    body: "We measure engagements against the client problem they solve, not the volume of deliverables produced.",
+  },
+  {
+    code: "P-02",
+    label: "Augment, do not displace",
+    body: "Our systems are designed to amplify human expertise — clinical, financial, agricultural — never to replace it.",
+  },
+  {
+    code: "P-03",
+    label: "Governance from day one",
+    body: "Every project is scoped against the regulatory and ethical frameworks of the region it operates in.",
+  },
+  {
+    code: "P-04",
+    label: "Long-horizon research",
+    body: "We commit to research timelines that match the difficulty of the problem, not the cadence of a sales cycle.",
+  },
+];
+
+const sectors = [
+  {
+    tag: "Agriculture",
+    title: "AgriSpace",
+    summary: "Intelligent crop planning, resource optimisation, and supply-chain visibility for producers across UK, US, and Pan-African regions.",
+  },
+  {
+    tag: "Healthcare",
+    title: "Medical",
+    summary: "Clinical workflow support and health-system intelligence that augments — never replaces — the judgement of practitioners.",
+  },
+  {
+    tag: "Financial Services",
+    title: "Finance",
+    summary: "Risk-aware decisioning, compliance automation, and operational intelligence inside strict governance frameworks.",
+  },
+];
 
 const Impact = () => {
-  const stats = [
-    { icon: Users, value: "50K+", label: "Active Users", gradient: "from-blue-500 to-cyan-500" },
-    { icon: Building2, value: "200+", label: "Institutions", gradient: "from-purple-500 to-pink-500" },
-    { icon: GraduationCap, value: "1M+", label: "Students Reached", gradient: "from-green-500 to-emerald-500" },
-    { icon: Heart, value: "500K+", label: "Patients Served", gradient: "from-red-500 to-orange-500" },
-  ];
-
   return (
     <>
       <Helmet>
-        <title>Our Impact | VizionMinds</title>
-        <meta name="description" content="Our work across education, healthcare, and financial services in the UK, US, and Pan-African markets." />
+        <title>Impact | VizionMinds Technology Group</title>
+        <meta name="description" content="Our research and consulting impact across the UK, US, and Pan-African markets — in agriculture, healthcare, and financial services." />
         <link rel="canonical" href="https://www.viziontechnology.com/impact" />
-        <meta property="og:title" content="Our Impact | VizionMinds" />
-        <meta property="og:description" content="Our work across education, healthcare, and financial services in the UK, US, and Pan-African markets." />
+        <meta property="og:title" content="Impact | VizionMinds Technology Group" />
+        <meta property="og:description" content="Research and consulting impact across the UK, US, and Pan-African markets." />
         <meta property="og:url" content="https://www.viziontechnology.com/impact" />
       </Helmet>
-    <div className="min-h-screen">
-      <Navigation />
 
-      {/* Hero Section */}
-      <section className="relative min-h-[60vh] md:min-h-[70vh] flex items-center justify-center overflow-hidden pt-20 pb-12 px-4">
-        <div className="absolute inset-0 w-full h-full z-0">
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-20"
-          >
-            <source src="/impact-hero-video.mp4" type="video/mp4" />
-          </video>
-        </div>
-        
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/60 to-background z-0" />
-        
-        <div className="container mx-auto relative z-10">
-          <div className="max-w-lg mx-auto text-center space-y-4 md:space-y-6">
-            <Badge variant="secondary" className="px-3 md:px-4 py-1.5 text-xs md:text-sm bg-primary/10 text-primary border-primary/20 font-display">
-              <Sparkles className="w-3 h-3 md:w-4 md:h-4 mr-2 inline" />
-              Our Impact
-            </Badge>
-            <h1 className="font-display text-3xl md:text-5xl lg:text-6xl font-bold px-4">
-              Our Impact:{" "}
-              <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">
-                Making a Difference
-              </span>
-            </h1>
-            <p className="text-sm md:text-base lg:text-lg text-muted-foreground max-w-2xl mx-auto px-4 font-light">
-              Practical work across education, healthcare, and financial services in the UK, US, and Pan-African markets.
-            </p>
-            <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full group">
-              <Link to="/products" className="flex items-center gap-2">
-                See Our Projects
-                <Globe className="w-4 h-4 group-hover:rotate-12 transition-transform" />
-              </Link>
-            </Button>
+      <div className="min-h-screen bg-background text-foreground">
+        <Navigation />
+
+        {/* HERO */}
+        <section className="relative overflow-hidden border-b border-border/40">
+          <div className="absolute inset-0 z-0">
+            <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-20">
+              <source src="/impact-hero-video.mp4" type="video/mp4" />
+            </video>
+            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
           </div>
-        </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="py-12 md:py-16 relative">
-        <div className="container mx-auto px-4">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 max-w-6xl mx-auto">
-            {stats.map((stat, index) => (
-              <Card key={index} className="glass-card p-6 md:p-8 text-center hover:shadow-lg transition-all duration-300 group border border-border/50">
-                <div className={`w-12 h-12 md:w-16 md:h-16 mx-auto mb-3 md:mb-4 rounded-xl bg-gradient-to-br ${stat.gradient} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform`}>
-                  <stat.icon className="w-6 h-6 md:w-8 md:h-8 text-white" />
-                </div>
-                <p className="text-3xl md:text-4xl font-bold mb-2 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                  {stat.value}
+          <div className="container mx-auto px-6 lg:px-10 pt-32 pb-20 lg:pt-40 lg:pb-28 relative z-10">
+            <div className="grid lg:grid-cols-12 gap-10 items-end">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="lg:col-span-8"
+              >
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
+                  Impact — Where the work shows up
                 </p>
-                <p className="text-xs md:text-sm text-muted-foreground font-medium">{stat.label}</p>
-              </Card>
-            ))}
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">
+                  Applied research that meets
+                  <span className="block text-primary">the institutions that fund it.</span>
+                </h1>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.15 }}
+                className="lg:col-span-4 lg:pl-6 border-l border-border/60"
+              >
+                <p className="text-base text-muted-foreground leading-relaxed">
+                  We work across three regions and three sectors — agriculture, healthcare, and financial services — building systems designed for the regulatory expectations of each market.
+                </p>
+              </motion.div>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Impact Areas */}
-      <section className="py-12 md:py-16 relative">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-8 md:mb-12">
-            <h2 className="font-display text-2xl md:text-4xl font-bold mb-3 md:mb-4 px-4">
-              Our <span className="bg-gradient-to-r from-primary via-secondary to-tertiary bg-clip-text text-transparent">Impact Areas</span>
+        {/* REGIONAL FOCUS */}
+        <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+          <div className="max-w-6xl mx-auto">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-12">
+              Section 01 — Regional focus
+            </p>
+
+            <div className="space-y-14 lg:space-y-20">
+              {focusAreas.map((f, i) => (
+                <motion.div
+                  key={f.n}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-80px" }}
+                  transition={{ duration: 0.6, delay: i * 0.05 }}
+                  className="grid lg:grid-cols-12 gap-8 lg:gap-12 border-t border-border/50 pt-10"
+                >
+                  <div className="lg:col-span-3">
+                    <p className="font-mono text-sm text-primary">{f.n}</p>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground mt-2">{f.region}</p>
+                  </div>
+                  <div className="lg:col-span-9">
+                    <h2 className="font-display text-2xl lg:text-4xl font-medium leading-tight tracking-tight mb-4">
+                      {f.title}
+                    </h2>
+                    <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-3xl">
+                      {f.body}
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* SECTORS */}
+        <section className="border-t border-border/40 bg-muted/10">
+          <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+            <div className="max-w-6xl mx-auto">
+              <div className="flex items-end justify-between gap-6 mb-10">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
+                    Section 02 — Sectors
+                  </p>
+                  <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-2xl">
+                    Three sectors. One operating discipline.
+                  </h2>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-px bg-border/50 border border-border/50">
+                {sectors.map((s) => (
+                  <motion.div
+                    key={s.title}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5 }}
+                    className="bg-background p-8 lg:p-10 flex flex-col gap-6 min-h-[18rem]"
+                  >
+                    <p className="font-mono text-[10px] uppercase tracking-widest text-primary">{s.tag}</p>
+                    <h3 className="font-display text-2xl lg:text-3xl font-medium tracking-tight">{s.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed mt-auto">{s.summary}</p>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* PRINCIPLES */}
+        <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+          <div className="max-w-6xl mx-auto">
+            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
+              Section 03 — How we measure impact
+            </p>
+            <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-3xl mb-12">
+              Four operating principles that define every engagement.
             </h2>
-            <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto px-4">
-              Creating measurable change across key sectors
-            </p>
-          </div>
 
-          <div className="flex justify-center items-center py-12">
-            <CardStack
-              items={[
-                {
-                  id: 1,
-                  name: "Education Transformation",
-                  designation: "1M+ Students Reached",
-                  content: (
-                    <div className="space-y-3">
-                      <p className="text-sm">Supporting students and educators with adaptive learning platforms that respond to individual needs.</p>
-                      <div className="flex flex-wrap gap-2">
-                        <span className="px-3 py-1 bg-primary/10 rounded-full text-xs">1M+ Students</span>
-                        <span className="px-3 py-1 bg-primary/10 rounded-full text-xs">200+ Schools</span>
-                        <span className="px-3 py-1 bg-primary/10 rounded-full text-xs">95% Satisfaction</span>
-                      </div>
-                    </div>
-                  ),
-                  image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80"
-                },
-                {
-                  id: 2,
-                  name: "Healthcare Innovation",
-                  designation: "500K+ Patients Served",
-                  content: (
-                    <div className="space-y-3">
-                      <p className="text-sm">Improving patient care through intelligent diagnostic tools and predictive health analytics.</p>
-                      <div className="flex flex-wrap gap-2">
-                        <span className="px-3 py-1 bg-secondary/10 rounded-full text-xs">500K+ Patients</span>
-                        <span className="px-3 py-1 bg-secondary/10 rounded-full text-xs">100+ Clinics</span>
-                        <span className="px-3 py-1 bg-secondary/10 rounded-full text-xs">98% Accuracy</span>
-                      </div>
-                    </div>
-                  ),
-                  image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80"
-                },
-                {
-                  id: 3,
-                  name: "Financial Inclusion",
-                  designation: "50K+ Active Users",
-                  content: (
-                    <div className="space-y-3">
-                      <p className="text-sm">Blockchain financial services for underserved communities across Africa.</p>
-                      <div className="flex flex-wrap gap-2">
-                        <span className="px-3 py-1 bg-tertiary/10 rounded-full text-xs">50K+ Users</span>
-                        <span className="px-3 py-1 bg-tertiary/10 rounded-full text-xs">15 Countries</span>
-                        <span className="px-3 py-1 bg-tertiary/10 rounded-full text-xs">$10M+ Processed</span>
-                      </div>
-                    </div>
-                  ),
-                  image: "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=800&q=80"
-                }
-              ]}
-              offset={10}
-              scaleFactor={0.06}
-            />
+            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
+              {principles.map((p, i) => (
+                <motion.div
+                  key={p.code}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.05 }}
+                  className="border-t border-border/50 pt-6"
+                >
+                  <div className="flex items-baseline gap-4 mb-3">
+                    <span className="font-mono text-xs text-primary">{p.code}</span>
+                    <h3 className="font-display text-xl lg:text-2xl font-medium">{p.label}</h3>
+                  </div>
+                  <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">{p.body}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA Section */}
-      <section className="py-12 md:py-16 relative">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-6 max-w-6xl mx-auto">
-            <Card className="glass-card p-6 md:p-8 hover:shadow-xl transition-all duration-300 border border-border/50 group">
-              <div className="flex flex-col h-full">
-                <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-white" />
-                </div>
-                <h3 className="font-display text-xl md:text-2xl font-bold mb-3 bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                  Transform Your Organization
-                </h3>
-                <p className="text-sm md:text-base text-muted-foreground mb-6 flex-grow">
-                  Partner with us to bring practical, research-led technology to your institution and create lasting impact in your community.
-                </p>
-                <Button size="lg" className="w-full bg-primary hover:bg-primary/90 rounded-full">
-                  <Link to="/contact" className="flex items-center justify-center gap-2">
-                    Get Started
-                    <Globe className="w-4 h-4" />
-                  </Link>
-                </Button>
+        {/* CTA */}
+        <section className="border-t border-border/40">
+          <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+            <div className="max-w-5xl mx-auto text-center">
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
+                Section 04 — Engage
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
+                If your organisation is scoping
+                <span className="block text-primary">applied AI work, we'd like to hear from you.</span>
+              </h2>
+              <div className="mt-10 flex flex-wrap gap-4 justify-center">
+                <Link
+                  to="/contact"
+                  className="group inline-flex items-center gap-2 px-7 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+                >
+                  Start a conversation
+                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </Link>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center gap-2 px-7 py-3 border border-border text-sm font-medium hover:bg-foreground/5 transition-colors"
+                >
+                  About the group
+                </Link>
               </div>
-            </Card>
-
-            <Card className="glass-card p-6 md:p-8 hover:shadow-xl transition-all duration-300 border border-border/50 group">
-              <div className="flex flex-col h-full">
-                <div className="w-12 h-12 md:w-16 md:h-16 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                  <Heart className="w-6 h-6 md:w-8 md:h-8 text-white" />
-                </div>
-                <h3 className="font-display text-xl md:text-2xl font-bold mb-3 bg-gradient-to-r from-purple-500 to-pink-500 bg-clip-text text-transparent">
-                  Join the Revolution
-                </h3>
-                <p className="text-sm md:text-base text-muted-foreground mb-6 flex-grow">
-                  Discover how our innovative solutions are transforming education, healthcare, and financial services across Africa.
-                </p>
-                  <Button size="lg" variant="outline" className="w-full rounded-full group-hover:bg-primary/10">
-                    <Link to="/about" className="flex items-center justify-center gap-2">
-                      Learn About Vizion Minds
-                      <Users className="w-4 h-4" />
-                    </Link>
-                  </Button>
-              </div>
-            </Card>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Footer />
-    </div>
-  </>
+        <Footer />
+      </div>
+    </>
   );
 };
 

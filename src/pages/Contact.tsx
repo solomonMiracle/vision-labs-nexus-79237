@@ -1,16 +1,15 @@
 import { Helmet } from "react-helmet-async";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, Phone, MapPin, Linkedin, Twitter, Github, Send, MessageSquare, Clock, Globe, Building2 } from "lucide-react";
-import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -20,18 +19,15 @@ const Contact = () => {
     subject: "",
     message: "",
   });
-
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      const { error } = await supabase.functions.invoke("send-contact-message", {
-        body: formData,
-      });
+      const { error } = await supabase.functions.invoke("send-contact-message", { body: formData });
       if (error) throw error;
-      toast.success("Thank you for your message! We'll get back to you soon.");
+      toast.success("Thank you for your message. We'll respond shortly.");
       setFormData({ name: "", email: "", company: "", subject: "", message: "" });
     } catch (err) {
       console.error(err);
@@ -42,256 +38,216 @@ const Contact = () => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const contactCards = [
+  const meta = [
     {
-      icon: Building2,
-      title: "Registered Office",
-      value: "VIZIONMINDS LTD",
-      description: "170 West Road, Westcliff-On-Sea, SS0 9DD, England",
-      gradient: "from-primary to-secondary"
+      label: "Registered Office",
+      primary: "VIZIONMINDS LTD",
+      secondary: "170 West Road, Westcliff-On-Sea, SS0 9DD, England",
     },
     {
-      icon: Phone,
-      title: "Phone",
-      value: "+44 (0) 123 456 7890",
-      description: "Mon-Fri from 9am to 6pm",
-      gradient: "from-purple-500 to-pink-500"
+      label: "Telephone",
+      primary: "(+44) 7438 807293",
+      secondary: "Monday to Friday, 09:00 – 18:00 GMT",
     },
     {
-      icon: MapPin,
-      title: "Offices",
-      value: "UK · US · Nigeria",
-      description: "Operating across global markets",
-      gradient: "from-cyan-500 to-blue-500"
+      label: "Operating Regions",
+      primary: "United Kingdom · United States · Pan-Africa",
+      secondary: "Engagements across regulated markets",
     },
     {
-      icon: Clock,
-      title: "Response Time",
-      value: "Within 24 hours",
-      description: "We prioritise your enquiries",
-      gradient: "from-amber-500 to-orange-500"
-    }
+      label: "Response",
+      primary: "Within 24 hours",
+      secondary: "Messages routed directly to leadership",
+    },
   ];
 
   return (
     <>
       <Helmet>
-        <title>Contact Us | VizionMinds</title>
-        <meta name="description" content="Partner with VizionMinds to build intelligent systems that drive real impact. Get in touch for AI consulting and R&D." />
+        <title>Contact | VizionMinds Technology Group</title>
+        <meta name="description" content="Speak with VizionMinds about applied AI consulting, capability-building, and research engagements." />
         <link rel="canonical" href="https://www.viziontechnology.com/contact" />
-        <meta property="og:title" content="Contact Us | VizionMinds" />
-        <meta property="og:description" content="Partner with VizionMinds to build intelligent systems that drive real impact. Get in touch for AI consulting and R&D." />
+        <meta property="og:title" content="Contact | VizionMinds Technology Group" />
+        <meta property="og:description" content="Speak with VizionMinds about applied AI consulting, capability-building, and research engagements." />
         <meta property="og:url" content="https://www.viziontechnology.com/contact" />
       </Helmet>
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      
-      {/* Hero Section - Full Width Split Design */}
-      <section className="relative min-h-screen flex items-center overflow-hidden pt-16">
-        {/* Background Elements */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_hsl(var(--primary)/0.15)_0%,_transparent_50%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_hsl(var(--secondary)/0.1)_0%,_transparent_50%)]" />
-          <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-1/4 left-0 w-80 h-80 bg-secondary/5 rounded-full blur-3xl" />
-        </div>
-        
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center min-h-[calc(100vh-4rem)] py-12">
-            
-            {/* Left Side - Content */}
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
+
+      <div className="min-h-screen bg-background text-foreground">
+        <Navigation />
+
+        {/* HERO */}
+        <section className="relative border-b border-border/40">
+          <div className="container mx-auto px-6 lg:px-10 pt-32 pb-12 lg:pt-40 lg:pb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="space-y-8"
+              className="max-w-5xl"
             >
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20">
-                  <MessageSquare className="w-4 h-4 text-primary" />
-                  <span className="text-sm font-medium text-primary">Let's Connect</span>
-                </div>
-                
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                  Contact Us. Ready to{" "}
-                  <span className="bg-gradient-to-r from-primary via-secondary to-primary bg-clip-text text-transparent">
-                    Move
-                  </span>
-                  <br />
-                  Your Vision Forward?
-                </h1>
-                
-                <p className="text-lg text-muted-foreground max-w-lg">
-                  Partner with us to build intelligent systems that drive real impact. 
-                  Our team is ready to discuss your next project.
+              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
+                Contact — Direct line to the team
+              </p>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">
+                Start a conversation
+                <span className="block text-primary">about your next system.</span>
+              </h1>
+              <p className="mt-8 text-base lg:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+                Whether you're scoping an applied AI engagement, a research collaboration, or a capability-building programme — your message goes straight to our leadership team.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* MAIN */}
+        <section className="container mx-auto px-6 lg:px-10 py-16 lg:py-24">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 max-w-6xl mx-auto">
+            {/* LEFT — meta */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="lg:col-span-5 space-y-10"
+            >
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
+                  01 — Where we are
+                </p>
+                <p className="text-lg leading-relaxed text-foreground/90">
+                  We operate from the United Kingdom and serve clients across the US and Pan-African markets. Every enquiry is read by a senior team member.
                 </p>
               </div>
 
-              {/* Contact Cards Grid */}
-              <div className="grid sm:grid-cols-2 gap-4">
-                {contactCards.map((card, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.1 * index }}
-                  >
-                    <Card className="glass-card p-4 border border-border/50 hover:border-primary/30 transition-all duration-300 group">
-                      <div className="flex items-start gap-3">
-                        <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${card.gradient} flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform`}>
-                          <card.icon className="w-5 h-5 text-white" />
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs text-muted-foreground">{card.title}</p>
-                          <p className="font-semibold text-sm truncate">{card.value}</p>
-                          <p className="text-xs text-muted-foreground mt-0.5">{card.description}</p>
-                        </div>
-                      </div>
-                    </Card>
-                  </motion.div>
+              <div className="border-t border-border/50">
+                {meta.map((m) => (
+                  <div key={m.label} className="grid grid-cols-12 gap-4 py-5 border-b border-border/50">
+                    <p className="col-span-4 font-mono text-[10px] uppercase tracking-widest text-muted-foreground pt-1">
+                      {m.label}
+                    </p>
+                    <div className="col-span-8">
+                      <p className="font-display text-base font-medium leading-snug">{m.primary}</p>
+                      <p className="text-xs text-muted-foreground mt-1">{m.secondary}</p>
+                    </div>
+                  </div>
                 ))}
               </div>
-
-              {/* Social Links */}
-              <div className="flex items-center gap-4 pt-4">
-                <span className="text-sm text-muted-foreground">Connect with us:</span>
-                <div className="flex gap-2">
-                  {[
-                    { icon: Linkedin, href: "#", label: "LinkedIn" },
-                    { icon: Twitter, href: "#", label: "Twitter" },
-                    { icon: Github, href: "#", label: "GitHub" }
-                  ].map((social, i) => (
-                    <a 
-                      key={i} 
-                      href={social.href}
-                      aria-label={social.label}
-                      className="w-10 h-10 rounded-lg glass-card flex items-center justify-center hover:bg-primary/10 hover:border-primary/40 transition-all border border-border/50"
-                    >
-                      <social.icon className="w-4 h-4 text-muted-foreground hover:text-primary transition-colors" />
-                    </a>
-                  ))}
-                </div>
-              </div>
             </motion.div>
 
-            {/* Right Side - Form */}
+            {/* RIGHT — form */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="lg:col-span-7"
             >
-              <Card className="glass-card p-6 md:p-8 border border-border/50 relative overflow-hidden">
-                {/* Form Decorative Element */}
-                <div className="absolute -top-20 -right-20 w-40 h-40 bg-primary/10 rounded-full blur-3xl" />
-                
-                <div className="relative">
-                  <div className="mb-6">
-                    <h2 className="text-2xl font-bold">Send a Message</h2>
-                    <p className="text-sm text-muted-foreground mt-1">
-                      Fill out the form below and we'll get back to you shortly.
-                    </p>
-                  </div>
+              <div className="border border-border/60 bg-card/30 backdrop-blur-sm p-6 sm:p-8 lg:p-10">
+                <div className="flex items-baseline justify-between mb-8">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
+                    02 — Send a message
+                  </p>
+                  <p className="font-mono text-[10px] text-muted-foreground">Required *</p>
+                </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-5">
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name" className="text-sm font-medium">
-                          Full Name <span className="text-destructive">*</span>
-                        </Label>
-                        <Input
-                          id="name"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleChange}
-                          placeholder="John Doe"
-                          required
-                          className="h-11 bg-background/50 border-border/50 focus:border-primary/50"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email" className="text-sm font-medium">
-                          Email <span className="text-destructive">*</span>
-                        </Label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          placeholder="john@example.com"
-                          required
-                          className="h-11 bg-background/50 border-border/50 focus:border-primary/50"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="company" className="text-sm font-medium">Company</Label>
-                        <Input
-                          id="company"
-                          name="company"
-                          value={formData.company}
-                          onChange={handleChange}
-                          placeholder="Your Company"
-                          className="h-11 bg-background/50 border-border/50 focus:border-primary/50"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="subject" className="text-sm font-medium">
-                          Subject <span className="text-destructive">*</span>
-                        </Label>
-                        <Input
-                          id="subject"
-                          name="subject"
-                          value={formData.subject}
-                          onChange={handleChange}
-                          placeholder="How can we help?"
-                          required
-                          className="h-11 bg-background/50 border-border/50 focus:border-primary/50"
-                        />
-                      </div>
-                    </div>
-
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid sm:grid-cols-2 gap-5">
                     <div className="space-y-2">
-                      <Label htmlFor="message" className="text-sm font-medium">
-                        Message <span className="text-destructive">*</span>
+                      <Label htmlFor="name" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                        Full Name *
                       </Label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
+                      <Input
+                        id="name"
+                        name="name"
+                        value={formData.name}
                         onChange={handleChange}
-                        placeholder="Tell us about your project or inquiry..."
-                        rows={5}
                         required
-                        className="resize-none bg-background/50 border-border/50 focus:border-primary/50"
+                        className="h-11 rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0"
                       />
                     </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                        Email *
+                      </Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        required
+                        className="h-11 rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0"
+                      />
+                    </div>
+                  </div>
 
-                    <Button 
-                      type="submit" 
-                      size="lg"
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    <div className="space-y-2">
+                      <Label htmlFor="company" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                        Organisation
+                      </Label>
+                      <Input
+                        id="company"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleChange}
+                        className="h-11 rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="subject" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                        Subject *
+                      </Label>
+                      <Input
+                        id="subject"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        required
+                        className="h-11 rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-2">
+                    <Label htmlFor="message" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                      Message *
+                    </Label>
+                    <Textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                      rows={6}
+                      className="rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0 resize-none"
+                    />
+                  </div>
+
+                  <div className="pt-4">
+                    <Button
+                      type="submit"
                       disabled={submitting}
-                      className="w-full h-12 bg-gradient-to-r from-primary to-secondary hover:opacity-90 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg shadow-primary/25"
+                      className="group h-12 px-8 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 font-medium"
                     >
-                      <Send className="w-4 h-4 mr-2" />
-                      {submitting ? "Sending..." : "Send Message"}
+                      {submitting ? "Sending…" : "Send message"}
+                      <ArrowUpRight className="w-4 h-4 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </Button>
-                  </form>
-                </div>
-              </Card>
+                    <p className="mt-4 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
+                      Your message is delivered securely to our leadership team.
+                    </p>
+                  </div>
+                </form>
+              </div>
             </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Footer />
-    </div>
-  </>
+        <Footer />
+      </div>
+    </>
   );
 };
 
