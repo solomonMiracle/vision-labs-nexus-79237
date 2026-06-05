@@ -21,10 +21,24 @@ const Contact = () => {
     message: "",
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast.success("Thank you for your message! We'll get back to you soon.");
-    setFormData({ name: "", email: "", company: "", subject: "", message: "" });
+    setSubmitting(true);
+    try {
+      const { error } = await supabase.functions.invoke("send-contact-message", {
+        body: formData,
+      });
+      if (error) throw error;
+      toast.success("Thank you for your message! We'll get back to you soon.");
+      setFormData({ name: "", email: "", company: "", subject: "", message: "" });
+    } catch (err) {
+      console.error(err);
+      toast.error("Could not send your message. Please try again shortly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
