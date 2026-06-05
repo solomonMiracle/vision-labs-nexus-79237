@@ -83,7 +83,7 @@ export function AIVoiceInput({
             "font-mono text-sm transition-opacity duration-300",
             submitted
               ? "text-foreground/70"
-              : "text-foreground/30"
+              : "text-foreground/60"
           )}
         >
           {formatTime(time)}

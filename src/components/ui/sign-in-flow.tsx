@@ -404,7 +404,7 @@ export const SignInFlow = ({ className }: SignInPageProps) => {
 
                     <div className="flex items-center gap-4">
                       <div className="h-px bg-white/10 flex-1" />
-                      <span className="text-white/40 text-sm">or</span>
+                      <span className="text-white/75 text-sm">or</span>
                       <div className="h-px bg-white/10 flex-1" />
                     </div>
 
@@ -415,7 +415,7 @@ export const SignInFlow = ({ className }: SignInPageProps) => {
                           placeholder="your@email.com"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          className="w-full backdrop-blur-sm bg-white/5 text-white border border-white/10 rounded-full py-3 px-4 focus:outline-none focus:border-white/30 text-center placeholder:text-white/40"
+                          className="w-full backdrop-blur-sm bg-white/5 text-white border border-white/10 rounded-full py-3 px-4 focus:outline-none focus:border-white/30 text-center placeholder:text-white/75"
                           required
                         />
                         <button
@@ -441,7 +441,7 @@ export const SignInFlow = ({ className }: SignInPageProps) => {
                     <h1 className="text-4xl md:text-5xl font-bold leading-tight tracking-tight text-white">
                       Check your email
                     </h1>
-                    <p className="text-xl text-white/50 font-light">Enter the code we sent you</p>
+                    <p className="text-xl text-white/80 font-light">Enter the code we sent you</p>
                   </div>
 
                   <div className="w-full">
@@ -466,7 +466,7 @@ export const SignInFlow = ({ className }: SignInPageProps) => {
                               />
                               {!digit && (
                                 <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none">
-                                  <span className="text-xl text-white/30">0</span>
+                                  <span className="text-xl text-white/70">0</span>
                                 </div>
                               )}
                             </div>
@@ -488,7 +488,7 @@ export const SignInFlow = ({ className }: SignInPageProps) => {
                       className={`flex-1 rounded-full font-medium py-3 border transition-all ${
                         code.every((d) => d !== "")
                           ? "bg-white text-black border-transparent hover:bg-white/90"
-                          : "bg-transparent text-white/50 border-white/10 cursor-not-allowed"
+                          : "bg-transparent text-white/80 border-white/10 cursor-not-allowed"
                       }`}
                       disabled={!code.every((d) => d !== "")}
                     >
@@ -508,7 +508,7 @@ export const SignInFlow = ({ className }: SignInPageProps) => {
                     <h1 className="text-4xl md:text-5xl font-bold leading-tight tracking-tight text-white">
                       You're in!
                     </h1>
-                    <p className="text-xl text-white/50 font-light">Welcome to My Labs</p>
+                    <p className="text-xl text-white/80 font-light">Welcome to My Labs</p>
                   </div>
 
                   <motion.div

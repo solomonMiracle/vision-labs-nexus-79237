@@ -25,7 +25,7 @@ const Page = () => (
         <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/60 to-background" />
       </div>
       <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10">
-        <Link to="/platforms" className="text-[11px] tracking-[0.4em] uppercase text-foreground/50 hover:text-primary transition-colors">
+        <Link to="/platforms" className="text-[11px] tracking-[0.4em] uppercase text-foreground/75 hover:text-primary transition-colors">
           ← Platforms
         </Link>
         <div className="max-w-4xl mt-8">

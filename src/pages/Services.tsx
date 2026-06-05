@@ -93,7 +93,7 @@ const Services = () => {
               >
                 <div className="md:col-span-4 flex flex-col gap-4">
                   <service.icon className="w-10 h-10 text-primary" />
-                  <span className="text-[10px] tracking-[0.4em] uppercase text-foreground/50">
+                  <span className="text-[10px] tracking-[0.4em] uppercase text-foreground/75">
                     {String(i + 1).padStart(2, "0")} / Service
                   </span>
                 </div>
