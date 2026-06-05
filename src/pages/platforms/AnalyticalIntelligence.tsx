@@ -49,7 +49,7 @@ const Page = () => (
           </h1>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
             A sophisticated analytical platform engineered to unify enterprise data, agentic reasoning, and
-            governed decision workflows — purpose-built for institutions that operate in complex,
+            governed decision workflows, purpose-built for institutions that operate in complex,
             data-intensive environments.
           </p>
         </div>

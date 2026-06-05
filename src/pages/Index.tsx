@@ -97,7 +97,7 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.1 }}
             >
-              <span className="sr-only">Vizion Minds — Applied AI Research</span>
+              <span className="sr-only">VizionMinds Applied Research</span>
               <span className="inline-flex items-baseline" aria-hidden="true">
                 <span className="relative inline-block">
                   <span className="absolute inset-y-1 -left-2 -right-1 bg-primary" />
@@ -447,7 +447,7 @@ const Index = () => {
                 </span>
               </h2>
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
-                To advance applied AI research and development, building the foundation for intelligent systems that operate responsibly within complex environments. We believe in technology that augments human capability—designed thoughtfully, deployed ethically, and built to create lasting value.
+                To advance applied research and development, building the foundation for intelligent systems that operate responsibly within complex environments. We believe in technology that augments human capability: designed thoughtfully, deployed ethically, and built to create lasting value.
               </p>
             </div>
 
