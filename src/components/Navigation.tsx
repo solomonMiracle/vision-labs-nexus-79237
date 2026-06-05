@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import logoImage from "@/assets/vizionmind-logo.jpeg";
@@ -8,23 +8,55 @@ import { useMusic } from "@/contexts/MusicContext";
 
 import gsap from "gsap";
 
+interface NavLink {
+  name: string;
+  path?: string;
+  children?: { name: string; path: string; description?: string }[];
+}
+
 export const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showVolumeControl, setShowVolumeControl] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const dropdownTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const location = useLocation();
   const music = useMusic();
 
   const isActive = (path: string) => location.pathname === path;
+  const isParentActive = (children?: { path: string }[]) =>
+    children?.some((c) => location.pathname.startsWith(c.path)) ?? false;
 
-  const navLinks = [
+  const navLinks: NavLink[] = [
     { name: "Home", path: "/" },
-    { name: "Technology", path: "/products" },
-    { name: "About", path: "/about" },
+    {
+      name: "Platforms",
+      children: [
+        { name: "All Platforms", path: "/platforms", description: "Overview of platforms in development" },
+        { name: "Analytical Intelligence", path: "/platforms/analytical-intelligence", description: "Enterprise analytical platform" },
+        { name: "Space Intelligence", path: "/platforms/space-intelligence", description: "Geospatial & Earth observation" },
+        { name: "Digital Twin", path: "/platforms/digital-twin", description: "Operational system mirrors" },
+      ],
+    },
+    { name: "Services", path: "/services" },
     { name: "Impact", path: "/impact" },
-    { name: "Space", path: "/space" },
-    { name: "Contact", path: "/contact" },
-    { name: "Minds", path: "/minds" },
+    {
+      name: "Company",
+      children: [
+        { name: "About", path: "/about", description: "Group overview & leadership" },
+        { name: "Contact", path: "/contact", description: "Get in touch" },
+      ],
+    },
   ];
+
+  const openDrop = (name: string) => {
+    if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+    setOpenDropdown(name);
+  };
+  const closeDrop = () => {
+    if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
+    dropdownTimer.current = setTimeout(() => setOpenDropdown(null), 150);
+  };
 
   useEffect(() => {
     // GSAP animation for nav on scroll
