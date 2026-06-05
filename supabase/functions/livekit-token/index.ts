@@ -42,10 +42,32 @@ serve(async (req) => {
 
   try {
     const { roomName, participantName } = await req.json();
-    
-    if (!roomName || !participantName) {
-      throw new Error('roomName and participantName are required');
+
+    const nameRegex = /^[a-zA-Z0-9_-]+$/;
+    if (
+      !roomName ||
+      typeof roomName !== 'string' ||
+      roomName.length > 100 ||
+      !nameRegex.test(roomName)
+    ) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid room name' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
+    if (
+      !participantName ||
+      typeof participantName !== 'string' ||
+      participantName.length > 50 ||
+      !nameRegex.test(participantName)
+    ) {
+      return new Response(
+        JSON.stringify({ error: 'Invalid participant name' }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+
 
     const apiKey = Deno.env.get('LIVEKIT_API_KEY');
     const apiSecret = Deno.env.get('LIVEKIT_API_SECRET');
