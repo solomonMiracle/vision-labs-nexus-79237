@@ -101,12 +101,8 @@ export const Navigation = () => {
         <div className="container mx-auto max-w-7xl">
           <div className="flex items-stretch h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center px-6 lg:px-8 border-r border-border/20 shrink-0 group">
-              <img 
-                src={logoImage}
-                alt="Vizion Minds Technology Group Logo"
-                className="h-12 md:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300"
-              />
+            <Link to="/" className="flex items-center px-5 lg:px-7 border-r border-border/20 shrink-0 group">
+              <BrandMark />
             </Link>
 
             {/* Desktop Navigation */}
