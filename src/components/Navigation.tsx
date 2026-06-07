@@ -275,13 +275,12 @@ export const Navigation = () => {
             <div className="relative flex flex-col h-full p-6">
               {/* Header with Logo and Close */}
               <div className="flex items-center justify-between mb-12">
-                <motion.img 
+                <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  src={logoImage}
-                  alt="Vizion Minds Technology Group Logo"
-                  className="h-16 w-auto object-contain" 
-                />
+                >
+                  <BrandMark />
+                </motion.div>
                 <button
                   onClick={() => setIsOpen(false)}
                   className="w-12 h-12 flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors border border-border/30"
