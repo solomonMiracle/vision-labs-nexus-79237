@@ -1,12 +1,27 @@
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown } from "lucide-react";
+import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown, ArrowUpRight } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import logoImage from "@/assets/vizionmind-logo-new.png";
 import { useMusic } from "@/contexts/MusicContext";
 
 import gsap from "gsap";
+
+const BrandMark = () => (
+  <div className="flex items-center gap-3">
+    <div className="relative w-9 h-9 md:w-10 md:h-10 flex items-center justify-center bg-primary text-primary-foreground rounded-sm shadow-[0_0_24px_-6px_hsl(var(--primary)/0.6)]">
+      <span className="font-display text-xl md:text-2xl font-bold leading-none italic">V</span>
+    </div>
+    <div className="leading-none">
+      <div className="font-display text-[15px] md:text-base font-semibold tracking-tight text-foreground">
+        VizionMinds
+      </div>
+      <div className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-1">
+        Technology Group
+      </div>
+    </div>
+  </div>
+);
 
 interface NavLink {
   name: string;
@@ -33,6 +48,7 @@ export const Navigation = () => {
       name: "Platforms",
       children: [
         { name: "All Platforms", path: "/platforms", description: "Overview of platforms in development" },
+        { name: "Xotic Matter (Beta)", path: "https://xotic-matter.vercel.app/", description: "Research studio — now open for testing" },
         { name: "Analytical Intelligence", path: "/platforms/analytical-intelligence", description: "Enterprise analytical platform" },
         { name: "Space Intelligence", path: "/platforms/space-intelligence", description: "Geospatial & Earth observation" },
         { name: "Digital Twin", path: "/platforms/digital-twin", description: "Operational system mirrors" },
@@ -86,12 +102,8 @@ export const Navigation = () => {
         <div className="container mx-auto max-w-7xl">
           <div className="flex items-stretch h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center px-6 lg:px-8 border-r border-border/20 shrink-0 group">
-              <img 
-                src={logoImage}
-                alt="Vizion Minds Technology Group Logo"
-                className="h-12 md:h-14 w-auto object-contain transition-transform group-hover:scale-105 duration-300"
-              />
+            <Link to="/" className="flex items-center px-5 lg:px-7 border-r border-border/20 shrink-0 group">
+              <BrandMark />
             </Link>
 
             {/* Desktop Navigation */}
@@ -129,19 +141,30 @@ export const Navigation = () => {
                             className="absolute left-0 top-full pt-2 w-72 z-50"
                           >
                             <div className="bg-background/95 backdrop-blur-md border border-border/60 rounded-lg shadow-2xl overflow-hidden">
-                              {link.children.map((child) => (
-                                <Link
-                                  key={child.path}
-                                  to={child.path}
-                                  onClick={() => setOpenDropdown(null)}
-                                  className="block px-4 py-3 hover:bg-primary/5 border-b border-border/30 last:border-b-0 transition-colors"
-                                >
-                                  <div className="text-sm font-medium text-foreground">{child.name}</div>
-                                  {child.description && (
-                                    <div className="text-xs text-muted-foreground mt-0.5">{child.description}</div>
-                                  )}
-                                </Link>
-                              ))}
+                              {link.children.map((child) => {
+                                const isExternal = child.path.startsWith("http");
+                                const content = (
+                                  <>
+                                    <div className="text-sm font-medium text-foreground flex items-center gap-2">
+                                      {child.name}
+                                      {isExternal && <ArrowUpRight className="w-3 h-3 text-primary" />}
+                                    </div>
+                                    {child.description && (
+                                      <div className="text-xs text-muted-foreground mt-0.5">{child.description}</div>
+                                    )}
+                                  </>
+                                );
+                                const cls = "block px-4 py-3 hover:bg-primary/5 border-b border-border/30 last:border-b-0 transition-colors";
+                                return isExternal ? (
+                                  <a key={child.path} href={child.path} target="_blank" rel="noopener noreferrer" onClick={() => setOpenDropdown(null)} className={cls}>
+                                    {content}
+                                  </a>
+                                ) : (
+                                  <Link key={child.path} to={child.path} onClick={() => setOpenDropdown(null)} className={cls}>
+                                    {content}
+                                  </Link>
+                                );
+                              })}
                             </div>
                           </motion.div>
                         )}
@@ -264,13 +287,12 @@ export const Navigation = () => {
             <div className="relative flex flex-col h-full p-6">
               {/* Header with Logo and Close */}
               <div className="flex items-center justify-between mb-12">
-                <motion.img 
+                <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  src={logoImage}
-                  alt="Vizion Minds Technology Group Logo"
-                  className="h-16 w-auto object-contain" 
-                />
+                >
+                  <BrandMark />
+                </motion.div>
                 <button
                   onClick={() => setIsOpen(false)}
                   className="w-12 h-12 flex items-center justify-center hover:bg-primary/10 rounded-full transition-colors border border-border/30"
