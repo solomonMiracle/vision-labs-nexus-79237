@@ -8,20 +8,16 @@ import { useMusic } from "@/contexts/MusicContext";
 import gsap from "gsap";
 
 const BrandMark = () => (
-  <div className="flex items-center gap-3">
-    <div className="relative w-9 h-9 md:w-10 md:h-10 flex items-center justify-center bg-primary text-primary-foreground rounded-sm shadow-[0_0_24px_-6px_hsl(var(--primary)/0.6)]">
-      <span className="font-display text-xl md:text-2xl font-bold leading-none italic">V</span>
+  <div className="leading-none">
+    <div className="font-display text-[15px] md:text-base font-semibold tracking-tight text-foreground">
+      VizionMinds
     </div>
-    <div className="leading-none">
-      <div className="font-display text-[15px] md:text-base font-semibold tracking-tight text-foreground">
-        VizionMinds
-      </div>
-      <div className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-1">
-        Technology Group
-      </div>
+    <div className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-1">
+      Technology Group
     </div>
   </div>
 );
+
 
 interface NavLink {
   name: string;
