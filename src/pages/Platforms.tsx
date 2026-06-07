@@ -97,40 +97,52 @@ const Platforms = () => {
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="max-w-6xl mx-auto space-y-4">
-            {platforms.map((p, i) => (
-              <motion.div
-                key={p.slug}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-              >
-                <Link
-                  to={p.slug}
-                  className="group grid md:grid-cols-12 gap-6 p-8 md:p-10 border border-border/40 hover:border-primary/50 transition-colors bg-background/40"
-                >
-                  <div className="md:col-span-1 flex md:flex-col items-center md:items-start gap-3 text-[10px] tracking-[0.4em] uppercase text-foreground/70">
-                    <span>0{i + 1}</span>
+              {platforms.map((p, i) => {
+                const isExternal = (p as any).external;
+                const inner = (
+                  <div className="group grid md:grid-cols-12 gap-6 p-8 md:p-10 border border-border/40 hover:border-primary/50 transition-colors bg-background/40">
+                    <div className="md:col-span-1 flex md:flex-col items-center md:items-start gap-3 text-[10px] tracking-[0.4em] uppercase text-foreground/70">
+                      <span>0{i + 1}</span>
+                    </div>
+                    <div className="md:col-span-2">
+                      <p.icon className="w-10 h-10 text-primary" />
+                    </div>
+                    <div className="md:col-span-7 space-y-3">
+                      <span className={`inline-block text-[10px] tracking-[0.4em] uppercase px-2 py-1 border ${isExternal ? "text-primary bg-primary/10 border-primary/50" : "text-primary/80 border-primary/30"}`}>
+                        {p.status}
+                      </span>
+                      <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight group-hover:text-primary transition-colors">
+                        {p.name}
+                      </h2>
+                      <p className="text-sm text-foreground/60 italic">{p.tagline}</p>
+                      <p className="text-foreground/70 leading-relaxed">{p.description}</p>
+                      {isExternal && (
+                        <p className="text-xs text-primary/80 font-mono uppercase tracking-widest pt-2">
+                          → Test the beta and send us your feedback via /contact
+                        </p>
+                      )}
+                    </div>
+                    <div className="md:col-span-2 flex md:justify-end items-start">
+                      <ArrowUpRight className="w-8 h-8 text-foreground/70 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+                    </div>
                   </div>
-                  <div className="md:col-span-2">
-                    <p.icon className="w-10 h-10 text-primary" />
-                  </div>
-                  <div className="md:col-span-7 space-y-3">
-                    <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-primary/80 border border-primary/30 px-2 py-1">
-                      {p.status}
-                    </span>
-                    <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight group-hover:text-primary transition-colors">
-                      {p.name}
-                    </h2>
-                    <p className="text-sm text-foreground/60 italic">{p.tagline}</p>
-                    <p className="text-foreground/70 leading-relaxed">{p.description}</p>
-                  </div>
-                  <div className="md:col-span-2 flex md:justify-end items-start">
-                    <ArrowUpRight className="w-8 h-8 text-foreground/70 group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                );
+                return (
+                  <motion.div
+                    key={p.slug}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                  >
+                    {isExternal ? (
+                      <a href={p.slug} target="_blank" rel="noopener noreferrer">{inner}</a>
+                    ) : (
+                      <Link to={p.slug}>{inner}</Link>
+                    )}
+                  </motion.div>
+                );
+              })}
           </div>
         </div>
       </section>
