@@ -87,15 +87,10 @@ export function Footer() {
         <div className="container mx-auto px-6 lg:px-10 py-14 lg:py-16">
           <div className="grid lg:grid-cols-12 gap-12 lg:gap-16">
             <AnimatedContainer className="lg:col-span-5 space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 flex items-center justify-center bg-primary text-primary-foreground rounded-sm shadow-[0_0_24px_-6px_hsl(var(--primary)/0.6)]">
-                  <span className="font-display text-2xl font-bold italic leading-none">V</span>
-                </div>
-                <div className="leading-none">
-                  <div className="font-display text-lg font-semibold tracking-tight">VizionMinds</div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-1">
-                    Technology Group
-                  </div>
+              <div className="leading-none">
+                <div className="font-display text-lg font-semibold tracking-tight">VizionMinds</div>
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-1">
+                  Technology Group
                 </div>
               </div>
               <div className="space-y-3 text-sm leading-relaxed max-w-md">
