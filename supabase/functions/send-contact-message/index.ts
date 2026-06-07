@@ -12,7 +12,7 @@ const corsHeaders = {
 };
 
 const RECIPIENTS = [
-  "miracle.agholor@vizion.technology.com",
+  "miracle.agholor@viziontechnology.com",
   "solomonmiracle.j@yahoo.com",
 ];
 
