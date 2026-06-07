@@ -141,19 +141,30 @@ export const Navigation = () => {
                             className="absolute left-0 top-full pt-2 w-72 z-50"
                           >
                             <div className="bg-background/95 backdrop-blur-md border border-border/60 rounded-lg shadow-2xl overflow-hidden">
-                              {link.children.map((child) => (
-                                <Link
-                                  key={child.path}
-                                  to={child.path}
-                                  onClick={() => setOpenDropdown(null)}
-                                  className="block px-4 py-3 hover:bg-primary/5 border-b border-border/30 last:border-b-0 transition-colors"
-                                >
-                                  <div className="text-sm font-medium text-foreground">{child.name}</div>
-                                  {child.description && (
-                                    <div className="text-xs text-muted-foreground mt-0.5">{child.description}</div>
-                                  )}
-                                </Link>
-                              ))}
+                              {link.children.map((child) => {
+                                const isExternal = child.path.startsWith("http");
+                                const content = (
+                                  <>
+                                    <div className="text-sm font-medium text-foreground flex items-center gap-2">
+                                      {child.name}
+                                      {isExternal && <ArrowUpRight className="w-3 h-3 text-primary" />}
+                                    </div>
+                                    {child.description && (
+                                      <div className="text-xs text-muted-foreground mt-0.5">{child.description}</div>
+                                    )}
+                                  </>
+                                );
+                                const cls = "block px-4 py-3 hover:bg-primary/5 border-b border-border/30 last:border-b-0 transition-colors";
+                                return isExternal ? (
+                                  <a key={child.path} href={child.path} target="_blank" rel="noopener noreferrer" onClick={() => setOpenDropdown(null)} className={cls}>
+                                    {content}
+                                  </a>
+                                ) : (
+                                  <Link key={child.path} to={child.path} onClick={() => setOpenDropdown(null)} className={cls}>
+                                    {content}
+                                  </Link>
+                                );
+                              })}
                             </div>
                           </motion.div>
                         )}
