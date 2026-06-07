@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown } from "lucide-react";
+import { Menu, X, Volume2, VolumeX, ChevronUp, ChevronDown, ArrowUpRight } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
