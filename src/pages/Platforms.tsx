@@ -4,9 +4,20 @@ import { Footer } from "@/components/ui/footer-section";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BarChart3, Satellite, Boxes, Leaf, Stethoscope, Landmark } from "lucide-react";
+import { ArrowUpRight, BarChart3, Satellite, Boxes, Leaf, Stethoscope, Landmark, FlaskConical } from "lucide-react";
 
 const platforms = [
+  {
+    name: "Xotic Matter — Research Studio",
+    slug: "https://xotic-matter.vercel.app/",
+    external: true,
+    icon: FlaskConical,
+    tagline: "Innovation · Research · Intelligence",
+    description:
+      "Our newest initiative — a research studio for serious practitioners. Agentic retrieval across 1.4M+ indexed sources, a Word-class authoring surface, and integrity tooling that holds work to citation grade. Beta now open for testing — your feedback shapes the platform.",
+    status: "Beta · Open for Testing",
+    cta: "Open the Studio",
+  },
   {
     name: "Analytical Intelligence Platform",
     slug: "/platforms/analytical-intelligence",
