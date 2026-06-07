@@ -48,6 +48,7 @@ export const Navigation = () => {
       name: "Platforms",
       children: [
         { name: "All Platforms", path: "/platforms", description: "Overview of platforms in development" },
+        { name: "Xotic Matter (Beta)", path: "https://xotic-matter.vercel.app/", description: "Research studio — now open for testing" },
         { name: "Analytical Intelligence", path: "/platforms/analytical-intelligence", description: "Enterprise analytical platform" },
         { name: "Space Intelligence", path: "/platforms/space-intelligence", description: "Geospatial & Earth observation" },
         { name: "Digital Twin", path: "/platforms/digital-twin", description: "Operational system mirrors" },
