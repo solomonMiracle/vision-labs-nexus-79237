@@ -8,7 +8,7 @@ import { ArrowUpRight, BarChart3, Satellite, Boxes, Leaf, Stethoscope, Landmark,
 
 const platforms = [
   {
-    name: "Xotic Matter — Research Studio",
+    name: "Delda — Research Studio",
     slug: "https://xotic-matter.vercel.app/",
     external: true,
     icon: FlaskConical,
