@@ -10,14 +10,14 @@ import { motion } from "framer-motion";
 const services = [
   {
     icon: Brain,
-    title: "Applied AI & Agentic Systems Consulting",
+    title: "AI Systems and RF Engineering",
     description:
-      "We advise organisations on integrating AI capabilities, designing agentic systems, and architecting intelligent workflows that align with enterprise objectives and regulatory context.",
+      "We support AI systems design, RF and sensing engineering, and network resilience research. Engagements connect the measurement problem to agent roles, data flows and evaluation.",
     deliverables: [
-      "AI strategy and opportunity assessment",
+      "Engineering problem and feasibility assessment",
       "Agentic system architecture and design",
       "Responsible AI governance frameworks",
-      "Technical due diligence and roadmaps",
+      "RF and sensing system design",
     ],
   },
   {
@@ -50,11 +50,11 @@ const Services = () => {
   return (
     <>
       <Helmet>
-        <title>Enterprise Services | VizionMinds</title>
-        <meta name="description" content="Applied AI consulting, capability building, and technology R&D engagements for enterprises and institutions." />
+        <title>AI and RF Engineering Services | VizionMinds</title>
+        <meta name="description" content="AI systems consulting, RF engineering, prototype evaluation and capability building for research organisations, industry and public bodies." />
         <link rel="canonical" href="https://www.viziontechnology.com/services" />
-        <meta property="og:title" content="Enterprise Services | VizionMinds" />
-        <meta property="og:description" content="Applied AI consulting, capability building, and technology R&D engagements for enterprises and institutions." />
+        <meta property="og:title" content="AI and RF Engineering Services | VizionMinds" />
+        <meta property="og:description" content="AI systems consulting, RF engineering, prototype evaluation and capability building for research organisations, industry and public bodies." />
         <meta property="og:url" content="https://www.viziontechnology.com/services" />
       </Helmet>
     <div className="min-h-screen bg-background">
@@ -75,14 +75,12 @@ const Services = () => {
               Services
             </Badge>
             <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
-              Enterprise advisory,
+              AI and RF engineering,
               <br />
-              capability, and applied R&D.
+              research, and capability building.
             </h1>
             <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-              VizionMinds Technology Group delivers professional services across applied research,
-              intelligent systems, and technology advisory, partnering with institutions and enterprises
-              that need to move deliberately on modern infrastructure.
+              VizionMinds Technology Group works with research organisations, industry and public bodies on autonomous AI, sensing and connectivity. We scope each engagement to a specific engineering question.
             </p>
           </div>
         </div>
@@ -137,8 +135,7 @@ const Services = () => {
               Discuss an engagement
             </h2>
             <p className="text-foreground/70 max-w-2xl mx-auto">
-              We work with a limited number of partners each cycle. If your organisation is exploring applied AI,
-              capability development, or R&D collaboration, we'd welcome a conversation.
+              Tell us about your AI, RF, sensing or network challenge. We can help shape an engineering engagement, research collaboration or capability programme.
             </p>
             <Button asChild size="lg" className="rounded-none px-10 py-6 text-[11px] tracking-[0.4em] uppercase">
               <Link to="/contact">

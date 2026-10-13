@@ -19,10 +19,13 @@ interface FooterSection {
 
 const footerLinks: FooterSection[] = [
   {
-    label: 'Platforms',
+    label: 'Technology',
     code: '01',
     links: [
-      { title: 'All Platforms', href: '/platforms' },
+      { title: 'Core technology', href: '/technology' },
+      { title: 'Technologies and products', href: '/platforms' },
+      { title: 'Research', href: '/research' },
+      { title: 'Partnerships', href: '/partnerships' },
       { title: 'Analytical Intelligence', href: '/platforms/analytical-intelligence' },
       { title: 'Space Intelligence', href: '/platforms/space-intelligence' },
       { title: 'Digital Twin', href: '/platforms/digital-twin' },
@@ -53,17 +56,17 @@ export function Footer() {
 
   return (
     <footer className="relative w-full border-t border-border/60 bg-background">
-      {/* Top — large editorial wordmark */}
+      {/* Top · large editorial wordmark */}
       <div className="container mx-auto px-6 lg:px-10 pt-20 pb-12 lg:pt-28 lg:pb-16">
         <AnimatedContainer>
           <div className="grid lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                Vizion Minds Technology Group
+                VizionMinds Technology Group
               </p>
               <h2 className="font-display text-4xl sm:text-6xl lg:text-8xl font-semibold leading-[0.95] tracking-tight">
-                Long-horizon work,
-                <span className="block text-primary italic font-light">delivered with care.</span>
+                Autonomous intelligence,
+                <span className="block text-primary italic font-light">grounded in engineering.</span>
               </h2>
             </div>
             <div className="lg:col-span-4 lg:pl-8 lg:border-l border-border/60">
@@ -75,7 +78,7 @@ export function Footer() {
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
               <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                Direct line to the leadership team. Responses within one working day.
+                Talk to us about research consortia, technology pilots and AI or RF engineering.
               </p>
             </div>
           </div>
@@ -95,7 +98,7 @@ export function Footer() {
               </div>
               <div className="space-y-3 text-sm leading-relaxed max-w-md">
                 <p className="text-foreground">
-                  An early-stage, research-driven applied AI group operating through Vizionminds LTD (UK) and Vision Labs LTD (Nigeria).
+                  Autonomous intelligence for resilient sensing and connectivity. An early-stage deep tech group operating through Vizionminds LTD (UK) and Vision Labs LTD (Nigeria).
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pt-2">
                   vizionmindstechnology.com
@@ -117,7 +120,7 @@ export function Footer() {
                 <AnimatedContainer key={section.label} delay={0.1 + index * 0.08}>
                   <div>
                     <p className="font-mono text-[10px] uppercase tracking-widest text-primary mb-5">
-                      {section.code} — {section.label}
+                      {section.code} · {section.label}
                     </p>
                     <ul className="space-y-3 text-sm">
                       {section.links.map((link) => (
@@ -145,7 +148,7 @@ export function Footer() {
           <div className="grid md:grid-cols-3 gap-6 text-xs">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
-                Entity — UK
+                Entity · UK
               </p>
               <p className="text-foreground/80 leading-relaxed">
                 Vizionminds LTD · Registered in England and Wales
@@ -156,7 +159,7 @@ export function Footer() {
             </div>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-2">
-                Entity — Nigeria
+                Entity · Nigeria
               </p>
               <p className="text-foreground/80 leading-relaxed">
                 Vision Labs LTD · Registered in Nigeria
