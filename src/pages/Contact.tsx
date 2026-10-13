@@ -1,5 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
@@ -12,11 +14,13 @@ import { toast } from "sonner";
 import { ArrowUpRight } from "lucide-react";
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const enquiryTypes = ["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Robotic engineering", "Consortium or grant partnership", "Delda feedback", "Other"];
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
-    subject: "",
+    subject: searchParams.get("subject") ?? "",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -43,7 +47,7 @@ const Contact = () => {
 
   const directory = [
     { label: "Registered Office", primary: "170 West Road", secondary: "Westcliff-On-Sea, SS0 9DD, England" },
-    { label: "Telephone", primary: "(+44) 7438 807293", secondary: "Mon – Fri, 09:00 – 18:00 GMT" },
+    { label: "Telephone", primary: "(+44) 7438 807293", secondary: "United Kingdom" },
     { label: "Companies House", primary: "16939575", secondary: "VIZIONMINDS LTD · England & Wales" },
     { label: "Operating Regions", primary: "United Kingdom · United States · Pan-Africa", secondary: "Across regulated markets" },
   ];
@@ -52,17 +56,17 @@ const Contact = () => {
     <>
       <Helmet>
         <title>Contact | VizionMinds Technology Group</title>
-        <meta name="description" content="Speak with VizionMinds about applied AI consulting, capability-building, and research engagements." />
+        <meta name="description" content="Talk to VizionMinds about R&D partnerships, consortium bids and pilots in autonomous AI, sensing and connectivity." />
         <link rel="canonical" href="https://www.viziontechnology.com/contact" />
         <meta property="og:title" content="Contact | VizionMinds Technology Group" />
-        <meta property="og:description" content="Speak with VizionMinds about applied AI consulting, capability-building, and research engagements." />
+        <meta property="og:description" content="Talk to VizionMinds about R&D partnerships, consortium bids and pilots in autonomous AI, sensing and connectivity." />
         <meta property="og:url" content="https://www.viziontechnology.com/contact" />
       </Helmet>
 
       <div className="min-h-screen bg-background text-foreground">
         <Navigation />
 
-        {/* HERO — oversized editorial */}
+        {/* HERO · oversized editorial */}
         <section className="relative overflow-hidden border-b border-border/40">
           <div className="absolute inset-0 z-0">
             <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-20">
@@ -84,18 +88,18 @@ const Contact = () => {
                   </span>
                   <span className="h-px w-16 bg-border" />
                   <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-primary">
-                    Direct to leadership
+                    Research and engineering
                   </span>
                 </div>
 
                 <h1 className="font-display text-5xl sm:text-6xl lg:text-8xl xl:text-9xl font-semibold leading-[0.95] tracking-tight">
-                  Begin a
+                  Bring us a
                   <br />
-                  <span className="text-primary italic font-light">conversation.</span>
+                  <span className="text-primary">hard problem.</span>
                 </h1>
 
                 <p className="mt-10 text-base lg:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                  Applied AI consulting, research collaboration, or capability-building. Tell us what you're scoping — your message reaches our leadership team, not a queue.
+                  We work with research organisations, industry and public bodies on R&D, consortium bids and technology pilots. Tell us what you are trying to solve.
                 </p>
               </motion.div>
             </div>
@@ -117,7 +121,7 @@ const Contact = () => {
                     className="bg-background py-8 px-6 lg:py-10 lg:px-8"
                   >
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-3">
-                      {String(i + 1).padStart(2, "0")} — {d.label}
+                      {String(i + 1).padStart(2, "0")} · {d.label}
                     </p>
                     <p className="font-display text-base lg:text-lg font-medium leading-snug">{d.primary}</p>
                     <p className="text-xs text-muted-foreground mt-1.5">{d.secondary}</p>
@@ -140,13 +144,13 @@ const Contact = () => {
                 className="lg:col-span-4 lg:sticky lg:top-28"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
-                  Section 02 — Brief
+                  Section 02 · Brief
                 </p>
                 <h2 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight leading-[1.05] mb-6">
                   Share the shape of the problem.
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  A short outline is enough. Sector, region, timeline, and the question you're trying to answer. We'll respond within one working day.
+                  A short outline is enough: the system, the question and the constraints. For Delda feedback, tell us what you tried, what happened and what you expected. Our team will review your enquiry.
                 </p>
               </motion.aside>
 
@@ -161,7 +165,7 @@ const Contact = () => {
                   <div className="grid sm:grid-cols-2 gap-8">
                     <div className="space-y-3">
                       <Label htmlFor="name" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        01 — Full Name *
+                        01 · Full Name *
                       </Label>
                       <Input
                         id="name"
@@ -174,7 +178,7 @@ const Contact = () => {
                     </div>
                     <div className="space-y-3">
                       <Label htmlFor="email" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        02 — Email *
+                        02 · Email *
                       </Label>
                       <Input
                         id="email"
@@ -191,7 +195,7 @@ const Contact = () => {
                   <div className="grid sm:grid-cols-2 gap-8">
                     <div className="space-y-3">
                       <Label htmlFor="company" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        03 — Organisation
+                        03 · Organisation
                       </Label>
                       <Input
                         id="company"
@@ -203,22 +207,18 @@ const Contact = () => {
                     </div>
                     <div className="space-y-3">
                       <Label htmlFor="subject" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        04 — Subject *
+                        04 · Enquiry type *
                       </Label>
-                      <Input
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        required
-                        className="h-12 rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0 text-base"
-                      />
+                      <Select value={formData.subject} onValueChange={subject => setFormData(prev => ({ ...prev, subject }))} required>
+                        <SelectTrigger id="subject" className="h-12 rounded-none bg-transparent border-0 border-b border-border/60 px-0"><SelectValue placeholder="Select an enquiry type" /></SelectTrigger>
+                        <SelectContent>{enquiryTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}</SelectContent>
+                      </Select>
                     </div>
                   </div>
 
                   <div className="space-y-3">
                     <Label htmlFor="message" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                      05 — Message *
+                      05 · Message *
                     </Label>
                     <Textarea
                       id="message"
@@ -228,13 +228,13 @@ const Contact = () => {
                       required
                       rows={7}
                       placeholder="Sector, region, timeline, and the question you're trying to answer…"
-                      className="rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0 resize-none text-base placeholder:text-muted-foreground/50"
+                      className="rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0 resize-none text-base placeholder:text-muted-foreground"
                     />
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-4">
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground max-w-xs">
-                      Delivered securely. Read by leadership within 24 hours.
+                      Your contact details are used to respond to your enquiry.
                     </p>
                     <Button
                       type="submit"
