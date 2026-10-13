@@ -12,9 +12,6 @@ import Contact from "./pages/Contact";
 import Minds from "./pages/Minds";
 import LabsDashboard from "./pages/LabsDashboard";
 import Platforms from "./pages/Platforms";
-import Technology from "./pages/Technology";
-import Research from "./pages/Research";
-import Partnerships from "./pages/Partnerships";
 import AnalyticalIntelligence from "./pages/platforms/AnalyticalIntelligence";
 import SpaceIntelligence from "./pages/platforms/SpaceIntelligence";
 import DigitalTwin from "./pages/platforms/DigitalTwin";
@@ -31,9 +28,6 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/technology" element={<Technology />} />
-          <Route path="/research" element={<Research />} />
-          <Route path="/partnerships" element={<Partnerships />} />
           <Route path="/platforms" element={<Platforms />} />
           <Route path="/platforms/analytical-intelligence" element={<AnalyticalIntelligence />} />
           <Route path="/platforms/space-intelligence" element={<SpaceIntelligence />} />

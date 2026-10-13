@@ -6,9 +6,24 @@ import { Footer } from "@/components/ui/footer-section";
 import { ArrowUpRight } from "lucide-react";
 
 const focusAreas = [
- { n: "01", region: "Connectivity", title: "Understand faults across network boundaries.", body: "Multi-agent causal reasoning explores diagnosis and coordinated recovery across Open RAN, private 5G and cloud-native networks. Evaluation focuses on root-cause accuracy and the safety of proposed responses." },
- { n: "02", region: "Inspection", title: "Investigate what the eye cannot see.", body: "Through-material RF imaging and AI-assisted inspection research aim to support operators without opening or damaging structures. Validation must establish detection limits and reliability." },
- { n: "03", region: "Physical systems", title: "Test decisions before acting.", body: "Sensor-fed digital twins explore material behaviour and agricultural monitoring. Simulation provides a way to compare interventions before a physical change is made." },
+  {
+    n: "01",
+    region: "United Kingdom",
+    title: "Public-sector and enterprise advisory.",
+    body: "Strategy, architecture, and responsible-AI engagements supporting regulated organisations across the UK. Delivered through Vizionminds LTD.",
+  },
+  {
+    n: "02",
+    region: "United States",
+    title: "Research partnerships and consulting.",
+    body: "Collaborative R&D and applied-AI consulting with US-based partners, focused on intelligent systems for regulated industries.",
+  },
+  {
+    n: "03",
+    region: "Pan-African markets",
+    title: "Capability-building and field research.",
+    body: "Through Vision Labs LTD (Nigeria), we run capability-building programmes and exploratory research aligned with local priorities in agriculture, health, and finance.",
+  },
 ];
 
 const principles = [
@@ -20,7 +35,7 @@ const principles = [
   {
     code: "P-02",
     label: "Augment, do not displace",
-    body: "Our systems are designed to amplify human expertise · clinical, financial, agricultural · never to replace it.",
+    body: "Our systems are designed to amplify human expertise — clinical, financial, agricultural — never to replace it.",
   },
   {
     code: "P-03",
@@ -38,17 +53,17 @@ const sectors = [
   {
     tag: "Agriculture",
     title: "AgriSpace",
-    summary: "Exploratory research into crop planning, resource optimisation, and supply-chain visibility for producers across UK, US, and Pan-African regions.",
+    summary: "Intelligent crop planning, resource optimisation, and supply-chain visibility for producers across UK, US, and Pan-African regions.",
   },
   {
     tag: "Healthcare",
     title: "Medical",
-    summary: "Research into clinical workflow support and health-system intelligence that augments · never replaces · the judgement of practitioners.",
+    summary: "Clinical workflow support and health-system intelligence that augments — never replaces — the judgement of practitioners.",
   },
   {
     tag: "Financial Services",
     title: "Finance",
-    summary: "Exploratory risk-aware decisioning, compliance automation, and operational intelligence inside strict governance frameworks.",
+    summary: "Risk-aware decisioning, compliance automation, and operational intelligence inside strict governance frameworks.",
   },
 ];
 
@@ -57,10 +72,10 @@ const Impact = () => {
     <>
       <Helmet>
         <title>Impact | VizionMinds Technology Group</title>
-        <meta name="description" content="Our intended applications and evaluation approach for autonomous AI, resilient networks, sensing and digital twins." />
+        <meta name="description" content="Our research and consulting impact across the UK, US, and Pan-African markets — in agriculture, healthcare, and financial services." />
         <link rel="canonical" href="https://www.viziontechnology.com/impact" />
         <meta property="og:title" content="Impact | VizionMinds Technology Group" />
-        <meta property="og:description" content="Research applications for sensing, connectivity and operational resilience." />
+        <meta property="og:description" content="Research and consulting impact across the UK, US, and Pan-African markets." />
         <meta property="og:url" content="https://www.viziontechnology.com/impact" />
       </Helmet>
 
@@ -85,11 +100,11 @@ const Impact = () => {
                 className="lg:col-span-8"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                  Impact · Where the work shows up
+                  Impact — Where the work shows up
                 </p>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">
-                  Research aimed at
-                  <span className="block text-primary">systems that remain resilient.</span>
+                  Applied research that meets
+                  <span className="block text-primary">the institutions that fund it.</span>
                 </h1>
               </motion.div>
               <motion.div
@@ -99,7 +114,7 @@ const Impact = () => {
                 className="lg:col-span-4 lg:pl-6 border-l border-border/60"
               >
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  Our work explores resilience in networks, inspection and physical assets. These are intended applications, not claims of measured deployment outcomes.
+                  We work across three regions and three sectors — agriculture, healthcare, and financial services — building systems designed for the regulatory expectations of each market.
                 </p>
               </motion.div>
             </div>
@@ -110,7 +125,7 @@ const Impact = () => {
         <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-6xl mx-auto">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-12">
-              Section 01 · Intended applications
+              Section 01 — Regional focus
             </p>
 
             <div className="space-y-14 lg:space-y-20">
@@ -148,10 +163,10 @@ const Impact = () => {
               <div className="flex items-end justify-between gap-6 mb-10">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-                    Section 02 · Exploratory sectors
+                    Section 02 — Sectors
                   </p>
                   <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-2xl">
-                    Wider sector research.
+                    Three sectors. One operating discipline.
                   </h2>
                 </div>
               </div>
@@ -180,7 +195,7 @@ const Impact = () => {
         <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-6xl mx-auto">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-              Section 03 · How we measure impact
+              Section 03 — How we measure impact
             </p>
             <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-3xl mb-12">
               Four operating principles that define every engagement.
@@ -212,7 +227,7 @@ const Impact = () => {
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
             <div className="max-w-5xl mx-auto text-center">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                Section 04 · Engage
+                Section 04 — Engage
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
                 If your organisation is scoping

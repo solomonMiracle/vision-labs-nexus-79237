@@ -6,32 +6,63 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 const sections = [
-  { n: "01", label: "Who we are", title: "Autonomous intelligence, grounded in engineering.", body: "VizionMinds Technology Group brings together Vizionminds LTD in the United Kingdom and Vision Labs LTD in Nigeria. We develop multi-agent AI for sensing and communication systems that need to detect faults, understand causes and coordinate a response." },
-  { n: "02", label: "Our core", title: "Multi-agent causal reasoning.", body: "Our agents are designed to work out why a fault occurred, not only that it occurred. RF, radar and network engineering connect this decision layer to the physical systems it supports." },
-  { n: "03", label: "How we work", title: "Research, prototype, pilot, product.", body: "We establish a technical baseline, test hardware and software together, and evaluate systems with partners. Human approval points, audit trails and clear agent boundaries are part of the design." },
+  {
+    n: "01",
+    label: "Who we are",
+    title: "A research-driven applied AI company.",
+    body: "VizionMinds Technology Group operates across the United Kingdom, United States, and Pan-African markets. The group works through two registered entities — Vizionminds LTD (United Kingdom) and Vision Labs LTD (Nigeria) — combining global engineering standards with regional depth.",
+  },
+  {
+    n: "02",
+    label: "What we do",
+    title: "Consulting, capability-building, and exploratory R&D.",
+    body: "Our advisory practice supports clients with technology strategy, agentic AI implementation, and system architecture. In parallel, our research teams develop prototypes and early-stage concepts that inform future in-house platforms.",
+  },
+  {
+    n: "03",
+    label: "How we work",
+    title: "Long-horizon, governance-first, evidence-led.",
+    body: "We balance ambition with responsible growth. Engagements are scoped to outcomes, documented for review, and aligned with the expectations of enterprise clients, partners, and regulators in every region we operate in.",
+  },
 ];
+
 const tracks = [
-  { code: "TM-01", name: "Samuel Emeh", focus: "Chief Technology Officer", note: "Systems engineering and AI/ML pipelines" },
-  { code: "TM-02", name: "Oluchi Imoh", focus: "Lead Product Manager", note: "Product strategy and delivery" },
-  { code: "TM-03", name: "Victor Alomaja", focus: "Business Manager", note: "Partnerships, operations and finance" },
-  { code: "TM-04", name: "Marvellous Agholor", focus: "Project Manager", note: "Programme planning and delivery" },
-  { code: "TM-05", name: "Chidi Ogo", focus: "Data Science and AI", note: "Machine learning and analytics" },
-  { code: "TM-06", name: "Fiyinfolu Eludire", focus: "Digital Twins Specialist", note: "Modelling and simulation" },
-  { code: "TM-07", name: "Engr. Tochi Stan", focus: "RF and NDT Engineer", note: "Radar hardware and RF integration" },
-  { code: "TM-08", name: "Fanuel Elias", focus: "RF and NDT Engineer", note: "Non-destructive testing and sensing" },
-  { code: "TM-09", name: "Ruth Fort Don", focus: "Materials and RF Engineer", note: "Wearable technology design" },
-  { code: "TM-10", name: "Oluwadara Ojo", focus: "Software and UI Developer", note: "Applications and interfaces" },
-  { code: "TM-11", name: "Favour Amadi", focus: "Company Accountant", note: "Finance and grant compliance" },
+  {
+    code: "RT-01",
+    name: "AgriSpace",
+    focus: "Intelligent Agriculture",
+    note: "Crop planning, resource optimisation, and supply-chain visibility for UK, US, and Pan-African producers. Early-stage prototypes.",
+  },
+  {
+    code: "RT-02",
+    name: "Medical",
+    focus: "Healthcare Intelligence",
+    note: "Clinical workflow support and health-system optimisation. Designed to augment clinicians, not replace them. Regulatory alignment first.",
+  },
+  {
+    code: "RT-03",
+    name: "Finance",
+    focus: "Intelligent Financial Systems",
+    note: "Compliance automation, risk-aware decisioning, and operational intelligence inside strict governance frameworks. Exploratory R&D.",
+  },
 ];
+
 const practice = [
-  { title: "Miracle Agholor", items: ["Founder and CEO", "AI systems researcher and deep tech entrepreneur", "Founder of Vizionminds LTD in the UK and co-founder of Vision Labs LTD in Nigeria", "Research focus: responsible AI, agentic intelligence, sensing and connectivity"] },
-  { title: "Engineering on one team", items: ["RF and radar engineering", "Materials science and embedded sensing", "Data science and multi-agent AI", "Digital twins, software and product delivery"] },
+  {
+    title: "Strategic Technology Consulting",
+    items: ["AI strategy & roadmapping", "System architecture design", "Digital transformation advisory", "Technology due diligence"],
+  },
+  {
+    title: "Technical Training & Development",
+    items: ["AI & machine learning fundamentals", "Modern software engineering", "Data engineering & analytics", "Responsible AI practices"],
+  },
 ];
+
 const values = [
-  { k: "Evidence", v: "Test the method against the problem and make its limits explicit." },
-  { k: "Oversight", v: "Human approval points and clear boundaries for agent action." },
-  { k: "Accountability", v: "Decisions that can be checked, documented and reviewed." },
-  { k: "Collaboration", v: "Bring research and engineering disciplines together." },
+  { k: "Research-driven", v: "Grounded in rigorous R&D and continuous learning." },
+  { k: "Human-centred", v: "Systems that augment, not replace, human capability." },
+  { k: "Responsible AI", v: "Ethical, secure, and aligned with governance frameworks." },
+  { k: "Future-focused", v: "Building the foundations for long-term impact." },
 ];
 
 const About = () => {
@@ -39,17 +70,17 @@ const About = () => {
     <>
       <Helmet>
         <title>About | VizionMinds Technology Group</title>
-        <meta name="description" content="Meet the AI, RF and network engineers behind VizionMinds Technology Group in the UK and Nigeria." />
+        <meta name="description" content="Research-driven applied AI company operating across the UK, US, and Pan-African markets through Vizionminds LTD and Vision Labs LTD." />
         <link rel="canonical" href="https://www.viziontechnology.com/about" />
         <meta property="og:title" content="About | VizionMinds Technology Group" />
-        <meta property="og:description" content="Meet the team developing autonomous intelligence for sensing and connectivity." />
+        <meta property="og:description" content="Research-driven applied AI company operating across the UK, US, and Pan-African markets." />
         <meta property="og:url" content="https://www.viziontechnology.com/about" />
       </Helmet>
 
       <div className="min-h-screen bg-background text-foreground">
         <Navigation />
 
-        {/* HERO · editorial type, restrained */}
+        {/* HERO — editorial type, restrained */}
         <section className="relative overflow-hidden border-b border-border/40">
           <div className="absolute inset-0 z-0">
             <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-25">
@@ -67,11 +98,11 @@ const About = () => {
                 className="lg:col-span-8"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                  About · VizionMinds Technology Group
+                  About — VizionMinds Technology Group
                 </p>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">
-                  AI, RF and network engineers,
-                  <span className="block text-primary"> on one team.</span>
+                  Building intelligent systems with
+                  <span className="block text-primary"> the patience of a research lab.</span>
                 </h1>
               </motion.div>
               <motion.div
@@ -81,7 +112,7 @@ const About = () => {
                 className="lg:col-span-4 lg:pl-6 border-l border-border/60"
               >
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  An early-stage deep tech group developing autonomous AI with RF, radar and network engineering through our UK and Nigerian entities.
+                  An early-stage applied AI group operating through Vizionminds LTD (UK) and Vision Labs LTD (Nigeria), serving clients across the UK, US, and Pan-African markets.
                 </p>
               </motion.div>
             </div>
@@ -117,20 +148,20 @@ const About = () => {
           </div>
         </section>
 
-        {/* RESEARCH TRACKS · index list */}
+        {/* RESEARCH TRACKS — index list */}
         <section className="border-t border-border/40 bg-muted/10">
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
             <div className="flex items-end justify-between gap-6 mb-12 max-w-6xl mx-auto">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-                  Section 04 · Our team
+                  Section 04 — Research Tracks
                 </p>
                 <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-2xl">
-                  Engineering across disciplines.
+                  Prototypes, not products.
                 </h2>
               </div>
               <p className="hidden md:block text-sm text-muted-foreground max-w-xs">
-                AI, RF, materials, modelling and software expertise, supported by product, project and business management.
+                Each track is exploratory R&D. Outputs inform future platforms and consulting practice.
               </p>
             </div>
 
@@ -158,10 +189,10 @@ const About = () => {
         <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-6xl mx-auto">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-              Section 05 · Leadership
+              Section 05 — Practice
             </p>
             <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight mb-12 max-w-3xl">
-              Research and delivery leadership.
+              Advisory and capability-building, delivered to enterprise standards.
             </h2>
             <div className="grid md:grid-cols-2 gap-px bg-border/50 border border-border/50">
               {practice.map((p) => (
@@ -170,7 +201,7 @@ const About = () => {
                   <ul className="space-y-3">
                     {p.items.map((it) => (
                       <li key={it} className="flex items-baseline gap-3 text-sm text-muted-foreground">
-                        <span className="font-mono text-[10px] text-primary">·</span>
+                        <span className="font-mono text-[10px] text-primary">—</span>
                         <span>{it}</span>
                       </li>
                     ))}
@@ -186,7 +217,7 @@ const About = () => {
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
             <div className="max-w-6xl mx-auto">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-                Section 06 · Operating Values
+                Section 06 — Operating Values
               </p>
               <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
                 <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight">
@@ -211,7 +242,7 @@ const About = () => {
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-24">
             <div className="max-w-6xl mx-auto">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-8">
-                Section 07 · Corporate Information
+                Section 07 — Corporate Information
               </p>
               <div className="grid md:grid-cols-3 gap-px bg-border/50 border border-border/50">
                 <div className="bg-background p-8">
@@ -240,10 +271,10 @@ const About = () => {
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
                 <Link
-                  to="/technology"
+                  to="/products"
                   className="inline-flex items-center gap-2 px-6 py-3 border border-border text-sm font-medium hover:bg-foreground/5 transition-colors"
                 >
-                  Explore our technology
+                  Explore research tracks
                 </Link>
               </div>
             </div>
