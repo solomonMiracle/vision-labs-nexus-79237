@@ -147,7 +147,7 @@ const Contact = () => {
                   Share the shape of the problem.
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  A short outline is enough. Include the system, engineering challenge, timeline and the question you are trying to answer. You can also share feedback from testing Delda.
+                  A short outline is enough. Include the system, engineering challenge, timeline and the question you are trying to answer.
                 </p>
               </motion.aside>
 

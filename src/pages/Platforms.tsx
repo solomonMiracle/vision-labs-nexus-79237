@@ -52,10 +52,10 @@ const Platforms = () => {
     <>
       <Helmet>
         <title>Technologies and Products · VizionMinds</title>
-        <meta name="description" content="Explore Delda and our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
+        <meta name="description" content="Explore our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
         <link rel="canonical" href="https://www.viziontechnology.com/platforms" />
         <meta property="og:title" content="Technologies and Products · VizionMinds" />
-        <meta property="og:description" content="Explore Delda and our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
+        <meta property="og:description" content="Explore our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
         <meta property="og:url" content="https://www.viziontechnology.com/platforms" />
       </Helmet>
     <div className="min-h-screen bg-background">
@@ -80,7 +80,7 @@ const Platforms = () => {
               <span className="text-primary">working technology.</span>
             </h1>
             <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-              Our platforms and engineering initiatives apply multi-agent intelligence to research, sensing and connectivity. They remain in development. Delda is available for beta testing; other initiatives are not released products.
+              Our platforms and engineering initiatives apply multi-agent intelligence to research, sensing and connectivity. They remain in development and are not released products.
             </p>
           </div>
         </div>
