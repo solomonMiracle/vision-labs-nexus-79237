@@ -14,11 +14,11 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>VizionMinds Technology Group | Applied AI</title>
-        <meta name="description" content="Research-driven applied AI consultancy. Agentic systems, enterprise R&D, and capability building across the UK, US, and Pan-African markets." />
+        <title>VizionMinds · Autonomous AI for Resilient Systems</title>
+        <meta name="description" content="UK deep tech company building multi-agent AI that helps networks and sensing systems diagnose problems and recover on their own." />
         <link rel="canonical" href="https://www.viziontechnology.com/" />
-        <meta property="og:title" content="VizionMinds Technology Group | Applied AI" />
-        <meta property="og:description" content="Research-driven applied AI consultancy. Agentic systems, enterprise R&D, and capability building across the UK, US, and Pan-African markets." />
+        <meta property="og:title" content="VizionMinds · Autonomous AI for Resilient Systems" />
+        <meta property="og:description" content="UK deep tech company building multi-agent AI that helps networks and sensing systems diagnose problems and recover on their own." />
         <meta property="og:url" content="https://www.viziontechnology.com/" />
       </Helmet>
     <div className="min-h-screen bg-background">
@@ -85,7 +85,7 @@ const Index = () => {
               transition={{ duration: 0.6 }}
             >
               <span className="text-[11px] tracking-[0.45em] uppercase text-foreground/70 font-medium">
-                Here and Now
+                VizionMinds Technology Group · Deep Tech R&D
               </span>
             </motion.div>
 
@@ -96,7 +96,7 @@ const Index = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, delay: 0.1 }}
             >
-              <span className="sr-only">VizionMinds Applied Research</span>
+              <span className="sr-only">VizionMinds: Autonomous intelligence for resilient sensing and connectivity</span>
               <span className="inline-flex items-baseline" aria-hidden="true">
                 <span className="relative inline-block">
                   <span className="absolute inset-y-1 -left-2 -right-1 bg-primary" />
@@ -117,8 +117,7 @@ const Index = () => {
             >
               <div className="w-px h-16 bg-primary mt-1 shrink-0" />
               <p className="text-sm md:text-base text-foreground/70 leading-relaxed font-light">
-                A research-driven applied AI group engineering agentic systems and intelligent
-                enterprise capability across the United Kingdom, United States, and Pan-African markets.
+                Autonomous intelligence for resilient sensing and connectivity. Networks fail, sensors drift and infrastructure ages. We develop multi-agent AI to find the cause and coordinate recovery, combining it with RF, radar and network engineering.
               </p>
             </motion.div>
 
@@ -130,17 +129,17 @@ const Index = () => {
               className="flex flex-wrap items-center gap-2"
             >
               <Link
-                to="/contact"
-                className="group inline-flex items-center justify-center px-12 py-5 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
+                to="/platforms"
+               className="group inline-flex items-center justify-center px-12 py-5 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
               >
-                Get Started
+                See our technology
                 <ArrowRight className="ml-4 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
-                to="/about"
+                to="/contact"
                 className="inline-flex items-center justify-center px-10 py-5 text-foreground/60 hover:text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-colors"
               >
-                Discover
+                Partner with us
               </Link>
             </motion.div>
           </div>
@@ -156,11 +155,11 @@ const Index = () => {
           {[
             {
               label: "Technology",
-              text: "Agentic AI, intelligent systems, and enterprise-grade architecture engineered for the next decade.",
+              text: "Multi-agent causal reasoning: agents that investigate faults, explain causes and coordinate a response.",
             },
             {
               label: "Innovation",
-              text: "Applied research and capability-building across frontier technologies and emerging markets.",
+              text: "RF, radar and network engineering developed by teams in the United Kingdom and Nigeria.",
             },
           ].map((card) => (
             <div
@@ -189,13 +188,13 @@ const Index = () => {
                   Section — What we do
                 </p>
                 <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
-                  Three disciplines,
-                  <span className="block text-primary">one operating practice.</span>
+                  AI and engineering,
+                  <span className="block text-primary">one technical core.</span>
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
                 <p className="text-foreground/70 leading-relaxed">
-                  Advisory, research, and capability-building work in parallel — each one informing the next, and all of it scoped against the regulatory expectations of the markets we serve.
+                  Our core is multi-agent causal reasoning. Specialised agents investigate why a fault happened and coordinate what should happen next, with human oversight built in.
                 </p>
               </div>
             </div>
@@ -205,20 +204,20 @@ const Index = () => {
                 {
                   n: "01",
                   icon: FlaskConical,
-                  title: "Research & Development",
-                  description: "Applied research into agentic AI and intelligent systems. Prototypes and early-stage concepts across regulated sectors.",
+                  title: "Autonomous AI",
+                  description: "Agents that diagnose problems, plan responses and act within clear roles, tools and limits.",
                 },
                 {
                   n: "02",
                   icon: Brain,
-                  title: "Applied AI Consulting",
-                  description: "Advisory on integrating AI capabilities, designing intelligent systems, and building internal capacity for emerging technology.",
+                  title: "RF, radar and sensing",
+                  description: "Through-material radar imaging, non-destructive testing and low-power sensing developed alongside AI signal analysis.",
                 },
                 {
                   n: "03",
                   icon: GraduationCap,
-                  title: "Capability Building",
-                  description: "Technical training and development programmes covering AI, data engineering, and modern software practice.",
+                  title: "Networks and digital twins",
+                  description: "Research into resilient Open RAN and private 5G, supported by digital models that test decisions before physical intervention.",
                 },
               ].map((s, i) => (
                 <motion.div
@@ -254,16 +253,14 @@ const Index = () => {
                   Platforms in Development
                 </Badge>
                 <h2 className="font-display text-4xl md:text-6xl font-bold leading-[0.95]">
-                  Long-horizon platforms.
+                  From research
                   <br />
-                  <span className="text-primary">Engineered with intent.</span>
+                  <span className="text-primary">to working technology.</span>
                 </h2>
               </div>
               <div className="lg:col-span-5">
                 <p className="text-foreground/70 leading-relaxed">
-                  Three institutional-grade platforms are under active research and development across the
-                  group. Each is positioned to mature into enterprise software for institutions operating in
-                  complex, regulated, or data-intensive environments.
+                  Our platforms apply autonomous intelligence to research, sensing and operational decisions. They remain in development. Delda is open for beta testing through our technology directory.
                 </p>
               </div>
             </div>
@@ -273,8 +270,8 @@ const Index = () => {
                 {
                   icon: BarChart3,
                   name: "Analytical Intelligence",
-                  tagline: "Sophisticated analytical infrastructure",
-                  desc: "Unified data, agentic reasoning, and governed decision workflows for enterprise environments.",
+                  tagline: "Agentic decision support",
+                  desc: "Research into causal reasoning over operational data, with explainable decisions and auditable workflows.",
                   href: "/platforms/analytical-intelligence",
                 },
                 {
@@ -288,7 +285,7 @@ const Index = () => {
                   icon: Boxes,
                   name: "Digital Twin",
                   tagline: "Operational system mirrors",
-                  desc: "Live digital representations of physical and operational systems for simulation and decision support.",
+                  desc: "Sensor-fed models of assets, materials and crops for simulation and decision support.",
                   href: "/platforms/digital-twin",
                 },
               ].map((p) => (
@@ -333,32 +330,32 @@ const Index = () => {
             <div className="grid lg:grid-cols-12 gap-10 items-end mb-14">
               <div className="lg:col-span-7">
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-5">
-                  Section — Technology stack
+                  Section · Engineering methods
                 </p>
                 <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
-                  Built on production-grade
-                  <span className="block text-primary">infrastructure and tooling.</span>
+                  Grounded in physics,
+                  <span className="block text-primary">supported by software.</span>
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
                 <p className="text-foreground/70 leading-relaxed">
-                  Our engineering practice favours mature, well-governed building blocks — the same stack used by regulated enterprises and research institutions.
+                  We combine signal processing, causal inference and modelling with the software tools needed to build, observe and evaluate multi-agent systems.
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px bg-border/50 border border-border/50">
               {[
-                { name: "React", category: "Interface" },
-                { name: "TypeScript", category: "Language" },
-                { name: "PostgreSQL", category: "Data" },
-                { name: "OpenAI", category: "Models" },
+                { name: "Causal inference", category: "Reasoning" },
+                { name: "Radar processing", category: "Sensing" },
+                { name: "AI reconstruction", category: "Imaging" },
+                { name: "LangGraph", category: "Agents" },
                 { name: "Python", category: "Research" },
-                { name: "AWS", category: "Cloud" },
-                { name: "Kubernetes", category: "Orchestration" },
-                { name: "Docker", category: "Containers" },
-                { name: "Tailwind", category: "Design" },
-                { name: "Stripe", category: "Payments" },
+                { name: "LangChain", category: "Retrieval" },
+                { name: "O-RAN interfaces", category: "Networks" },
+                { name: "Embedded systems", category: "Hardware" },
+                { name: "Digital modelling", category: "Simulation" },
+                { name: "Agent evaluation", category: "Assurance" },
               ].map((t, i) => (
                 <motion.div
                   key={t.name}
@@ -389,26 +386,26 @@ const Index = () => {
                   CP — Capabilities
                 </p>
                 <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.05]">
-                  The disciplines underneath the work.
+                  Our core technology and applied engineering.
                 </h2>
               </div>
               <div className="lg:col-span-5">
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Eight technical practices that compose into every engagement — research, prototypes, and applied systems alike.
+                  Four core areas supported by computer vision, wearable technology and robotics. Evaluation and human oversight run through every discipline.
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-border/40">
               {[
-                { code: "CP-01", title: "Agentic Systems", body: "Multi-step reasoning agents, tool use, and orchestration patterns for enterprise workflows." },
-                { code: "CP-02", title: "Applied ML", body: "Domain-specific model adaptation, fine-tuning, and evaluation under real operating constraints." },
-                { code: "CP-03", title: "Geospatial AI", body: "Earth observation, remote sensing, and spatial inference applied to agriculture and infrastructure." },
-                { code: "CP-04", title: "Decision Intelligence", body: "Forecasting, optimisation, and analytics layered on top of operational data." },
-                { code: "CP-05", title: "Data Engineering", body: "Pipelines, governance, and infrastructure that make AI viable at production scale." },
-                { code: "CP-06", title: "Human–AI Interfaces", body: "Interaction design for agentic and analytical systems used by domain experts." },
-                { code: "CP-07", title: "Evaluation & Safety", body: "Benchmarks, red-teaming, and monitoring practices for systems in regulated environments." },
-                { code: "CP-08", title: "Capability Building", body: "Embedded teams, internal upskilling, and research transfer for client organisations." },
+                { code: "CP-01", title: "Multi-agent AI", body: "Core technology. Specialised agents use causal reasoning to diagnose, decide and coordinate responses." },
+                { code: "CP-02", title: "RF, radar and sensing", body: "Core technology. Through-material imaging, non-destructive testing and energy-harvesting sensor research." },
+                { code: "CP-03", title: "Next-generation networks", body: "Core technology. Autonomous resilience for Open RAN and private 5G, with research towards 6G." },
+                { code: "CP-04", title: "Digital twins and IoT", body: "Core technology. Sensor-fed models test decisions virtually before physical intervention." },
+                { code: "CP-05", title: "Computer vision", body: "Applied engineering. Optical, thermal and X-ray analysis for inspection and robotic guidance." },
+                { code: "CP-06", title: "Wearable technology", body: "Applied engineering. Flexible sensors, textile antennas and low-power wireless links." },
+                { code: "CP-07", title: "Robotic engineering", body: "Applied engineering. Vision-guided systems for inspection in confined or hazardous spaces." },
+                { code: "CP-08", title: "Responsible systems", body: "Human approval points, audit trails, clear agent boundaries and evaluation throughout development." },
               ].map((c, i) => (
                 <motion.div
                   key={c.code}
@@ -445,13 +442,13 @@ const Index = () => {
                   Section — How we engage
                 </p>
                 <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
-                  A deliberate process
-                  <span className="block text-primary">for complex work.</span>
+                  Research, prototype,
+                  <span className="block text-primary">pilot, product.</span>
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
                 <p className="text-foreground/70 leading-relaxed">
-                  Each engagement follows a structured lifecycle: from initial discovery through to deployment and ongoing governance. Built for regulated environments and long-horizon outcomes.
+                  Our path starts with a research question. We test it against physics, build hardware and software together, and validate it under real operating conditions before product development.
                 </p>
               </div>
             </div>
@@ -460,31 +457,31 @@ const Index = () => {
               {[
                 {
                   code: "EG-01",
-                  title: "Discovery & Assessment",
-                  tag: "4–6 weeks",
+                  title: "Research",
+                  tag: "Question",
                   description:
-                    "Deep audit of existing systems, data maturity, and regulatory constraints. We map opportunity, risk, and feasibility before any build commitment.",
+                    "Define the problem, examine the evidence and establish a technical baseline with research collaborators.",
                 },
                 {
                   code: "EG-02",
-                  title: "Architecture & Prototyping",
-                  tag: "8–12 weeks",
+                  title: "Prototype",
+                  tag: "Build",
                   description:
-                    "Design of system architecture, agent workflows, and evaluation frameworks. Early prototypes validate assumptions against real data and stakeholder feedback.",
+                    "RF, materials and AI engineers develop hardware and software together. Prototypes test assumptions and expose practical limits.",
                 },
                 {
                   code: "EG-03",
-                  title: "Integration & Deployment",
-                  tag: "12–16 weeks",
+                  title: "Pilot",
+                  tag: "Validate",
                   description:
-                    "Production-grade implementation with observability, security, and compliance built in from day one. Staged rollout with rollback safeguards.",
+                    "Work with industry and public-sector partners to evaluate systems under real conditions, documenting performance and failure modes.",
                 },
                 {
                   code: "EG-04",
-                  title: "Governance & Evolution",
-                  tag: "Ongoing",
+                  title: "Product",
+                  tag: "Mature",
                   description:
-                    "Continuous monitoring, model evaluation, and governance practice. We build internal capability so the work outlasts the engagement.",
+                    "Only validated technology moves towards platforms and licensable capabilities. Maturity is assessed for each initiative, not assumed.",
                 },
               ].map((r, i) => (
                 <motion.div
@@ -524,13 +521,13 @@ const Index = () => {
                   Section — Our mission
                 </p>
                 <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight">
-                  Technology that augments
-                  <span className="block text-primary">human capability.</span>
+                  Systems that sense
+                  <span className="block text-primary">and recover.</span>
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:pl-8 lg:border-l border-border/60">
                 <p className="text-foreground/70 leading-relaxed">
-                  To advance applied research and development, building the foundation for intelligent systems that operate responsibly within complex environments — designed thoughtfully, deployed ethically, and built to create lasting value.
+                  We were founded to make the systems that sense and connect the world able to look after themselves. Autonomous AI must be grounded in engineering, explain its decisions and remain accountable to people.
                 </p>
               </div>
             </div>

@@ -8,7 +8,7 @@ import { BarChart3, Database, Brain, Network, ShieldCheck, Workflow, ArrowRight 
 
 const capabilities = [
   { icon: Database, title: "Unified Data Fabric", description: "Research into ingestion, semantic modelling, and lineage across distributed enterprise data sources." },
-  { icon: Brain, title: "Agentic Reasoning Layer", description: "Exploring how AI agents can reason over structured analytics to surface decisions, not just dashboards." },
+  { icon: Brain, title: "Agentic Reasoning Layer", description: "Exploring how specialised agents reason over structured data, investigate causes and recommend coordinated responses." },
   { icon: Workflow, title: "Decision Workflows", description: "Designing analyst-in-the-loop workflows where intelligence is operationalised, governed, and auditable." },
   { icon: Network, title: "Interoperable Architecture", description: "Building toward integration patterns with existing enterprise systems, warehouses, and BI tooling." },
   { icon: ShieldCheck, title: "Responsible Analytics", description: "Embedding governance, explainability, and access controls into the analytical core from the outset." },
@@ -48,9 +48,7 @@ const Page = () => (
             <span className="text-primary">Intelligence</span> Platform.
           </h1>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-            A sophisticated analytical platform engineered to unify enterprise data, agentic reasoning, and
-            governed decision workflows, purpose-built for institutions that operate in complex,
-            data-intensive environments.
+            Research into multi-agent reasoning over enterprise and operational data. We are developing an analytical platform that connects evidence, causal diagnosis and governed decision workflows, with human oversight built in.
           </p>
         </div>
       </div>
