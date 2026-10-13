@@ -33,8 +33,8 @@ const footerLinks: FooterSection[] = [
     code: '02',
     links: [
       { title: 'About', href: '/about' },
-      { title: 'Services', href: '/services' },
-      { title: 'Impact', href: '/impact' },
+      { title: 'Capabilities', href: '/services' },
+      { title: 'Research & Partnerships', href: '/impact' },
       { title: 'Contact', href: '/contact' },
     ],
   },
@@ -59,11 +59,11 @@ export function Footer() {
           <div className="grid lg:grid-cols-12 gap-10 items-end">
             <div className="lg:col-span-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                Vizion Minds Technology Group
+                VizionMinds Technology Group
               </p>
               <h2 className="font-display text-4xl sm:text-6xl lg:text-8xl font-semibold leading-[0.95] tracking-tight">
-                Long-horizon work,
-                <span className="block text-primary italic font-light">delivered with care.</span>
+                Autonomous intelligence
+                <span className="block text-primary italic font-light">for resilient systems.</span>
               </h2>
             </div>
             <div className="lg:col-span-4 lg:pl-8 lg:border-l border-border/60">
@@ -75,7 +75,7 @@ export function Footer() {
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
               <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                Direct line to the leadership team. Responses within one working day.
+                R&D partnerships, consortium bids and technology pilots. Responses within two working days.
               </p>
             </div>
           </div>
@@ -95,7 +95,7 @@ export function Footer() {
               </div>
               <div className="space-y-3 text-sm leading-relaxed max-w-md">
                 <p className="text-foreground">
-                  An early-stage, research-driven applied AI group operating through Vizionminds LTD (UK) and Vision Labs LTD (Nigeria).
+                  Autonomous intelligence for resilient sensing and connectivity. A UK deep tech group operating through Vizionminds LTD and its sister company Vision Labs LTD in Nigeria.
                 </p>
                 <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground pt-2">
                   vizionmindstechnology.com

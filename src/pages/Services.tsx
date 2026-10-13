@@ -8,53 +8,24 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const services = [
-  {
-    icon: Brain,
-    title: "Applied AI & Agentic Systems Consulting",
-    description:
-      "We advise organisations on integrating AI capabilities, designing agentic systems, and architecting intelligent workflows that align with enterprise objectives and regulatory context.",
-    deliverables: [
-      "AI strategy and opportunity assessment",
-      "Agentic system architecture and design",
-      "Responsible AI governance frameworks",
-      "Technical due diligence and roadmaps",
-    ],
-  },
-  {
-    icon: GraduationCap,
-    title: "Capability Building & Enablement",
-    description:
-      "We design and deliver technical capability programmes that prepare internal teams to operate, extend, and govern modern AI and data systems.",
-    deliverables: [
-      "Executive and technical workshops",
-      "Engineering enablement programmes",
-      "Data and AI literacy curricula",
-      "Embedded mentorship engagements",
-    ],
-  },
-  {
-    icon: FlaskConical,
-    title: "Technology R&D Engagements",
-    description:
-      "We partner on applied research, prototyping, and concept validation for intelligent systems, working alongside enterprise and institutional partners on focused, time-boxed engagements.",
-    deliverables: [
-      "Applied research collaborations",
-      "Prototype design and evaluation",
-      "Proof-of-concept builds",
-      "Technical white papers and reports",
-    ],
-  },
+  { icon: Brain, title: "Agentic and multi-agent AI", description: "Teams of specialised agents diagnose problems, plan responses and act within clear limits. Causal reasoning helps explain why something happened so people can check the decision.", deliverables: ["Network operations and decision-support agents", "Multi-agent orchestration with LangGraph and LangChain", "Causal inference and retrieval-augmented generation", "Human approval points, audit trails and evaluation"] },
+  { icon: FlaskConical, title: "RF, radar and sensing", description: "Radio-frequency and radar engineering for through-material imaging and non-destructive testing. We investigate low-power sensor nodes that harvest energy from vibration and water flow.", deliverables: ["Radar imaging and NDT development", "RF front-end design", "Radar signal processing and AI reconstruction", "Piezoelectric and pico-hydro energy harvesting"] },
+  { icon: Brain, title: "Next-generation networks", description: "Research into multi-agent causal reasoning for fault diagnosis and coordinated recovery across Open RAN, private 5G and cloud-native networks. Our 6G work is a research direction, not a deployed network offer.", deliverables: ["Autonomous network resilience research", "Private network architecture", "O-RAN interfaces and xApps", "Network digital twins"] },
+  { icon: FlaskConical, title: "Digital twins and IoT", description: "Sensor-fed digital representations of materials, assets and environments. Agents use these models to explore decisions before they are made physically.", deliverables: ["Materials and agricultural modelling", "Physics-informed and data-driven models", "Predictive analytics", "Scenario simulation"] },
+  { icon: Brain, title: "Computer vision", description: "Applied engineering in optical, thermal and X-ray imagery, with analysis close to the camera where appropriate.", deliverables: ["Detection, classification and measurement", "Automated inspection", "Anomaly detection", "Robotic guidance"] },
+  { icon: GraduationCap, title: "Wearable technology", description: "Applied engineering that brings flexible materials, sensors and radio-frequency design into systems worn in the field.", deliverables: ["Flexible sensors", "Textile antennas", "Low-power wireless links", "Worker safety and monitoring research"] },
+  { icon: FlaskConical, title: "Robotic engineering", description: "Applied engineering for inspection and intervention in confined or hazardous environments, combining mechanical design, embedded control and AI perception.", deliverables: ["Vision-guided inspection", "Micro-robotic platform research", "Embedded control", "Perception and system integration"] }
 ];
 
 const Services = () => {
   return (
     <>
       <Helmet>
-        <title>Enterprise Services | VizionMinds</title>
-        <meta name="description" content="Applied AI consulting, capability building, and technology R&D engagements for enterprises and institutions." />
+        <title>Capabilities · VizionMinds</title>
+        <meta name="description" content="Multi-agent AI, RF and radar sensing, Open RAN and 5G resilience and digital twins, applied through computer vision, wearables and robotics." />
         <link rel="canonical" href="https://www.viziontechnology.com/services" />
-        <meta property="og:title" content="Enterprise Services | VizionMinds" />
-        <meta property="og:description" content="Applied AI consulting, capability building, and technology R&D engagements for enterprises and institutions." />
+        <meta property="og:title" content="Capabilities · VizionMinds" />
+        <meta property="og:description" content="Multi-agent AI, RF and radar sensing, Open RAN and 5G resilience and digital twins, applied through computer vision, wearables and robotics." />
         <meta property="og:url" content="https://www.viziontechnology.com/services" />
       </Helmet>
     <div className="min-h-screen bg-background">
@@ -72,17 +43,15 @@ const Services = () => {
         <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10">
           <div className="max-w-4xl">
             <Badge variant="outline" className="mb-6 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
-              Services
+              Capabilities
             </Badge>
             <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
-              Enterprise advisory,
+              One core technology,
               <br />
-              capability, and applied R&D.
+              applied where it matters.
             </h1>
             <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-              VizionMinds Technology Group delivers professional services across applied research,
-              intelligent systems, and technology advisory, partnering with institutions and enterprises
-              that need to move deliberately on modern infrastructure.
+              Intelligent systems often fail at the joins: between the sensor and the network, or between the model and the machine. Our multi-agent AI is designed to manage those joins. Four core areas are supported by three applied engineering disciplines.
             </p>
           </div>
         </div>
@@ -104,7 +73,7 @@ const Services = () => {
                 <div className="md:col-span-4 flex flex-col gap-4">
                   <service.icon className="w-10 h-10 text-primary" />
                   <span className="text-[10px] tracking-[0.4em] uppercase text-foreground/75">
-                    {String(i + 1).padStart(2, "0")} / Service
+                    {String(i + 1).padStart(2, "0")} / Capability
                   </span>
                 </div>
                 <div className="md:col-span-8 space-y-5">
@@ -134,11 +103,10 @@ const Services = () => {
         <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="max-w-4xl mx-auto text-center space-y-6">
             <h2 className="font-display text-3xl md:text-5xl font-bold">
-              Discuss an engagement
+              Partner with us on a bid
             </h2>
             <p className="text-foreground/70 max-w-2xl mx-auto">
-              We work with a limited number of partners each cycle. If your organisation is exploring applied AI,
-              capability development, or R&D collaboration, we'd welcome a conversation.
+              We join research consortia and industry pilots as an AI systems and RF engineering partner. Contact us early to shape work packages in connectivity, sensing, robotics, energy or digital twins.
             </p>
             <Button asChild size="lg" className="rounded-none px-10 py-6 text-[11px] tracking-[0.4em] uppercase">
               <Link to="/contact">

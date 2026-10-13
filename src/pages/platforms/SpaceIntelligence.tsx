@@ -55,8 +55,7 @@ const Page = () => (
             <span className="text-primary">Intelligence</span> Platform.
           </h1>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-            Applied research engineering a geospatial intelligence platform that combines satellite-derived data,
-            AI analytics, and decision-grade reporting for institutional, enterprise, and public-sector use.
+            An application of our sensing and analytical research. We are exploring satellite-derived data, AI analysis and geospatial reporting for agricultural and infrastructure monitoring. The platform remains in development.
           </p>
         </motion.div>
       </div>

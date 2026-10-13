@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ArrowUpRight } from "lucide-react";
@@ -43,19 +44,19 @@ const Contact = () => {
 
   const directory = [
     { label: "Registered Office", primary: "170 West Road", secondary: "Westcliff-On-Sea, SS0 9DD, England" },
-    { label: "Telephone", primary: "(+44) 7438 807293", secondary: "Mon – Fri, 09:00 – 18:00 GMT" },
+    { label: "Telephone", primary: "(+44) 7438 807293", secondary: "United Kingdom" },
     { label: "Companies House", primary: "16939575", secondary: "VIZIONMINDS LTD · England & Wales" },
-    { label: "Operating Regions", primary: "United Kingdom · United States · Pan-Africa", secondary: "Across regulated markets" },
+    { label: "Operating Regions", primary: "United Kingdom · United States · Pan-Africa", secondary: "UK and Nigerian group entities" },
   ];
 
   return (
     <>
       <Helmet>
-        <title>Contact | VizionMinds Technology Group</title>
-        <meta name="description" content="Speak with VizionMinds about applied AI consulting, capability-building, and research engagements." />
+        <title>Contact VizionMinds</title>
+        <meta name="description" content="Talk to us about R&D partnerships, consortium bids and pilots in autonomous AI, sensing and connectivity." />
         <link rel="canonical" href="https://www.viziontechnology.com/contact" />
-        <meta property="og:title" content="Contact | VizionMinds Technology Group" />
-        <meta property="og:description" content="Speak with VizionMinds about applied AI consulting, capability-building, and research engagements." />
+        <meta property="og:title" content="Contact VizionMinds" />
+        <meta property="og:description" content="Talk to us about R&D partnerships, consortium bids and pilots in autonomous AI, sensing and connectivity." />
         <meta property="og:url" content="https://www.viziontechnology.com/contact" />
       </Helmet>
 
@@ -89,13 +90,13 @@ const Contact = () => {
                 </div>
 
                 <h1 className="font-display text-5xl sm:text-6xl lg:text-8xl xl:text-9xl font-semibold leading-[0.95] tracking-tight">
-                  Begin a
+                  Bring us a
                   <br />
-                  <span className="text-primary italic font-light">conversation.</span>
+                  <span className="text-primary italic font-light">hard problem.</span>
                 </h1>
 
                 <p className="mt-10 text-base lg:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                  Applied AI consulting, research collaboration, or capability-building. Tell us what you're scoping — your message reaches our leadership team, not a queue.
+                  We work with research organisations, industry and public bodies on R&D, consortium bids and technology pilots. Tell us what you are trying to solve and we will reply within two working days.
                 </p>
               </motion.div>
             </div>
@@ -146,7 +147,7 @@ const Contact = () => {
                   Share the shape of the problem.
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  A short outline is enough. Sector, region, timeline, and the question you're trying to answer. We'll respond within one working day.
+                  A short outline is enough. Include the system, engineering challenge, timeline and the question you are trying to answer. You can also share feedback from testing Delda.
                 </p>
               </motion.aside>
 
@@ -203,16 +204,18 @@ const Contact = () => {
                     </div>
                     <div className="space-y-3">
                       <Label htmlFor="subject" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
-                        04 — Subject *
+                        04 · Enquiry type *
                       </Label>
-                      <Input
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        required
-                        className="h-12 rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0 text-base"
-                      />
+                      <Select name="subject" value={formData.subject} onValueChange={(subject) => setFormData((prev) => ({ ...prev, subject }))} required>
+                        <SelectTrigger id="subject" className="h-12 rounded-none bg-transparent border-0 border-b border-border/60 focus:border-primary focus:ring-0 px-0 text-base">
+                          <SelectValue placeholder="Select an enquiry type" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Robotic engineering", "Consortium or grant partnership", "Delda beta feedback", "Other"].map((option) => (
+                            <SelectItem key={option} value={option}>{option}</SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
                     </div>
                   </div>
 
@@ -227,14 +230,14 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       rows={7}
-                      placeholder="Sector, region, timeline, and the question you're trying to answer…"
+                      placeholder="Your engineering challenge, partnership proposal or Delda feedback…"
                       className="rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0 resize-none text-base placeholder:text-muted-foreground/50"
                     />
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-4">
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground max-w-xs">
-                      Delivered securely. Read by leadership within 24 hours.
+                      Enquiries and beta feedback. Response within two working days.
                     </p>
                     <Button
                       type="submit"

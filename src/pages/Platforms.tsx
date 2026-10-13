@@ -8,13 +8,13 @@ import { ArrowUpRight, BarChart3, Satellite, Boxes, Leaf, Stethoscope, Landmark,
 
 const platforms = [
   {
-    name: "Delda — Research Studio",
+    name: "Delda",
     slug: "https://xotic-matter.vercel.app/",
     external: true,
     icon: FlaskConical,
-    tagline: "Innovation · Research · Intelligence",
+    tagline: "Agentic research intelligence",
     description:
-      "Our newest initiative — a research studio for serious practitioners. Agentic retrieval across 1.4M+ indexed sources, a Word-class authoring surface, and integrity tooling that holds work to citation grade. Beta now open for testing — your feedback shapes the platform.",
+      "Delda is our agentic research intelligence platform in development. It is designed to help researchers and innovation teams find funding, assemble evidence and turn research into proposals. The beta is open for testing and feedback.",
     status: "Beta · Open for Testing",
     cta: "Open the Studio",
   },
@@ -48,20 +48,25 @@ const platforms = [
 ];
 
 const initiatives = [
-  { icon: Leaf, name: "AgriSpace", focus: "Intelligent agriculture and food systems" },
-  { icon: Stethoscope, name: "Medical", focus: "Responsible AI for healthcare operations" },
-  { icon: Landmark, name: "Finance", focus: "Agentic systems for financial intelligence" },
+  { icon: Landmark, name: "VizionResilience", focus: "Multi-agent causal reasoning for network fault diagnosis and coordinated recovery across vendors." },
+  { icon: FlaskConical, name: "Through-material RF imaging", focus: "Radar and AI reconstruction to investigate objects and defects inside walls, structures and composites." },
+  { icon: Leaf, name: "Self-powered sensor nodes", focus: "Piezoelectric and pico-hydro harvesting with AI power management for low-power sensing." },
+  { icon: Satellite, name: "Cross-medium communication", focus: "Research into data links through water, soil and concrete for buried and underwater infrastructure." },
+  { icon: Boxes, name: "Materials and crop twins", focus: "Sensor-fed digital modelling for low-carbon construction materials and agricultural monitoring." },
+  { icon: Stethoscope, name: "AI-assisted X-ray inspection", focus: "Applied computer vision research to highlight anomalies and support inspection operators." },
+  { icon: FlaskConical, name: "Smart wearable sensing", focus: "Applied engineering in flexible sensors and textile antennas for movement and environmental monitoring." },
+  { icon: Boxes, name: "Inspection micro-robotics", focus: "Applied engineering in small vision-guided systems for confined or hazardous environments." }
 ];
 
 const Platforms = () => {
   return (
     <>
       <Helmet>
-        <title>Platforms in Development | VizionMinds</title>
-        <meta name="description" content="Research initiatives engineering institutional-grade platforms: analytical intelligence, space intelligence, and digital twin systems." />
+        <title>Technologies and Products · VizionMinds</title>
+        <meta name="description" content="Explore Delda and our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
         <link rel="canonical" href="https://www.viziontechnology.com/platforms" />
-        <meta property="og:title" content="Platforms in Development | VizionMinds" />
-        <meta property="og:description" content="Research initiatives engineering institutional-grade platforms: analytical intelligence, space intelligence, and digital twin systems." />
+        <meta property="og:title" content="Technologies and Products · VizionMinds" />
+        <meta property="og:description" content="Explore Delda and our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
         <meta property="og:url" content="https://www.viziontechnology.com/platforms" />
       </Helmet>
     <div className="min-h-screen bg-background">
@@ -81,13 +86,12 @@ const Platforms = () => {
               Platforms
             </Badge>
             <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
-              Platforms in
+              From research to
               <br />
-              <span className="text-primary">development.</span>
+              <span className="text-primary">working technology.</span>
             </h1>
             <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-              Our platforms are research and engineering initiatives, designed to mature into institutional-grade
-              software products. Each represents a long-horizon commitment to a specific category of intelligence.
+              Our platforms and engineering initiatives apply multi-agent intelligence to research, sensing and connectivity. They remain in development. Delda is available for beta testing; other initiatives are not released products.
             </p>
           </div>
         </div>
@@ -118,7 +122,7 @@ const Platforms = () => {
                       <p className="text-foreground/70 leading-relaxed">{p.description}</p>
                       {isExternal && (
                         <p className="text-xs text-primary/80 font-mono uppercase tracking-widest pt-2">
-                          → Test the beta and send us your feedback via /contact
+                          Beta testing is open. Share your experience with our team.
                         </p>
                       )}
                     </div>
@@ -147,20 +151,19 @@ const Platforms = () => {
         </div>
       </section>
 
-      {/* Research Initiatives */}
+      {/* Technology Directions */}
       <section className="py-20 md:py-28 border-t border-border/40">
         <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="max-w-6xl mx-auto">
             <div className="mb-12 max-w-2xl">
               <Badge variant="outline" className="mb-4 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
-                Research Initiatives
+                Technology Directions
               </Badge>
               <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-                Sector R&D prototypes.
+                Built on our core.
               </h2>
               <p className="text-foreground/70 leading-relaxed">
-                Cross-cutting research streams exploring how our platforms could apply to specific sectors.
-                These are early-stage prototypes, not finished consumer products.
+                Alongside our software platforms, we are exploring autonomous network resilience and RF engineering applications. These directions remain in development, without confirmed pilot or product milestones.
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-6">
@@ -173,7 +176,7 @@ const Platforms = () => {
                   <h3 className="font-display text-xl font-bold">{init.name}</h3>
                   <p className="text-sm text-foreground/60">{init.focus}</p>
                   <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-foreground/70 pt-2 border-t border-border/40 w-full">
-                    R&D Prototype
+                    In Development
                   </span>
                 </div>
               ))}

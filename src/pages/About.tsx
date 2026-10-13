@@ -6,56 +6,28 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 
 const sections = [
-  {
-    n: "01",
-    label: "Who we are",
-    title: "A research-driven applied AI company.",
-    body: "VizionMinds Technology Group operates across the United Kingdom, United States, and Pan-African markets. The group works through two registered entities — Vizionminds LTD (United Kingdom) and Vision Labs LTD (Nigeria) — combining global engineering standards with regional depth.",
-  },
-  {
-    n: "02",
-    label: "What we do",
-    title: "Consulting, capability-building, and exploratory R&D.",
-    body: "Our advisory practice supports clients with technology strategy, agentic AI implementation, and system architecture. In parallel, our research teams develop prototypes and early-stage concepts that inform future in-house platforms.",
-  },
-  {
-    n: "03",
-    label: "How we work",
-    title: "Long-horizon, governance-first, evidence-led.",
-    body: "We balance ambition with responsible growth. Engagements are scoped to outcomes, documented for review, and aligned with the expectations of enterprise clients, partners, and regulators in every region we operate in.",
-  },
+  { n: "01", label: "Who we are", title: "Autonomous AI grounded in engineering.", body: "VizionMinds Technology Group brings together Vizionminds LTD in the United Kingdom and its sister company Vision Labs LTD in Nigeria. We were founded to make the systems that sense and connect the world able to look after themselves, using autonomous AI built on real engineering." },
+  { n: "02", label: "What we do", title: "AI, sensing and connectivity, on one team.", body: "Our work spans RF and radar engineering, materials science, robotics, computer vision, data science, digital twins and software. Product, project and business management connect the technical work to research collaborations and technology development." },
+  { n: "03", label: "Leadership", title: "Miracle Agholor, Founder and CEO, MBCS.", body: "Miracle is a deep tech entrepreneur and AI systems researcher with over nine years of experience across AI, connectivity and sensing. He founded Vizionminds LTD in the UK and co-founded Vision Labs LTD in Nigeria. A Professional Member of the British Computer Society, his work focuses on responsible AI, agentic intelligence and autonomous systems." }
 ];
 
 const tracks = [
-  {
-    code: "RT-01",
-    name: "AgriSpace",
-    focus: "Intelligent Agriculture",
-    note: "Crop planning, resource optimisation, and supply-chain visibility for UK, US, and Pan-African producers. Early-stage prototypes.",
-  },
-  {
-    code: "RT-02",
-    name: "Medical",
-    focus: "Healthcare Intelligence",
-    note: "Clinical workflow support and health-system optimisation. Designed to augment clinicians, not replace them. Regulatory alignment first.",
-  },
-  {
-    code: "RT-03",
-    name: "Finance",
-    focus: "Intelligent Financial Systems",
-    note: "Compliance automation, risk-aware decisioning, and operational intelligence inside strict governance frameworks. Exploratory R&D.",
-  },
+  { code: "01", name: "Samuel Emeh", focus: "Chief Technology Officer", note: "Systems engineering and AI/ML pipelines" },
+  { code: "02", name: "Oluchi Imoh", focus: "Lead Product Manager", note: "Product strategy and delivery" },
+  { code: "03", name: "Victor Alomaja", focus: "Business Manager", note: "Partnerships, operations and finance" },
+  { code: "04", name: "Marvellous Agholor", focus: "Project Manager", note: "Programme planning and delivery" },
+  { code: "05", name: "Chidi Ogo", focus: "Data Science and AI", note: "Machine learning and analytics" },
+  { code: "06", name: "Fiyinfolu Eludire", focus: "Digital Twins Specialist", note: "Modelling and simulation" },
+  { code: "07", name: "Engr. Tochi Stan", focus: "RF and NDT Engineer", note: "Radar hardware and RF integration" },
+  { code: "08", name: "Fanuel Elias", focus: "RF and NDT Engineer", note: "Non-destructive testing and sensing" },
+  { code: "09", name: "Ruth Fort Don", focus: "Materials and RF Engineer", note: "Wearable technology design" },
+  { code: "10", name: "Oluwadara Ojo", focus: "Software and UI Developer", note: "Applications and interfaces" },
+  { code: "11", name: "Favour Amadi", focus: "Company Accountant", note: "Finance and grant compliance" }
 ];
 
 const practice = [
-  {
-    title: "Strategic Technology Consulting",
-    items: ["AI strategy & roadmapping", "System architecture design", "Digital transformation advisory", "Technology due diligence"],
-  },
-  {
-    title: "Technical Training & Development",
-    items: ["AI & machine learning fundamentals", "Modern software engineering", "Data engineering & analytics", "Responsible AI practices"],
-  },
+  { title: "Core technology", items: ["Agentic and multi-agent AI", "RF, radar and sensing", "6G research, Open RAN and private 5G", "Digital twins and IoT"] },
+  { title: "Applied engineering", items: ["Computer vision for inspection", "Wearable sensors and antennas", "Vision-guided robotics", "Embedded systems and integration"] }
 ];
 
 const values = [
@@ -69,11 +41,11 @@ const About = () => {
   return (
     <>
       <Helmet>
-        <title>About | VizionMinds Technology Group</title>
-        <meta name="description" content="Research-driven applied AI company operating across the UK, US, and Pan-African markets through Vizionminds LTD and Vision Labs LTD." />
+        <title>About Our Team · VizionMinds</title>
+        <meta name="description" content="Meet the AI, RF and network engineers behind VizionMinds Technology Group in the UK and Nigeria." />
         <link rel="canonical" href="https://www.viziontechnology.com/about" />
-        <meta property="og:title" content="About | VizionMinds Technology Group" />
-        <meta property="og:description" content="Research-driven applied AI company operating across the UK, US, and Pan-African markets." />
+        <meta property="og:title" content="About Our Team · VizionMinds" />
+        <meta property="og:description" content="Meet the AI, RF and network engineers behind VizionMinds Technology Group in the UK and Nigeria." />
         <meta property="og:url" content="https://www.viziontechnology.com/about" />
       </Helmet>
 
@@ -101,8 +73,8 @@ const About = () => {
                   About — VizionMinds Technology Group
                 </p>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">
-                  Building intelligent systems with
-                  <span className="block text-primary"> the patience of a research lab.</span>
+                  AI, RF and network engineers,
+                  <span className="block text-primary"> on one team.</span>
                 </h1>
               </motion.div>
               <motion.div
@@ -112,7 +84,7 @@ const About = () => {
                 className="lg:col-span-4 lg:pl-6 border-l border-border/60"
               >
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  An early-stage applied AI group operating through Vizionminds LTD (UK) and Vision Labs LTD (Nigeria), serving clients across the UK, US, and Pan-African markets.
+                  A UK deep tech group developing multi-agent AI for resilient sensing and connectivity, with engineering teams in the United Kingdom and Nigeria.
                 </p>
               </motion.div>
             </div>
@@ -154,14 +126,14 @@ const About = () => {
             <div className="flex items-end justify-between gap-6 mb-12 max-w-6xl mx-auto">
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-                  Section 04 — Research Tracks
+                  Section 04 · Our Team
                 </p>
                 <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-2xl">
-                  Prototypes, not products.
+                  The people behind the work.
                 </h2>
               </div>
               <p className="hidden md:block text-sm text-muted-foreground max-w-xs">
-                Each track is exploratory R&D. Outputs inform future platforms and consulting practice.
+                A multidisciplinary team connecting AI, physical engineering and programme delivery.
               </p>
             </div>
 
@@ -189,10 +161,10 @@ const About = () => {
         <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-6xl mx-auto">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-              Section 05 — Practice
+              Section 05 · Technical Focus
             </p>
             <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight mb-12 max-w-3xl">
-              Advisory and capability-building, delivered to enterprise standards.
+              One autonomous decision layer, applied across engineering disciplines.
             </h2>
             <div className="grid md:grid-cols-2 gap-px bg-border/50 border border-border/50">
               {practice.map((p) => (
@@ -271,10 +243,10 @@ const About = () => {
                   <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </Link>
                 <Link
-                  to="/products"
+                  to="/platforms"
                   className="inline-flex items-center gap-2 px-6 py-3 border border-border text-sm font-medium hover:bg-foreground/5 transition-colors"
                 >
-                  Explore research tracks
+                  Explore our technology
                 </Link>
               </div>
             </div>

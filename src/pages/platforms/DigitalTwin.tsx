@@ -12,7 +12,7 @@ const capabilities = [
   { icon: Cpu, title: "Simulation & Scenario", description: "Researching simulation engines for what-if analysis, capacity planning, and operational stress testing." },
   { icon: GitBranch, title: "Agentic Operations", description: "Investigating agentic systems that can plan and recommend interventions within twin-based environments." },
   { icon: Gauge, title: "Performance Intelligence", description: "Building analytical layers on twin data for KPI tracking, anomaly detection, and predictive maintenance research." },
-  { icon: Boxes, title: "Sector Adaptability", description: "Designing the platform to adapt across infrastructure, agriculture, manufacturing, and utility contexts." },
+  { icon: Boxes, title: "Sector Adaptability", description: "Investigating digital models for low-carbon construction materials, agricultural monitoring, energy and environmental assets." },
 ];
 
 const Page = () => (
@@ -48,8 +48,7 @@ const Page = () => (
             <span className="text-primary">Twin</span> Platform.
           </h1>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-            A research initiative engineering digital twin infrastructure for physical and operational systems,
-            enabling simulation, monitoring, and intelligent decision support across critical sectors.
+            Research into sensor-fed digital representations of materials, assets and environments. Multi-agent AI uses these models to test a decision virtually before it is made physically, with applications in construction materials, crops and operational systems.
           </p>
         </div>
       </div>
