@@ -147,7 +147,7 @@ const Contact = () => {
                   Share the shape of the problem.
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  A short outline is enough. Include the system, engineering challenge, timeline and the question you are trying to answer. You can also share feedback from testing Delda.
+                  A short outline is enough. Include the system, engineering challenge, timeline and the question you are trying to answer.
                 </p>
               </motion.aside>
 
@@ -211,7 +211,7 @@ const Contact = () => {
                           <SelectValue placeholder="Select an enquiry type" />
                         </SelectTrigger>
                         <SelectContent>
-                          {["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Robotic engineering", "Consortium or grant partnership", "Delda beta feedback", "Other"].map((option) => (
+                          {["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Robotic engineering", "Consortium or grant partnership", "Other"].map((option) => (
                             <SelectItem key={option} value={option}>{option}</SelectItem>
                           ))}
                         </SelectContent>
@@ -230,7 +230,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                       rows={7}
-                      placeholder="Your engineering challenge, partnership proposal or Delda feedback…"
+                      placeholder="Your engineering challenge, partnership proposal or enquiry…"
                       className="rounded-none bg-transparent border-0 border-b border-border/60 focus-visible:border-primary focus-visible:ring-0 px-0 resize-none text-base placeholder:text-muted-foreground/50"
                     />
                   </div>

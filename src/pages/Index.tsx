@@ -260,7 +260,7 @@ const Index = () => {
               </div>
               <div className="lg:col-span-5">
                 <p className="text-foreground/70 leading-relaxed">
-                  Our platforms apply autonomous intelligence to research, sensing and operational decisions. They remain in development. Delda is open for beta testing through our technology directory.
+                  Our platforms apply autonomous intelligence to research, sensing and operational decisions. They remain in development and are not released products.
                 </p>
               </div>
             </div>
