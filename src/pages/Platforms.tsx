@@ -8,17 +8,6 @@ import { ArrowUpRight, BarChart3, Satellite, Boxes, Leaf, Stethoscope, Landmark,
 
 const platforms = [
   {
-    name: "Delda",
-    slug: "https://xotic-matter.vercel.app/",
-    external: true,
-    icon: FlaskConical,
-    tagline: "Agentic research intelligence",
-    description:
-      "Delda is our agentic research intelligence platform in development. It is designed to help researchers and innovation teams find funding, assemble evidence and turn research into proposals. The beta is open for testing and feedback.",
-    status: "Beta · Open for Testing",
-    cta: "Open the Studio",
-  },
-  {
     name: "Analytical Intelligence Platform",
     slug: "/platforms/analytical-intelligence",
     icon: BarChart3,
