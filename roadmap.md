@@ -7,4 +7,4 @@
 # Carbon Reduction Plan
 
 - [x] Attach the supplied PDF to a dedicated page and link it from the footer without changing existing design.
-- [ ] Verify the page and PDF, then publish and check the public address.
+- [x] Verify the page and PDF, then publish and check the public address.
