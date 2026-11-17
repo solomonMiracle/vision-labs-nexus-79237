@@ -16,6 +16,7 @@ import AnalyticalIntelligence from "./pages/platforms/AnalyticalIntelligence";
 import SpaceIntelligence from "./pages/platforms/SpaceIntelligence";
 import DigitalTwin from "./pages/platforms/DigitalTwin";
 import NotFound from "./pages/NotFound";
+import CarbonReductionPlan from "./pages/CarbonReductionPlan";
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
           <Route path="/about" element={<About />} />
           <Route path="/impact" element={<Impact />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/carbon-reduction-plan" element={<CarbonReductionPlan />} />
           <Route path="/minds" element={<Minds />} />
           <Route path="/labs/dashboard" element={<LabsDashboard />} />
           {/* Legacy redirects */}

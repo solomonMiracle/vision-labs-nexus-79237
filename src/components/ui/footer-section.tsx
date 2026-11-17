@@ -44,6 +44,7 @@ const footerLinks: FooterSection[] = [
     links: [
       { title: 'Privacy Policy', href: '/privacy' },
       { title: 'Terms of Service', href: '/terms' },
+      { title: 'Carbon Reduction Plan', href: '/carbon-reduction-plan' },
     ],
   },
 ];
