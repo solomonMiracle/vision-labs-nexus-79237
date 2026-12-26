@@ -73,64 +73,16 @@ const Index = () => {
           ))}
         </div>}
 
-        {/* Left tick marks */}
-        <div className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 z-20 flex-col gap-2">
-          <div className="w-5 h-px bg-primary" />
-          <div className="w-2 h-px bg-foreground/40" />
-          <div className="w-3 h-px bg-foreground/40" />
-        </div>
-
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10 pt-28 pb-32">
-          <div className="max-w-5xl">
-            {/* Eyebrow */}
-            <motion.div
-              className="flex items-center gap-4 mb-8"
-              initial={showOriginalHero ? { opacity: 0, x: -20 } : false}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <span className="font-display text-lg md:text-2xl lg:text-3xl leading-snug tracking-[0.06em] uppercase text-foreground/70 font-semibold">
-                VizionMinds Technology Group · Deep Tech R&D
-              </span>
-            </motion.div>
-
-            <h1 className="sr-only">VizionMinds: Autonomous intelligence for resilient sensing and connectivity</h1>
-
-            {/* Subline with left rule */}
-            <motion.div
-              className="flex items-start gap-4 max-w-xl mb-14"
-              initial={showOriginalHero ? { opacity: 0, y: 20 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div className="w-px h-16 bg-primary mt-1 shrink-0" />
-              <p className="font-display text-sm md:text-base text-foreground/70 leading-relaxed font-light">
-                Autonomous intelligence for resilient sensing and connectivity. Networks fail, sensors drift and infrastructure ages. We develop multi-agent AI to find the cause and coordinate recovery, combining it with RF, radar and network engineering.
-              </p>
-            </motion.div>
-
-            {/* Squared CTAs */}
-            <motion.div
-              initial={showOriginalHero ? { opacity: 0, y: 20 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="flex flex-wrap items-center gap-2"
-            >
-              <Link
-                to="/platforms"
-               className="font-display group inline-flex items-center justify-center px-12 py-5 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
-              >
-                See our technology
-                <ArrowRight className="ml-4 w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                to="/contact"
-                className="font-display inline-flex items-center justify-center px-10 py-5 text-foreground/60 hover:text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-colors"
-              >
-                Partner with us
-              </Link>
-              <a href="#projects-evidence" className="font-display inline-flex items-center gap-2 px-4 py-4 text-white bg-[#080c12]/90 border border-primary/40 text-[11px] tracking-[0.16em] uppercase font-medium hover:border-primary">Projects &amp; evidence <ArrowUpRight className="w-4 h-4"/></a>
-            </motion.div>
+        <div className="opening-slide">
+          <div className="opening-slide-copy">
+            <p className="opening-slide-kicker">VizionMinds Technology Group <span>Deep Tech R&amp;D</span></p>
+            <h1 className="opening-slide-title">Autonomous<br />intelligence.</h1>
+            <p className="opening-slide-lead">For resilient sensing and connectivity. We develop multi-agent AI with RF, radar and network engineering to diagnose faults and coordinate recovery.</p>
+            <div className="opening-slide-actions">
+              <Link to="/platforms" className="opening-slide-primary">See our technology <ArrowRight size={17} /></Link>
+              <Link to="/contact" className="opening-slide-secondary">Partner with us <ArrowUpRight size={16} /></Link>
+            </div>
+            <a href="#projects-evidence" className="opening-slide-evidence">Projects &amp; evidence <ArrowUpRight size={14} /></a>
           </div>
         </div>
 
