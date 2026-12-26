@@ -94,16 +94,7 @@ const Index = () => {
               </span>
             </motion.div>
 
-            {/* Massive cinematic headline with accent block on V */}
-            <motion.h1
-              className="font-display font-bold tracking-tight leading-[0.9] mb-10 text-6xl md:text-8xl lg:text-[8.5rem]"
-              initial={showOriginalHero ? { opacity: 0, y: 30 } : false}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <span className="sr-only">VizionMinds: Autonomous intelligence for resilient sensing and connectivity</span>
-              <img src="/vizionminds-brand-dark.webp" alt="" width={1100} height={343} className="heritage-hero-logo" aria-hidden="true" />
-            </motion.h1>
+            <h1 className="sr-only">VizionMinds: Autonomous intelligence for resilient sensing and connectivity</h1>
 
             {/* Subline with left rule */}
             <motion.div
