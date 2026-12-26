@@ -5,19 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { useMusic } from "@/contexts/MusicContext";
 
-import gsap from "gsap";
+
 
 const BrandMark = () => (
-  <div className="leading-none">
-    <div className="font-display text-[15px] md:text-base font-semibold tracking-tight text-foreground">
-      VizionMinds
-    </div>
-    <div className="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.22em] text-muted-foreground mt-1">
-      Technology Group
-    </div>
-  </div>
+  <img src="/vizionminds-brand-dark.webp" alt="VizionMinds Technology Group" width={190} height={59} className="block w-auto max-w-[190px] h-[49px] md:h-[54px] object-contain" />
 );
-
 
 interface NavLink {
   name: string;
@@ -50,6 +42,7 @@ export const Navigation = () => {
       ],
     },
     { name: "Services", path: "/services" },
+    { name: "Research", path: "/research" },
     { name: "Impact", path: "/impact" },
     {
       name: "Company",
@@ -60,7 +53,7 @@ export const Navigation = () => {
     },
   ];
 
-  const navIndex = ["01", "02", "03", "04", "05"];
+  const navIndex = ["01", "02", "03", "04", "05", "06"];
 
   const openDrop = (name: string) => {
     if (dropdownTimer.current) clearTimeout(dropdownTimer.current);
@@ -71,38 +64,25 @@ export const Navigation = () => {
     dropdownTimer.current = setTimeout(() => setOpenDropdown(null), 150);
   };
 
+  // Leave the header stable rather than creating a tween on every scroll event.
   useEffect(() => {
-    const nav = document.querySelector('nav');
-    let lastScroll = 0;
-    
-    const handleScroll = () => {
-      const currentScroll = window.pageYOffset;
-      if (currentScroll <= 0) {
-        gsap.to(nav, { y: 0, duration: 0.3, ease: "power2.out" });
-      } else if (currentScroll > lastScroll && currentScroll > 100) {
-        gsap.to(nav, { y: -100, duration: 0.3, ease: "power2.out" });
-      } else {
-        gsap.to(nav, { y: 0, duration: 0.3, ease: "power2.out" });
-      }
-      lastScroll = currentScroll;
-    };
+    setIsOpen(false);
+    setOpenDropdown(null);
+  }, [location.pathname]);
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/30">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#09121d] border-b border-border/30">
         <div className="container mx-auto max-w-7xl">
           <div className="flex items-stretch h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center px-5 lg:px-7 border-r border-border/20 shrink-0 group">
+            <Link to="/" className="flex items-center px-3 lg:px-4 border-r border-border/20 shrink-0 group">
               <BrandMark />
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex flex-1 items-stretch overflow-x-auto">
+            <div className="hidden lg:flex flex-1 items-stretch">
               {navLinks.map((link, i) => {
                 if (link.children) {
                   const active = isParentActive(link.children);
@@ -114,11 +94,13 @@ export const Navigation = () => {
                       onMouseLeave={closeDrop}
                     >
                       <button
-                        className={`flex items-center px-5 group transition-colors ${
+                        aria-expanded={openDropdown === link.name}
+                        onClick={() => setOpenDropdown(v => v === link.name ? null : link.name)}
+                        className={`flex items-center px-2.5 xl:px-4 group transition-colors ${
                           active ? "text-primary" : "text-foreground/60 hover:text-foreground"
                         }`}
                       >
-                        <span className="text-[10px] font-mono mr-2 text-primary/40 group-hover:text-primary transition-colors">
+                        <span className="hidden xl:inline text-[10px] font-mono mr-2 text-primary/40 group-hover:text-primary transition-colors">
                           {navIndex[i]}
                         </span>
                         <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
@@ -171,13 +153,13 @@ export const Navigation = () => {
                   <Link
                     key={link.path}
                     to={link.path!}
-                    className={`flex items-center px-5 border-r border-border/20 group transition-colors ${
+                    className={`flex items-center px-2.5 xl:px-4 border-r border-border/20 group transition-colors ${
                       isActive(link.path!)
                         ? "text-primary"
                         : "text-foreground/60 hover:text-foreground hover:bg-foreground/[0.02]"
                     }`}
                   >
-                    <span className="text-[10px] font-mono mr-2 text-primary/40 group-hover:text-primary transition-colors">
+                    <span className="hidden xl:inline text-[10px] font-mono mr-2 text-primary/40 group-hover:text-primary transition-colors">
                       {navIndex[i]}
                     </span>
                     <span className="text-[11px] font-medium uppercase tracking-[0.2em]">
@@ -189,7 +171,7 @@ export const Navigation = () => {
             </div>
 
             {/* Music Control & CTA Button - Desktop */}
-            <div className="hidden lg:flex items-center gap-3 ml-auto px-6">
+            <div className="hidden lg:flex items-center gap-3 ml-auto px-3 xl:px-5">
               {music && (
                 <div className="relative">
                   <Button

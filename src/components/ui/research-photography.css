@@ -1,0 +1,45 @@
+/* Real photography, with the original pixels preserved; movement is presentation-only. */
+.cinematic-scene:has(.research-photography){background:radial-gradient(ellipse at 79% 18%,#102b31 0%,transparent 49%),#080d14}
+.cinematic-scene:has(.research-photography) .cinematic-scene-shade{background:linear-gradient(130deg,rgba(10,27,39,.35),transparent 55%)}
+.research-photo-header{display:grid;grid-template-columns:1fr minmax(0,.7fr);align-items:end;gap:3.25rem;margin-bottom:2.25rem}
+.research-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.research-photo-card{margin:0;min-width:0;background:#0c1520;border:1px solid rgba(144,179,207,.2);--photo-accent:#64bdff;overflow:hidden}
+.research-photo-teal{--photo-accent:#79d7d1}
+.research-photo-amber{--photo-accent:#e8b36b}
+.research-photo-card.research-photo-feature{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);align-items:stretch}
+.research-photo-opening{display:block;width:100%;position:relative;aspect-ratio:4/3;overflow:hidden;background:#09121c;cursor:zoom-in;text-align:left}
+.research-photo-feature .research-photo-opening{aspect-ratio:2.2/1}
+.research-photo-opening img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 58%;transition:transform .28s ease-out}
+.research-photo-feature .research-photo-opening img{object-fit:cover;object-position:50% 50%}
+.research-photo-card:has(img[src*="equipment-demo"]) .research-photo-opening img{object-position:50% 66%}
+.research-photo-opening:focus-visible{outline:2px solid var(--photo-accent);outline-offset:-3px}
+.research-photo-opening:hover img{transform:scale(1.045)}
+.research-photo-expand{position:absolute;right:12px;bottom:12px;width:35px;height:35px;background:rgba(6,14,24,.84);border:1px solid #a2bacf66;color:white;display:grid;place-items:center}
+.research-photo-card figcaption{padding:17px 19px 20px;border-top:2px solid var(--photo-accent)}
+.research-photo-feature figcaption{padding:clamp(24px,3.2vw,44px);border-top:0;border-left:2px solid var(--photo-accent);display:flex;flex-direction:column;justify-content:center}
+.research-photo-title{font-family:Orbitron,sans-serif;color:#e7effb;font-size:15px;font-weight:600;line-height:1.4;margin:0 0 8px}
+.research-photo-feature .research-photo-title{font-size:clamp(19px,2.2vw,30px);line-height:1.28;margin-bottom:15px}
+.research-photo-description{font-size:14px;color:#b6c6da;line-height:1.55;margin:0}
+.research-photo-feature .research-photo-description{font-size:16px}
+.research-photo-actions{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-top:1.35rem;flex-wrap:wrap}
+.research-photo-actions>*{display:inline-flex;align-items:center;gap:8px}
+.research-photo-dialog{padding:0;color:#edf4ff;background:#0b131e;border:1px solid #31445b;width:min(94vw,1100px);max-height:92dvh;overflow:auto;margin:auto}
+.research-photo-dialog::backdrop{background:rgba(4,8,14,.94)}
+.research-photo-dialog-inner{position:relative;display:flex;flex-direction:column}
+.research-photo-dialog-inner>img{display:block;width:100%;height:auto;max-height:72dvh;object-fit:contain;background:#060b12}
+.research-photo-close{position:absolute;right:12px;top:12px;width:42px;height:42px;display:grid;place-items:center;background:#0b131e;border:1px solid #7594b1;color:white;z-index:2}
+.research-photo-dialog-footer{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:14px;align-items:center;padding:16px;text-align:center}
+.research-photo-dialog-footer>button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #46586d;background:#101d2d}
+.research-photo-dialog button:focus-visible{outline:2px solid #79d7d1;outline-offset:2px}
+@media(max-width:767px){
+ .research-photo-header{grid-template-columns:1fr;gap:1rem;margin-bottom:1.75rem}
+ .research-photo-grid,.research-photo-grid-compact{grid-template-columns:1fr;gap:1rem}
+ .research-photo-card.research-photo-feature{display:block}
+ .research-photo-feature figcaption{border-left:0;border-top:2px solid var(--photo-accent);padding:20px}
+ .research-photo-opening{aspect-ratio:4/3}
+ .research-photo-feature .research-photo-opening{aspect-ratio:1.84}
+ .research-photo-dialog-footer{gap:6px;padding:12px;grid-template-columns:40px minmax(0,1fr) 40px}
+ .research-photo-dialog-footer>button{width:36px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.research-photo-opening img{transition:none!important;transform:none!important}}
+html[data-cinematic-motion="off"] .research-photo-opening img{transition:none!important;transform:none!important}

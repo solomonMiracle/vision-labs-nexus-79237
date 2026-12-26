@@ -1,3 +1,5 @@
+import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
+import { EvidenceStory } from "@/components/ui/evidence-impact";
 import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
@@ -27,6 +29,7 @@ const Page = () => (
     </Helmet>
   <div className="min-h-screen bg-background">
     <Navigation />
+      <CinematicJourney showRail={false} continuous>
     <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-25">
@@ -54,7 +57,8 @@ const Page = () => (
       </div>
     </section>
 
-    <section className="py-20 md:py-28">
+    <CinematicScene id="page-scene-1" image="/cinematic-software.webp" side="right"><div className="marketing-scene-inner"><section id="evidence" className="py-20 md:py-28 scroll-mt-16"><EvidenceStory detail /></section></div></CinematicScene>
+    <CinematicScene id="page-scene-2" image="/cinematic-engineering.webp" side="left"><div className="marketing-scene-inner"><section className="py-20 md:py-28">
       <div className="container mx-auto px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="mb-12 max-w-2xl">
@@ -74,9 +78,9 @@ const Page = () => (
           </div>
         </div>
       </div>
-    </section>
+    </section></div></CinematicScene>
 
-    <section className="py-20 md:py-28 border-t border-border/40">
+    <CinematicScene id="page-scene-3" image="/cinematic-twin.webp" side="right"><div className="marketing-scene-inner"><section className="py-20 md:py-28 border-t border-border/40">
       <div className="container mx-auto px-6 md:px-12 lg:px-20">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <h2 className="font-display text-3xl md:text-5xl font-bold">Explore a collaboration</h2>
@@ -91,9 +95,10 @@ const Page = () => (
           </Button>
         </div>
       </div>
-    </section>
+    </section></div></CinematicScene>
 
-    <Footer />
+    <CinematicScene id="page-connect" image="/cinematic-factory.webp" footer><Footer /></CinematicScene>
+      </CinematicJourney>
   </div>
   </>
 );

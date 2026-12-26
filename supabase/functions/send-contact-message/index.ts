@@ -130,10 +130,13 @@ Deno.serve(async (req) => {
       }
     }
 
+    const stored = Boolean(inserted?.id && !insertError);
+    const notificationQueued = enqueueResults.some((result) => result.ok);
+    const ok = stored || notificationQueued;
     return new Response(
-      JSON.stringify({ ok: true, submissionId, enqueueResults }),
+      JSON.stringify({ ok, stored, notificationQueued, submissionId: ok ? submissionId : null }),
       {
-        status: 200,
+        status: ok ? 200 : 503,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       },
     );

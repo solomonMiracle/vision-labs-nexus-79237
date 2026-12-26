@@ -1,3 +1,4 @@
+import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
@@ -51,6 +52,7 @@ const About = () => {
 
       <div className="min-h-screen bg-background text-foreground">
         <Navigation />
+      <CinematicJourney showRail={false} continuous>
 
         {/* HERO — editorial type, restrained */}
         <section className="relative overflow-hidden border-b border-border/40">
@@ -92,7 +94,7 @@ const About = () => {
         </section>
 
         {/* NUMBERED SECTIONS */}
-        <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <CinematicScene id="page-scene-1" image="/cinematic-factory.webp" side="right"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="space-y-16 lg:space-y-24 max-w-6xl mx-auto">
             {sections.map((s, i) => (
               <motion.div
@@ -118,10 +120,10 @@ const About = () => {
               </motion.div>
             ))}
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* RESEARCH TRACKS — index list */}
-        <section className="border-t border-border/40 bg-muted/10">
+        <CinematicScene id="page-scene-2" image="/cinematic-chip.webp" side="left"><div className="marketing-scene-inner"><section className="border-t border-border/40 bg-muted/10">
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
             <div className="flex items-end justify-between gap-6 mb-12 max-w-6xl mx-auto">
               <div>
@@ -155,10 +157,10 @@ const About = () => {
               ))}
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* PRACTICE */}
-        <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <CinematicScene id="page-scene-3" image="/cinematic-software.webp" side="right"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-6xl mx-auto">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
               Section 05 · Technical Focus
@@ -182,10 +184,10 @@ const About = () => {
               ))}
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* VALUES */}
-        <section className="border-t border-border/40">
+        <CinematicScene id="page-scene-4" image="/cinematic-engineering.webp" side="left"><div className="marketing-scene-inner"><section className="border-t border-border/40">
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
             <div className="max-w-6xl mx-auto">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
@@ -207,10 +209,10 @@ const About = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* CORPORATE INFO */}
-        <section className="border-t border-border/40 bg-muted/10">
+        <CinematicScene id="page-scene-5" image="/cinematic-twin.webp" side="right"><div className="marketing-scene-inner"><section className="border-t border-border/40 bg-muted/10">
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-24">
             <div className="max-w-6xl mx-auto">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-8">
@@ -251,9 +253,10 @@ const About = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
-        <Footer />
+        <CinematicScene id="page-connect" image="/cinematic-factory.webp" footer><Footer /></CinematicScene>
+      </CinematicJourney>
       </div>
     </>
   );

@@ -1,3 +1,4 @@
+import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
@@ -44,6 +45,9 @@ const initiatives = [
   { icon: Boxes, name: "Materials and crop twins", focus: "Sensor-fed digital modelling for low-carbon construction materials and agricultural monitoring." },
   { icon: Stethoscope, name: "AI-assisted X-ray inspection", focus: "Applied computer vision research to highlight anomalies and support inspection operators." },
   { icon: FlaskConical, name: "Smart wearable sensing", focus: "Applied engineering in flexible sensors and textile antennas for movement and environmental monitoring." },
+  { icon: Satellite, name: "Autonomous aerial systems", focus: "Planned research in drone-based environmental sensing and inspection; flight validation pending." },
+  { icon: Leaf, name: "Renewable energy systems", focus: "Development direction in intelligent renewable-energy monitoring and energy harvesting." },
+  { icon: FlaskConical, name: "Electronics and chip development", focus: "Planned development in PCB design, embedded electronics and chip architecture research." },
   { icon: Boxes, name: "Inspection micro-robotics", focus: "Applied engineering in small vision-guided systems for confined or hazardous environments." }
 ];
 
@@ -60,6 +64,7 @@ const Platforms = () => {
       </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />
+      <CinematicJourney showRail={false} continuous>
 
       {/* Hero */}
       <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
@@ -87,7 +92,7 @@ const Platforms = () => {
       </section>
 
       {/* Platforms list */}
-      <section className="py-20 md:py-28">
+      <CinematicScene id="page-scene-1" image="/cinematic-twin.webp" side="right"><div className="marketing-scene-inner"><section className="py-20 md:py-28">
         <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="max-w-6xl mx-auto space-y-4">
               {platforms.map((p, i) => {
@@ -138,10 +143,10 @@ const Platforms = () => {
               })}
           </div>
         </div>
-      </section>
+      </section></div></CinematicScene>
 
       {/* Technology Directions */}
-      <section className="py-20 md:py-28 border-t border-border/40">
+      <CinematicScene id="page-scene-2" image="/cinematic-research.webp" side="left"><div className="marketing-scene-inner"><section className="py-20 md:py-28 border-t border-border/40">
         <div className="container mx-auto px-6 md:px-12 lg:px-20">
           <div className="max-w-6xl mx-auto">
             <div className="mb-12 max-w-2xl">
@@ -172,9 +177,10 @@ const Platforms = () => {
             </div>
           </div>
         </div>
-      </section>
+      </section></div></CinematicScene>
 
-      <Footer />
+      <CinematicScene id="page-connect" image="/cinematic-factory.webp" footer><Footer /></CinematicScene>
+      </CinematicJourney>
     </div>
   </>
   );

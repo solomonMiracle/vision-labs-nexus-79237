@@ -1,9 +1,11 @@
+import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import { PhysicalTechnologyFilm, spaceFilms } from "@/components/ui/physical-technology-film";
 import { motion } from "framer-motion";
 import { Satellite, Globe, Database, MapPin, LineChart, Radar, ArrowRight } from "lucide-react";
 
@@ -28,6 +30,7 @@ const Page = () => (
     </Helmet>
   <div className="min-h-screen bg-background">
     <Navigation />
+      <CinematicJourney showRail={false} continuous>
 
     <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
       <div className="absolute inset-0 z-0">
@@ -61,7 +64,8 @@ const Page = () => (
       </div>
     </section>
 
-    <section className="py-20 md:py-28">
+    <PhysicalTechnologyFilm id="space-assembly" kinds={spaceFilms} />
+    <CinematicScene id="page-scene-1" image="/cinematic-orbital.webp" film="satellite" side="right"><div className="marketing-scene-inner"><section className="py-20 md:py-28">
       <div className="container mx-auto px-6 md:px-12 lg:px-20">
         <div className="max-w-6xl mx-auto">
           <div className="mb-12 max-w-2xl">
@@ -81,9 +85,9 @@ const Page = () => (
           </div>
         </div>
       </div>
-    </section>
+    </section></div></CinematicScene>
 
-    <section className="py-20 md:py-28 border-t border-border/40">
+    <CinematicScene id="page-scene-2" image="/cinematic-research.webp" side="left"><div className="marketing-scene-inner"><section className="py-20 md:py-28 border-t border-border/40">
       <div className="container mx-auto px-6 md:px-12 lg:px-20">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <h2 className="font-display text-3xl md:text-5xl font-bold">Partner on the research</h2>
@@ -98,9 +102,10 @@ const Page = () => (
           </Button>
         </div>
       </div>
-    </section>
+    </section></div></CinematicScene>
 
-    <Footer />
+    <CinematicScene id="page-connect" image="/cinematic-factory.webp" footer><Footer /></CinematicScene>
+      </CinematicJourney>
   </div>
   </>
 );

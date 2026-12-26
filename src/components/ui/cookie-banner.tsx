@@ -1,180 +1,128 @@
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "./button";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ShieldCheck } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
 import { Switch } from "./switch";
-import { Cookie, X } from "lucide-react";
+import { CookieConsent, CONSENT_CHANGED, CONSENT_DAYS, CONSENT_KEY, OPEN_COOKIE_SETTINGS, clearUnconsentedPreferences, getCookieConsent, setCookieConsent } from "@/lib/cookie-consent";
+import "./cookie-privacy.css";
 
 export const CookieBanner = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [showDetails, setShowDetails] = useState(false);
-  const [preferences, setPreferences] = useState({
-    necessary: true,
-    analytics: true,
-    marketing: true,
-  });
+  const [consent, setConsent] = useState<CookieConsent | null>(() => getCookieConsent());
+  const [settings, setSettings] = useState(false);
+  const [preferences, setPreferences] = useState(false);
+  const [remembered, setRemembered] = useState(true);
+  const [temporaryChoice, setTemporaryChoice] = useState(false);
+  const [message, setMessage] = useState("");
+  const previousFocus = useRef<HTMLElement | null>(null);
+  const manageButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const consent = localStorage.getItem("cookie-consent");
-    if (!consent) {
-      setIsVisible(true);
-    }
-  }, []);
+    clearUnconsentedPreferences();
+    const sync = () => { setConsent(getCookieConsent()); clearUnconsentedPreferences(); };
+    const open = () => {
+      previousFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setPreferences(getCookieConsent()?.preferences === true);
+      setSettings(true);
+    };
+    const storage = (e: StorageEvent) => {
+      if (e.key === CONSENT_KEY || e.key === null) { setTemporaryChoice(false); sync(); }
+    };
+    const onFocus = () => { if (!temporaryChoice) sync(); };
+    window.addEventListener(CONSENT_CHANGED, sync);
+    window.addEventListener(OPEN_COOKIE_SETTINGS, open);
+    window.addEventListener("storage", storage);
+    window.addEventListener("focus", onFocus);
+    // Expiration is checked again on focus and while the page remains open.
+    const timer = window.setInterval(onFocus, 60000);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGED, sync);
+      window.removeEventListener(OPEN_COOKIE_SETTINGS, open);
+      window.removeEventListener("storage", storage);
+      window.removeEventListener("focus", onFocus);
+      window.clearInterval(timer);
+    };
+  }, [temporaryChoice]);
 
-  const acceptAll = () => {
-    localStorage.setItem("cookie-consent", JSON.stringify({
-      necessary: true,
-      analytics: true,
-      marketing: true,
-    }));
-    setIsVisible(false);
-  };
+  function choose(allowPreferences: boolean) {
+    const persisted = setCookieConsent(allowPreferences);
+    setRemembered(persisted);
+    setTemporaryChoice(!persisted);
+    setConsent(getCookieConsent());
+    setSettings(false);
+    setMessage(persisted ? "Cookie preferences saved." : "Your choice applies for this visit. Browser storage is unavailable.");
+  }
+  function openSettings() {
+    previousFocus.current = manageButton.current;
+    setPreferences(consent?.preferences === true);
+    setSettings(true);
+  }
+  const showBanner = !settings && !consent && !temporaryChoice;
 
-  const rejectAll = () => {
-    localStorage.setItem("cookie-consent", JSON.stringify({
-      necessary: true,
-      analytics: false,
-      marketing: false,
-    }));
-    setIsVisible(false);
-  };
-
-  const savePreferences = () => {
-    localStorage.setItem("cookie-consent", JSON.stringify(preferences));
-    setIsVisible(false);
-  };
-
-  return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          initial={{ y: 100, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 100, opacity: 0 }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-4 md:p-6"
-        >
-          <div className="container mx-auto max-w-6xl">
-            <div className="relative bg-background/95 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent" />
-              
-              <div className="relative p-6 md:p-8">
-                {!showDetails ? (
-                  <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                        <Cookie className="w-6 h-6 text-primary" />
-                      </div>
-                    </div>
-                    
-                    <div className="flex-1 space-y-2">
-                      <h3 className="text-lg font-semibold text-foreground">
-                        We value your privacy
-                      </h3>
-                      <p className="text-sm text-muted-foreground">
-                        We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. 
-                        By clicking "Accept All", you consent to our use of cookies.
-                      </p>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
-                      <Button
-                        variant="outline"
-                        onClick={() => setShowDetails(true)}
-                        className="w-full sm:w-auto"
-                      >
-                        Customize
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        onClick={rejectAll}
-                        className="w-full sm:w-auto"
-                      >
-                        Reject All
-                      </Button>
-                      <Button
-                        onClick={acceptAll}
-                        className="w-full sm:w-auto bg-primary hover:bg-primary/90"
-                      >
-                        Accept All
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-6">
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-xl font-semibold text-foreground">Cookie Preferences</h3>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onClick={() => setShowDetails(false)}
-                      >
-                        <X className="w-4 h-4" />
-                      </Button>
-                    </div>
-
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between p-4 rounded-lg border border-border/50 bg-muted/30">
-                        <div className="flex-1 space-y-1">
-                          <h4 className="font-medium text-foreground">Necessary Cookies</h4>
-                          <p className="text-sm text-muted-foreground">
-                            Required for the website to function properly. Cannot be disabled.
-                          </p>
-                        </div>
-                        <Switch checked={true} disabled />
-                      </div>
-
-                      <div className="flex items-center justify-between p-4 rounded-lg border border-border/50 bg-background/50">
-                        <div className="flex-1 space-y-1">
-                          <h4 className="font-medium text-foreground">Analytics Cookies</h4>
-                          <p className="text-sm text-muted-foreground">
-                            Help us understand how visitors interact with our website.
-                          </p>
-                        </div>
-                        <Switch
-                          checked={preferences.analytics}
-                          onCheckedChange={(checked) =>
-                            setPreferences({ ...preferences, analytics: checked })
-                          }
-                        />
-                      </div>
-
-                      <div className="flex items-center justify-between p-4 rounded-lg border border-border/50 bg-background/50">
-                        <div className="flex-1 space-y-1">
-                          <h4 className="font-medium text-foreground">Marketing Cookies</h4>
-                          <p className="text-sm text-muted-foreground">
-                            Used to deliver personalized advertisements and measure their effectiveness.
-                          </p>
-                        </div>
-                        <Switch
-                          checked={preferences.marketing}
-                          onCheckedChange={(checked) =>
-                            setPreferences({ ...preferences, marketing: checked })
-                          }
-                        />
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col sm:flex-row gap-2 pt-4">
-                      <Button
-                        variant="outline"
-                        onClick={rejectAll}
-                        className="w-full sm:flex-1"
-                      >
-                        Reject All
-                      </Button>
-                      <Button
-                        onClick={savePreferences}
-                        className="w-full sm:flex-1 bg-primary hover:bg-primary/90"
-                      >
-                        Save Preferences
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
+  return <>
+    <div className="sr-only" role="status" aria-live="polite">{message}</div>
+    {showBanner && (
+      <section className="vm-cookie-notice" aria-labelledby="vm-cookie-heading">
+        <div className="vm-cookie-notice-copy">
+          <div className="vm-cookie-icon"><ShieldCheck size={22} strokeWidth={1.7} aria-hidden="true" /></div>
+          <div>
+            <h2 id="vm-cookie-heading">Your privacy choices</h2>
+            <p>We use essential browser storage and optional storage to remember your voice assistant preference. Choose what you allow.</p>
+            <Link to="/cookies" className="vm-cookie-text-link">Cookie Policy</Link>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+        </div>
+        <div className="vm-cookie-actions">
+          <div className="vm-cookie-action-row">
+            <button type="button" className="vm-cookie-button" onClick={() => choose(false)}>Reject optional</button>
+            <button type="button" className="vm-cookie-button" onClick={() => choose(true)}>Accept all</button>
+          </div>
+          <button ref={manageButton} type="button" className="vm-cookie-text-link vm-cookie-manage" onClick={openSettings}>Manage preferences</button>
+        </div>
+      </section>
+    )}
+    <Dialog open={settings} onOpenChange={setSettings}>
+      <DialogContent
+        className="vm-cookie-dialog !w-[calc(100%-1.5rem)] sm:!max-w-[600px] !p-0 !gap-0"
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          requestAnimationFrame(() => {
+            const target = previousFocus.current?.isConnected ? previousFocus.current : manageButton.current;
+            if (target) target.focus();
+          });
+        }}
+      >
+        <div className="vm-cookie-dialog-head">
+          <div className="vm-cookie-icon"><ShieldCheck size={22} strokeWidth={1.7} aria-hidden="true" /></div>
+          <DialogTitle className="!text-2xl font-display !font-semibold">Cookie preferences</DialogTitle>
+          <DialogDescription className="!text-base">Choose which optional storage you allow. Essential storage keeps requested services working. You can change your choice at any time.</DialogDescription>
+        </div>
+        <div className="vm-cookie-categories">
+          <div className="vm-cookie-category">
+            <div><h3>Essential</h3><p>Remembers your privacy choice and maintains a sign-in session when you use authenticated features.</p></div>
+            <span className="vm-cookie-always">Always active</span>
+          </div>
+          <div className="vm-cookie-category">
+            <div><h3 id="vm-preference-label">Preferences</h3><p id="vm-preference-description">Remembers your selected voice assistant provider across visits.</p></div>
+            <Switch checked={preferences} onCheckedChange={setPreferences} aria-labelledby="vm-preference-label" aria-describedby="vm-preference-description" />
+          </div>
+          <div className="vm-cookie-category">
+            <div><h3>Analytics</h3><p>No website analytics storage is currently configured.</p></div>
+            <span className="vm-cookie-inactive">Not in use</span>
+          </div>
+          <div className="vm-cookie-category">
+            <div><h3>Advertising</h3><p>No advertising or cross-site marketing trackers are configured in this app.</p></div>
+            <span className="vm-cookie-inactive">Not in use</span>
+          </div>
+        </div>
+        <div className="vm-cookie-dialog-foot">
+          <p>Your choice is remembered for {CONSENT_DAYS} days where browser storage is available. <Link className="vm-cookie-text-link" onClick={() => setSettings(false)} to="/cookies">Read the Cookie Policy.</Link></p>
+          {!remembered && <p role="status">Your browser could not save the previous choice. Preferences apply to this visit only.</p>}
+          <div className="vm-cookie-action-row">
+            <button type="button" className="vm-cookie-button" onClick={() => choose(false)}>Reject optional</button>
+            <button type="button" className="vm-cookie-button" onClick={() => choose(true)}>Accept all</button>
+          </div>
+          <button type="button" className="vm-cookie-button vm-cookie-save" onClick={() => choose(preferences)}>Save preferences</button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  </>;
 };

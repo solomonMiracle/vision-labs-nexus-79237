@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { readVoicePreference, saveVoicePreference } from "@/lib/cookie-consent";
 import { Button } from "@/components/ui/button";
 import { Mic, Settings } from "lucide-react";
 import { toast } from "sonner";
@@ -109,7 +110,7 @@ const VoiceAssistantUI = ({
 
 export const VoiceAgent = ({ onSpeakingChange }: { onSpeakingChange?: (speaking: boolean) => void }) => {
   const [provider, setProvider] = useState<Provider>(() => {
-    return (localStorage.getItem("voiceProvider") as Provider) || "deepgram";
+    return readVoicePreference();
   });
   const [agent, setAgent] = useState<DeepgramAgent | OpenAIRealtimeAgent | null>(null);
   const [status, setStatus] = useState<string>("disconnected");
@@ -206,7 +207,7 @@ export const VoiceAgent = ({ onSpeakingChange }: { onSpeakingChange?: (speaking:
 
   const handleProviderChange = (newProvider: Provider) => {
     setProvider(newProvider);
-    localStorage.setItem("voiceProvider", newProvider);
+    saveVoicePreference(newProvider);
     if (agent) {
       disconnectAgent();
     }

@@ -1,3 +1,6 @@
+import { ResearchPhotography } from "@/components/ui/research-photography";
+import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
+import { ImpactStories } from "@/components/ui/evidence-impact";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -8,7 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 const focusAreas = [
   { n: "01", region: "Autonomous networks", title: "Finding causes, not only faults.", body: "Our research investigates interoperability barriers and multi-agent architectures for autonomous resilience across Open RAN, private 5G and cloud-native networks. The aim is to explain a fault and coordinate recovery across system boundaries." },
   { n: "02", region: "Sensing and materials", title: "Intelligence close to the physical system.", body: "Research themes include miniaturised energy harvesting, RF imaging and AI-enabled sensing. We explore communication through water, soil and concrete, and digital modelling for materials and agricultural environments." },
-  { n: "03", region: "Research partnerships", title: "A multidisciplinary collaboration network.", body: "Our collaborators include Manchester Metropolitan University, the University of Salford, the University of East London, the University of Uyo, TISG Ltd and Twin-Insight. We welcome research organisations, industry and public bodies working on sensing, connectivity and autonomous systems." }
+  { n: "03", region: "Research partnerships", title: "A multidisciplinary collaboration network.", body: "Our research and collaboration network includes Manchester Metropolitan University, the University of Salford, the University of Uyo, TISG Ltd and Twin-Insight. Discussions with the University of East London are ongoing. We welcome research organisations, industry and public bodies working on sensing, connectivity and autonomous systems." }
 ];
 
 const principles = [
@@ -52,17 +55,13 @@ const Impact = () => {
         <meta property="og:url" content="https://www.viziontechnology.com/impact" />
       </Helmet>
 
-      <div className="min-h-screen bg-background text-foreground">
+      <div className="min-h-screen bg-background text-foreground impact-editorial">
         <Navigation />
+      <CinematicJourney showRail={false} continuous>
 
         {/* HERO */}
         <section className="relative overflow-hidden border-b border-border/40">
-          <div className="absolute inset-0 z-0">
-            <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-20">
-              <source src="/impact-hero-video.mp4" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/90 to-background" />
-          </div>
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(36,116,131,0.19),transparent_60%)]" />
 
           <div className="container mx-auto px-6 lg:px-10 pt-32 pb-20 lg:pt-40 lg:pb-28 relative z-10">
             <div className="grid lg:grid-cols-12 gap-10 items-end">
@@ -87,18 +86,26 @@ const Impact = () => {
                 className="lg:col-span-4 lg:pl-6 border-l border-border/60"
               >
                 <p className="text-base text-muted-foreground leading-relaxed">
-                  We work with universities, research organisations and industry on autonomous AI, RF engineering and system validation. Our focus is evidence, explainable decisions and honest technology maturity.
+                  Explore laboratory visits, practical demonstrations, education and entrepreneurship initiatives, and research collaboration. We distinguish current activities from plans and development milestones.
                 </p>
               </motion.div>
             </div>
+            <nav aria-label="Impact stories" className="flex flex-wrap gap-x-7 gap-y-3 mt-10 text-sm text-foreground/80">
+              <a href="#research-photos" className="border-b border-[#79d7d1]/50 pb-2 hover:text-[#79d7d1]">Research &amp; engineering</a>
+              <a href="#community" className="border-b border-primary/50 pb-2 hover:text-primary">Education &amp; enterprise</a>
+              <a href="#vx-international" className="border-b border-primary/50 pb-2 hover:text-primary">Global engagement</a>
+              <a href="#asset-vizion-alliance" className="border-b border-primary/50 pb-2 hover:text-primary">Research collaboration</a>
+            </nav>
           </div>
         </section>
 
+        <CinematicScene id="research-photos"><ResearchPhotography /></CinematicScene>
+        <CinematicScene id="community"><ImpactStories detail /></CinematicScene>
         {/* REGIONAL FOCUS */}
-        <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <CinematicScene id="page-scene-2"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-6xl mx-auto">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-12">
-              Section 01 · Research and Collaboration
+              Research and collaboration
             </p>
 
             <div className="space-y-14 lg:space-y-20">
@@ -127,16 +134,16 @@ const Impact = () => {
               ))}
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* SECTORS */}
-        <section className="border-t border-border/40 bg-muted/10">
+        <CinematicScene id="page-scene-3"><div className="marketing-scene-inner"><section className="border-t border-border/40 bg-muted/10">
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
             <div className="max-w-6xl mx-auto">
               <div className="flex items-end justify-between gap-6 mb-10">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-                    Section 02 · Collaboration Areas
+                    Collaboration areas
                   </p>
                   <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-2xl">
                     Three areas for collaborative R&D.
@@ -162,13 +169,13 @@ const Impact = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* PRINCIPLES */}
-        <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <CinematicScene id="page-scene-4"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-6xl mx-auto">
             <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-              Section 03 — How we measure impact
+              How we measure impact
             </p>
             <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-3xl mb-12">
               Four operating principles that define every engagement.
@@ -193,14 +200,14 @@ const Impact = () => {
               ))}
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* CTA */}
-        <section className="border-t border-border/40">
+        <CinematicScene id="page-scene-5"><div className="marketing-scene-inner"><section className="border-t border-border/40">
           <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
             <div className="max-w-5xl mx-auto text-center">
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                Section 04 — Engage
+                Engage
               </p>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
                 Building a consortium in
@@ -223,9 +230,10 @@ const Impact = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
-        <Footer />
+        <CinematicScene id="page-connect" footer><Footer /></CinematicScene>
+      </CinematicJourney>
       </div>
     </>
   );

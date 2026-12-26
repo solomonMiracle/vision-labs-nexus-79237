@@ -1,3 +1,4 @@
+import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -17,7 +18,7 @@ const Contact = () => {
     name: "",
     email: "",
     company: "",
-    subject: "",
+    subject: new URLSearchParams(window.location.search).has("workshop") ? "Digital twin workshop pilot" : "",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -62,6 +63,7 @@ const Contact = () => {
 
       <div className="min-h-screen bg-background text-foreground">
         <Navigation />
+      <CinematicJourney showRail={false} continuous>
 
         {/* HERO — oversized editorial */}
         <section className="relative overflow-hidden border-b border-border/40">
@@ -104,7 +106,7 @@ const Contact = () => {
         </section>
 
         {/* DIRECTORY STRIP */}
-        <section className="border-b border-border/40 bg-muted/10">
+        <CinematicScene id="page-scene-1" image="/cinematic-chip.webp" side="right"><div className="marketing-scene-inner"><section className="border-b border-border/40 bg-muted/10">
           <div className="container mx-auto px-6 lg:px-10">
             <div className="max-w-6xl mx-auto">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-border/50">
@@ -127,10 +129,10 @@ const Contact = () => {
               </div>
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
         {/* FORM */}
-        <section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
+        <CinematicScene id="page-scene-2" image="/cinematic-software.webp" side="left"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="max-w-5xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <motion.aside
@@ -211,7 +213,7 @@ const Contact = () => {
                           <SelectValue placeholder="Select an enquiry type" />
                         </SelectTrigger>
                         <SelectContent>
-                          {["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Robotic engineering", "Consortium or grant partnership", "Other"].map((option) => (
+                          {["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Digital twin workshop pilot", "Robotic engineering", "Consortium or grant partnership", "Other"].map((option) => (
                             <SelectItem key={option} value={option}>{option}</SelectItem>
                           ))}
                         </SelectContent>
@@ -252,9 +254,10 @@ const Contact = () => {
               </motion.div>
             </div>
           </div>
-        </section>
+        </section></div></CinematicScene>
 
-        <Footer />
+        <CinematicScene id="page-connect" image="/cinematic-factory.webp" footer><Footer /></CinematicScene>
+      </CinematicJourney>
       </div>
     </>
   );
