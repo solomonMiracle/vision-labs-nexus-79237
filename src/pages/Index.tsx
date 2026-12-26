@@ -104,7 +104,7 @@ const Index = () => {
               transition={{ duration: 0.2 }}
             >
               <div className="w-px h-16 bg-primary mt-1 shrink-0" />
-              <p className="text-sm md:text-base text-foreground/70 leading-relaxed font-light">
+              <p className="font-display text-sm md:text-base text-foreground/70 leading-relaxed font-light">
                 Autonomous intelligence for resilient sensing and connectivity. Networks fail, sensors drift and infrastructure ages. We develop multi-agent AI to find the cause and coordinate recovery, combining it with RF, radar and network engineering.
               </p>
             </motion.div>
@@ -118,18 +118,18 @@ const Index = () => {
             >
               <Link
                 to="/platforms"
-               className="group inline-flex items-center justify-center px-12 py-5 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
+               className="font-display group inline-flex items-center justify-center px-12 py-5 bg-primary text-primary-foreground hover:bg-primary/90 text-[11px] tracking-[0.4em] uppercase font-medium transition-all duration-300"
               >
                 See our technology
                 <ArrowRight className="ml-4 w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center px-10 py-5 text-foreground/60 hover:text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-colors"
+                className="font-display inline-flex items-center justify-center px-10 py-5 text-foreground/60 hover:text-foreground text-[11px] tracking-[0.4em] uppercase font-medium transition-colors"
               >
                 Partner with us
               </Link>
-              <a href="#projects-evidence" className="inline-flex items-center gap-2 px-4 py-4 text-white bg-[#080c12]/90 border border-primary/40 text-[11px] tracking-[0.16em] uppercase font-medium hover:border-primary">Projects &amp; evidence <ArrowUpRight className="w-4 h-4"/></a>
+              <a href="#projects-evidence" className="font-display inline-flex items-center gap-2 px-4 py-4 text-white bg-[#080c12]/90 border border-primary/40 text-[11px] tracking-[0.16em] uppercase font-medium hover:border-primary">Projects &amp; evidence <ArrowUpRight className="w-4 h-4"/></a>
             </motion.div>
           </div>
         </div>
