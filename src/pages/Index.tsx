@@ -89,7 +89,7 @@ const Index = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <span className="text-[11px] tracking-[0.45em] uppercase text-foreground/70 font-medium">
+              <span className="text-lg md:text-2xl lg:text-3xl leading-snug tracking-[0.12em] uppercase text-foreground/70 font-medium">
                 VizionMinds Technology Group · Deep Tech R&D
               </span>
             </motion.div>
