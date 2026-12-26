@@ -178,19 +178,6 @@ const Index = () => {
 
       <CinematicScene id="research">
         <div className="home-editorial">
-          <div className="home-intro">
-            <div>
-              <p className="home-kicker">What we do</p>
-              <h2 className="home-heading">AI and engineering,<span>one technical core.</span></h2>
-            </div>
-            <p className="home-lead">We combine autonomous intelligence with physical engineering to help connected systems sense, understand and recover from faults.</p>
-          </div>
-          <div className="home-columns" id="capabilities">
-            <article><h3>AI &amp; software</h3><p>Agentic systems, application development, explainable reasoning and autonomous decision support.</p></article>
-            <article><h3>Electronics &amp; sensing</h3><p>RF, radar, embedded systems, chip-development research and resilient communications.</p></article>
-            <article><h3>Applied engineering</h3><p>Digital twins, drones, renewable energy and space intelligence.</p></article>
-          </div>
-          <div className="home-quiet-link" id="engineering"><Link to="/services">Explore our engineering capabilities</Link></div>
           <div className="home-research-invitation">
             <div><h3>The future begins with better questions.</h3><p>Explore our research questions or propose a challenge of your own.</p></div>
             <div className="home-research-links"><Link className="home-text-link" to="/research">Explore our research</Link><Link className="home-research-button" to="/research#propose">Propose a challenge</Link></div>

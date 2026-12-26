@@ -5,10 +5,11 @@ import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import "./home-editorial.css";
 
 const sections = [
   { n: "01", label: "Who we are", title: "Autonomous AI grounded in engineering.", body: "VizionMinds Technology Group brings together Vizionminds LTD in the United Kingdom and its sister company Vision Labs LTD in Nigeria. We were founded to make the systems that sense and connect the world able to look after themselves, using autonomous AI built on real engineering." },
-  { n: "02", label: "What we do", title: "AI, sensing and connectivity, on one team.", body: "Our work spans RF and radar engineering, materials science, robotics, computer vision, data science, digital twins and software. Product, project and business management connect the technical work to research collaborations and technology development." },
+  { n: "02", label: "What we do" },
   { n: "03", label: "Leadership", title: "Miracle Agholor, Founder and CEO, MBCS.", body: "Miracle is a deep tech entrepreneur and AI systems researcher with over nine years of experience across AI, connectivity and sensing. He founded Vizionminds LTD in the UK and co-founded Vision Labs LTD in Nigeria. A Professional Member of the British Computer Society, his work focuses on responsible AI, agentic intelligence and autonomous systems." }
 ];
 
@@ -96,7 +97,23 @@ const About = () => {
         {/* NUMBERED SECTIONS */}
         <CinematicScene id="page-scene-1" image="/cinematic-factory.webp" side="right"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
           <div className="space-y-16 lg:space-y-24 max-w-6xl mx-auto">
-            {sections.map((s, i) => (
+            {sections.map((s, i) => s.n === "02" ? (
+              <section key={s.n} id="what-we-do" className="home-editorial" style={{ width: "100%" }}>
+          <div className="home-intro">
+            <div>
+              <p className="home-kicker">What we do</p>
+              <h2 className="home-heading">AI and engineering,<span>one technical core.</span></h2>
+            </div>
+            <p className="home-lead">We combine autonomous intelligence with physical engineering to help connected systems sense, understand and recover from faults.</p>
+          </div>
+          <div className="home-columns" id="capabilities">
+            <article><h3>AI &amp; software</h3><p>Agentic systems, application development, explainable reasoning and autonomous decision support.</p></article>
+            <article><h3>Electronics &amp; sensing</h3><p>RF, radar, embedded systems, chip-development research and resilient communications.</p></article>
+            <article><h3>Applied engineering</h3><p>Digital twins, drones, renewable energy and space intelligence.</p></article>
+          </div>
+          <div className="home-quiet-link" id="engineering"><Link to="/services">Explore our engineering capabilities</Link></div>
+              </section>
+            ) : (
               <motion.div
                 key={s.n}
                 initial={{ opacity: 0, y: 24 }}

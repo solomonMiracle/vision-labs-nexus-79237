@@ -12,3 +12,8 @@
 
 - [x] Separate hero copy transitions and replace abrupt chapter jumps with smooth navigation.
 - [x] Verify phone and desktop spacing, scrolling, and reduced motion.
+
+# About information
+
+- [x] Move the homepage “What we do” section to About without duplicating its existing overview.
+- [x] Preserve other homepage sections and verify the moved content and capabilities link on desktop and phone.
