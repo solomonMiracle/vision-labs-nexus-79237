@@ -20,8 +20,8 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
   const [stage, setStage] = useState(0);
   const [isStill, setIsStill] = useState(false);
   const { scrollYProgress } = useScroll({ target: hero, offset: ["start start", "end end"] });
-  const stillOpacity=useTransform(scrollYProgress,[0,.24,.25],[1,1,0]);
-  const explodeOpacity=useTransform(scrollYProgress,[.08,.24,.66,.67],[0,1,1,0]);
+  const stillOpacity=useTransform(scrollYProgress,[0,.08,.24],[1,1,0]);
+  const explodeOpacity=useTransform(scrollYProgress,[.08,.24,.49,.66],[0,1,1,0]);
   const explodeScale=useTransform(scrollYProgress,[.08,.50],[1.09,1.01]);
   const activeOpacity=useTransform(scrollYProgress,[.49,.66,.85,.97],[0,1,1,0]);
   const flightOpacity=useTransform(scrollYProgress,[.53,.66,.83,.96],[0,1,1,0]);
@@ -30,17 +30,18 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
   const futureOpacity=useTransform(scrollYProgress,[.83,.98,1],[0,1,1]);
   const futureScale=useTransform(scrollYProgress,[.83,1],[1.095,1.015]);
   const futureX=useTransform(scrollYProgress,[.83,1],[24,0]);
-  const activeScale=useTransform(scrollYProgress,[.51,1],[1.03,1.13]);
-  const stillScale=useTransform(scrollYProgress,[0,.24],[1.01,1.10]);
-  const introOpacity = useTransform(scrollYProgress,[0,.07,.19],[1,1,0]);
-  const introY = useTransform(scrollYProgress,[0,.19],[0,-28]);
-  const engineeringOpacity=useTransform(scrollYProgress,[.17,.24,.47,.55],[0,1,1,0]);
-  const intelligenceOpacity=useTransform(scrollYProgress,[.55,.64,.83,.91],[0,1,1,0]);
-  const endOpacity=useTransform(scrollYProgress,[.91,.98,1],[0,1,1]);
+  const activeScale=useTransform(scrollYProgress,[.51,1],[1.02,1.05]);
+  const stillScale=useTransform(scrollYProgress,[0,.24],[1.01,1.04]);
+  // Each copy panel finishes fading before the next begins. Backgrounds alone crossfade.
+  const introOpacity = useTransform(scrollYProgress,[0,.10,.16],[1,1,0]);
+  const introY = useTransform(scrollYProgress,[0,.16],[0,-12]);
+  const engineeringOpacity=useTransform(scrollYProgress,[.19,.25,.43,.49],[0,1,1,0]);
+  const intelligenceOpacity=useTransform(scrollYProgress,[.52,.58,.77,.83],[0,1,1,0]);
+  const endOpacity=useTransform(scrollYProgress,[.86,.94,1],[0,1,1]);
   const progressWidth=useTransform(scrollYProgress,[0,1],["0%","100%"]);
   useMotionValueEvent(scrollYProgress,"change",v=>{
     progress.current=v;
-    setStage(v<.17?0:v<.55?1:v<.91?2:3);
+    setStage(v<.175?0:v<.505?1:v<.845?2:3);
   });
   useEffect(()=>{ if(reduced) progress.current=0; },[reduced]);
   const staticMode = reduced || isStill;
@@ -50,9 +51,10 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
   }, [staticMode]);
   function go(at:number, advance=false) {
     const el=hero.current; if(!el) return;
-    if(staticMode || (advance&&at===1&&stage===3)){ if(at===1) window.scrollTo({top:el.getBoundingClientRect().bottom+window.scrollY,behavior:"auto"});return;}
+    const behavior = reduced ? "instant" : "smooth";
+    if(staticMode || (advance&&at===1&&stage===3)){ if(at===1) window.scrollTo({top:el.getBoundingClientRect().bottom+window.scrollY,behavior});return;}
     const travel=el.offsetHeight-(el.firstElementChild as HTMLElement).offsetHeight;
-    window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY+travel*at,behavior:"instant"});
+    window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY+travel*at,behavior});
   }
   if(original) return <section id="intro" className="relative min-h-screen flex items-center overflow-hidden">{children}</section>;
   return (
@@ -75,12 +77,12 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
           </>}
         </div>
         <div className="engineering-shade" aria-hidden="true"/>
-        <motion.div className="engineering-intro" style={staticMode?undefined:{opacity:introOpacity,y:introY,pointerEvents:stage===0?"auto":"none"}} {...(stage!==0&&!staticMode?{inert:""}:{})}>
+        <motion.div className="engineering-intro" style={staticMode?undefined:{opacity:introOpacity,y:introY,display:stage===0?"flex":"none",pointerEvents:stage===0?"auto":"none"}} aria-hidden={!staticMode && stage!==0} {...(stage!==0&&!staticMode?{inert:""}:{})}>
           {children}
         </motion.div>
 
         {!staticMode && <>
-          <motion.div className="engineering-chapter" style={{opacity:engineeringOpacity,pointerEvents:stage===1?"auto":"none"}} aria-hidden={stage!==1}>
+          <motion.div className="engineering-chapter" style={{opacity:engineeringOpacity,display:stage===1?"flex":"none",pointerEvents:stage===1?"auto":"none"}} aria-hidden={stage!==1}>
             <div className="engineering-chapter-copy">
               <p className="engineering-kicker"><span/> Advanced engineering</p>
               <h2>Designed<br/>from within.</h2>
@@ -93,7 +95,7 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
               <p>Modular architecture</p>
             </div>}
           </motion.div>
-          <motion.div className="engineering-chapter" style={{opacity:intelligenceOpacity,pointerEvents:stage===2?"auto":"none"}} aria-hidden={stage!==2}>
+          <motion.div className="engineering-chapter" style={{opacity:intelligenceOpacity,display:stage===2?"flex":"none",pointerEvents:stage===2?"auto":"none"}} aria-hidden={stage!==2}>
             <div className={`engineering-chapter-copy${calm?"":" engineering-chapter-right"}`}>
               <p className="engineering-kicker"><span/> Autonomous intelligence</p>
               {!calm && <p className="engineering-inline-concept">Concept visualisation</p>}
@@ -105,7 +107,7 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
               <p>Sense</p><p>Understand</p><p>Respond</p>
             </div>}
           </motion.div>
-          <motion.div className="engineering-chapter engineering-future-chapter" style={{opacity:endOpacity,pointerEvents:stage===3?"auto":"none"}} aria-hidden={stage!==3}>
+          <motion.div className="engineering-chapter engineering-future-chapter" style={{opacity:endOpacity,display:stage===3?"flex":"none",pointerEvents:stage===3?"auto":"none"}} aria-hidden={stage!==3}>
             <div className="engineering-chapter-copy">
               <p className="engineering-kicker"><span/> Research into technology</p>
               {!calm && <p className="engineering-inline-concept">Concept visualisation</p>}

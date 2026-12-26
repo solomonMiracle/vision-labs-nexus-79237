@@ -73,10 +73,10 @@ export function CinematicJourney({ children, showRail = true, continuous = false
         const t = reduce ? .5 : clamp((vh - rect.top) / (vh + rect.height));
         const r = reveal * reveal * (3 - 2*reveal);
         // All chapters share the same reversible timeline. Native scroll is never intercepted.
-        const pinned = reduce ? .5 : clamp((64 - rect.top) / Math.max(1, rect.height - stage.offsetHeight));
-        const exit = reduce ? 0 : clamp((64 - rect.bottom + Math.min(vh,stage.offsetHeight)*.28) / (vh*.38));
         scene.style.setProperty("--scene-reveal", String(r));
         if (calm) { scene.style.setProperty("--scene-shift", `${(1-r)*12}px`); continue; }
+        const pinned = reduce ? .5 : clamp((64 - rect.top) / Math.max(1, rect.height - stage.offsetHeight));
+        const exit = reduce ? 0 : clamp((64 - rect.bottom + Math.min(vh,stage.offsetHeight)*.28) / (vh*.38));
         scene.style.setProperty("--scene-shift", `${(1-r)*(continuous?56:22)-exit*18}px`);
         scene.style.setProperty("--scene-light",String(reduce?1:.62+.38*r));
         scene.style.setProperty("--scene-film-offset",`${(1-r)*38-exit*18}px`);
@@ -127,7 +127,7 @@ export function CinematicJourney({ children, showRail = true, continuous = false
   return <div ref={root} className={`cinematic-journey${continuous?" cinematic-journey-continuous":""}${calm?" cinematic-journey-calm":""}`}>
     <div className="cinematic-page-progress" aria-hidden="true"><div ref={progress}/></div>
     {showRail && <nav ref={rail} aria-label="Homepage chapters" className="cinematic-page-rail">
-      {(calm ? calmChapters : chapters).map(([id,title]) => <a href={`#${id}`} key={id} title={title} onClick={event => { const target=document.getElementById(id); if(target){ event.preventDefault(); target.scrollIntoView({behavior:"instant",block:"start"}); history.replaceState(null,"",`#${id}`); } }}><span className="cinematic-rail-label">{title}</span><span className="cinematic-rail-dot" /></a>)}
+      {(calm ? calmChapters : chapters).map(([id,title]) => <a href={`#${id}`} key={id} title={title} onClick={event => { const target=document.getElementById(id); if(target){ event.preventDefault(); target.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"}); history.replaceState(null,"",`#${id}`); } }}><span className="cinematic-rail-label">{title}</span><span className="cinematic-rail-dot" /></a>)}
     </nav>}
     {children}
   </div>;

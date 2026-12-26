@@ -43,7 +43,7 @@
 }
 @media(max-width:767px){
  .engineering-hero{height:220svh;}
- .engineering-viewport{min-height:620px;}
+ .engineering-viewport{min-height:100svh;}
  .engineering-visual{inset:0 0 15%;}
  .engineering-shade{background:linear-gradient(180deg,rgba(8,12,18,.30) 0%,transparent 23%,rgba(8,12,18,.18) 33%,rgba(8,12,18,.95) 64%,hsl(var(--background)) 100%);}
  .engineering-intro{align-items:flex-end;}
@@ -104,9 +104,9 @@ html:has(.engineering-hero),body:has(.engineering-hero){overflow-x:clip;}
 }
 @media(max-width:767px){.engineering-controls{gap:7px;}.engineering-still{padding-left:8px;font-size:10px;}.engineering-scroll{font-size:9px;letter-spacing:.08em;gap:4px;}.engineering-scroll svg{width:15px;}.engineering-intro p{font-size:14px;}}
 
-@media(max-width:767px){.engineering-intro .container{padding-bottom:104px}.engineering-intro .max-w-5xl>div:last-child a{padding:10px 12px;letter-spacing:.11em}.engineering-intro .max-w-5xl>div:last-child{gap:3px}}
+@media(max-width:767px){.engineering-intro .container{padding-top:112px;padding-bottom:128px}.engineering-intro .max-w-5xl>div:last-child a{padding:10px 12px;letter-spacing:.11em}.engineering-intro .max-w-5xl>div:last-child{gap:3px}}
 @media(max-width:767px) and (max-height:660px){
- .engineering-viewport{min-height:100svh}.engineering-intro>.container{padding-bottom:96px}
+ .engineering-viewport{min-height:100svh}.engineering-intro>.container{padding-top:96px;padding-bottom:116px}
  .engineering-intro h1{font-size:clamp(2.75rem,12vw,3.75rem)}
  .engineering-intro .max-w-5xl>div:first-child{margin-bottom:8px}
 }
@@ -142,4 +142,18 @@ html:has(.engineering-hero),body:has(.engineering-hero){overflow-x:clip;}
 .engineering-hero-calm .engineering-fallback:after{animation:none;opacity:0}
 @media(min-width:768px){
  .engineering-hero-calm .engineering-viewport[data-stage] .engineering-shade{background:linear-gradient(90deg,#080c12 0%,rgba(8,12,18,.9) 26%,rgba(8,12,18,.57) 44%,transparent 76%),linear-gradient(0deg,#080c12,transparent 24%),linear-gradient(180deg,rgba(8,12,18,.42),transparent 18%)}
+}
+/* Reserve a separate bottom band for chapter controls on compact screens. */
+@media(max-width:767px){
+ .engineering-chapter{padding-bottom:140px;padding-top:112px}
+}
+@media(max-width:767px) and (max-height:660px){
+ .engineering-intro .heritage-hero-logo{max-height:100px}
+ .engineering-intro .max-w-5xl>div{margin-bottom:10px}
+ .engineering-intro .max-w-5xl>div:last-child{margin-bottom:0}
+ .engineering-intro p{font-size:12px;line-height:1.5}
+ .engineering-intro h1{margin-bottom:12px}
+ .engineering-chapter-copy h2{font-size:2rem}
+ .engineering-chapter-copy>p:not(.engineering-kicker){font-size:14px;line-height:1.5}
+ .engineering-cta{padding:12px 16px;margin-top:14px}
 }

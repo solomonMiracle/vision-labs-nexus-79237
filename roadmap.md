@@ -8,3 +8,7 @@
 
 - [x] Attach the supplied PDF to a dedicated page and link it from the footer without changing existing design.
 - [x] Verify the page and PDF, then publish and check the public address.
+# Homepage motion
+
+- [x] Separate hero copy transitions and replace abrupt chapter jumps with smooth navigation.
+- [x] Verify phone and desktop spacing, scrolling, and reduced motion.
