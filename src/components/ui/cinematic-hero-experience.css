@@ -208,3 +208,11 @@ html:has(.engineering-hero),body:has(.engineering-hero){overflow-x:clip;}
 .engineering-hero-calm .engineering-still{font-size:12px;color:#becbd9}
 .engineering-hero-calm .engineering-timeline button{min-height:36px;font-size:11px}
 @media(max-width:767px){.engineering-hero-calm{height:210svh}.engineering-hero-calm.engineering-static{height:auto}.engineering-hero-calm .opening-slide-lead{font-size:15px}.engineering-hero-calm .engineering-timeline button{font-size:9px}.engineering-hero-calm .opening-slide-evidence{font-size:12px}}
+
+/* Idle playback uses the original chapter artwork; its loop never moves the page. */
+.engineering-loop-fade{position:absolute;inset:0;z-index:4;background:#080c12;pointer-events:none}
+.engineering-autoplay{display:inline-flex;align-items:center;gap:5px;min-height:38px;color:#becbd9;font-size:12px;white-space:nowrap}
+.engineering-autoplay:hover{color:hsl(var(--primary))}
+.engineering-autoplay svg{flex-shrink:0}
+@media(max-width:767px){.engineering-autoplay{font-size:10px;min-height:44px;gap:4px}.engineering-autoplay svg{width:13px}.engineering-hero-calm .engineering-still{font-size:10px}}
+@media(max-width:380px){.engineering-autoplay span{display:none}.engineering-autoplay{min-width:28px;justify-content:center}}
