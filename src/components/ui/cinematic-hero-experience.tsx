@@ -6,8 +6,8 @@ import "./cinematic-hero-experience.css";
 
 const chapters = [
   { title: "Introduction", at: 0 },
-  { title: "Engineering", at: .37 },
-  { title: "Intelligence", at: .70 },
+  { title: "Engineering", at: .33 },
+  { title: "Intelligence", at: .69 },
   { title: "Reality", at: 1 },
 ];
 
@@ -23,7 +23,7 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
   const stillOpacity=useTransform(scrollYProgress,[0,.08,.24],[1,1,0]);
   const explodeOpacity=useTransform(scrollYProgress,[.08,.24,.49,.66],[0,1,1,0]);
   const explodeScale=useTransform(scrollYProgress,[.08,.50],[1.09,1.01]);
-  const activeOpacity=useTransform(scrollYProgress,[.49,.66,.85,.97],[0,1,1,0]);
+  const activeOpacity=useTransform(scrollYProgress,[.49,.70,1],[0,1,1]);
   const flightOpacity=useTransform(scrollYProgress,[.53,.66,.83,.96],[0,1,1,0]);
   const flightScale=useTransform(scrollYProgress,[.53,.95],[1.095,1.005]);
   const flightX=useTransform(scrollYProgress,[.53,.91],[-28,14]);
@@ -118,7 +118,7 @@ export function CinematicHeroExperience({ original, children, calm = false }: { 
           </motion.div>
         </>}
 
-        {(staticMode||stage<(calm?3:2)) && <p className="engineering-concept">Engineering core · Concept visualisation</p>}
+        {(staticMode||calm||stage<2) && <p className="engineering-concept">Engineering core · Concept visualisation</p>}
         <div className="engineering-controls">
           {staticMode ? <button type="button" className="engineering-scroll" onClick={()=>go(1)}><ChevronDown size={18}/> Continue</button> :
           <button type="button" className="engineering-scroll" onClick={()=>go(chapters[Math.min(stage+1,3)].at,true)}><ChevronDown size={18}/> {stage===3?"Continue to homepage":"Scroll to explore"}</button>}

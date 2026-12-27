@@ -1,0 +1,37 @@
+.logistics-story{height:245svh;position:relative;background:#080c13;color:#f3f6fa;isolation:isolate}
+.logistics-viewport{height:100svh;min-height:560px;position:sticky;top:0;overflow:clip;display:flex;align-items:center}
+.logistics-art{position:absolute;inset:0 0 0 31%;background:#0d1926 url('/models/logistics/corridor.webp') center/cover no-repeat;pointer-events:none}
+.logistics-canvas{width:100%;height:100%;display:block;filter:brightness(.91) saturate(.82)}
+.logistics-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#080c13 0%,#080c13 25%,rgba(8,12,19,.92) 34%,rgba(8,12,19,.38) 51%,transparent 68%),linear-gradient(0deg,#080c13,transparent 26%),linear-gradient(180deg,#080c13a0,transparent 22%)}
+.logistics-copy{position:absolute;inset:0;display:flex;align-items:center;z-index:2}
+.logistics-intro .max-w-4xl{max-width: min(550px,40vw)}.logistics-intro h1{font-size:clamp(2.7rem,4.6vw,5rem)}.logistics-intro p{max-width:400px}
+.logistics-chapter{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:100px max(6vw,24px);width:min(52%,650px)}
+.logistics-chapter h2{font-family:Orbitron,sans-serif;font-size:clamp(2.45rem,3.8vw,4.4rem);line-height:1.05;letter-spacing:-.045em;font-weight:700;margin:0 0 24px;text-wrap:balance}
+.logistics-chapter>p:not(.logistics-kicker){font-size:16px;line-height:1.75;max-width:370px;color:#c0cbd8}
+.logistics-kicker{color:#9bcbfa;font-size:11px;letter-spacing:.21em;text-transform:uppercase;margin-bottom:20px}
+.logistics-controls{position:absolute;bottom:25px;left:6vw;right:5vw;display:flex;align-items:center;gap:20px;z-index:4;font-size:10px;color:#afc4dc;letter-spacing:.07em}
+.logistics-controls>span{margin-right:auto;text-transform:uppercase}
+.logistics-controls button{padding:12px 3px;color:#b9cde1;border-bottom:1px solid #47617c;white-space:nowrap}
+.logistics-controls button[aria-current]{color:white;border-color:#249dff}
+.logistics-controls button:hover,.logistics-next:hover{color:#80c9ff}
+.logistics-steps{display:flex;gap:18px}
+.logistics-next{position:absolute;bottom:75px;left:6vw;z-index:4;font-size:10px;text-transform:uppercase;letter-spacing:.15em;display:flex;align-items:center;gap:10px}
+.logistics-route-label{position:absolute;right:5vw;top:103px;z-index:3;border:1px solid #52779799;background:#0a1621d9;padding:12px 16px;font-size:11px;display:flex;gap:9px;align-items:center;letter-spacing:.09em;color:#e5f4ff}
+.logistics-route-label span{width:6px;height:6px;border-radius:50%;background:#54b9ff;box-shadow:0 0 10px #3ab9ff}
+.logistics-still{height:auto;min-height:100svh}.logistics-still .logistics-viewport{position:relative;min-height:100svh}
+@media(max-width:767px){
+ .logistics-story{height:230svh}.logistics-still{height:auto}
+ .logistics-viewport{min-height:100svh}
+ .logistics-art{inset:0 0 40%}.logistics-shade{background:linear-gradient(180deg,rgba(8,12,19,.2),transparent 26%,rgba(8,12,19,.22) 38%,#080c13 60%)}
+ .logistics-copy{align-items:flex-end;padding-bottom:140px}.logistics-intro .max-w-4xl{max-width:none}.logistics-intro h1{font-size:clamp(2.4rem,9.5vw,3.7rem);margin-bottom:18px}.logistics-intro p{font-size:14px}
+ .logistics-chapter{width:100%;justify-content:flex-end;padding:0 24px 142px}.logistics-chapter h2{font-size:clamp(2.1rem,8vw,3.2rem);margin-bottom:15px}
+ .logistics-chapter>p:not(.logistics-kicker){font-size:14px;line-height:1.55}.logistics-kicker{font-size:10px;margin-bottom:12px}
+ .logistics-controls{left:24px;right:24px;bottom:15px;gap:8px;flex-wrap:wrap;justify-content:space-between}
+ .logistics-controls>span{width:100%;font-size:9px}
+ .logistics-next{left:24px;bottom:92px;font-size:9px}
+ .logistics-route-label{top:76px;right:20px;font-size:9px;padding:9px 12px}
+}
+/* An unbroken document scroll, rather than a nested horizontal overflow box. */
+html:has(.logistics-story),body:has(.logistics-story){overflow-x:clip}
+.logistics-art{overflow:hidden}
+.logistics-camera{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}

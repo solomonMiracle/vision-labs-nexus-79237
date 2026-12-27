@@ -1,3 +1,4 @@
+import { MotionRouteHero } from "@/components/ui/motion-route-hero";
 import { ResearchPhotography } from "@/components/ui/research-photography";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { ImpactStories } from "@/components/ui/evidence-impact";
@@ -60,44 +61,7 @@ const Impact = () => {
       <CinematicJourney showRail={false} continuous>
 
         {/* HERO */}
-        <section className="relative overflow-hidden border-b border-border/40">
-          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(36,116,131,0.19),transparent_60%)]" />
-
-          <div className="container mx-auto px-6 lg:px-10 pt-32 pb-20 lg:pt-40 lg:pb-28 relative z-10">
-            <div className="grid lg:grid-cols-12 gap-10 items-end">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="lg:col-span-8"
-              >
-                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                  Impact · Research and partnerships
-                </p>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">
-                  Research grounded in
-                  <span className="block text-primary">real engineering problems.</span>
-                </h1>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="lg:col-span-4 lg:pl-6 border-l border-border/60"
-              >
-                <p className="text-base text-muted-foreground leading-relaxed">
-                  Explore laboratory visits, practical demonstrations, education and entrepreneurship initiatives, and research collaboration. We distinguish current activities from plans and development milestones.
-                </p>
-              </motion.div>
-            </div>
-            <nav aria-label="Impact stories" className="flex flex-wrap gap-x-7 gap-y-3 mt-10 text-sm text-foreground/80">
-              <a href="#research-photos" className="border-b border-[#79d7d1]/50 pb-2 hover:text-[#79d7d1]">Research &amp; engineering</a>
-              <a href="#community" className="border-b border-primary/50 pb-2 hover:text-primary">Education &amp; enterprise</a>
-              <a href="#vx-international" className="border-b border-primary/50 pb-2 hover:text-primary">Global engagement</a>
-              <a href="#asset-vizion-alliance" className="border-b border-primary/50 pb-2 hover:text-primary">Research collaboration</a>
-            </nav>
-          </div>
-        </section>
+        <MotionRouteHero eyebrow="Impact & collaboration" title="Research with" accent="real-world purpose." description="Explore laboratory visits, practical demonstrations, education and entrepreneurship initiatives, and research collaboration. We distinguish current activities from plans and development milestones." image="/research-photos/renewable-lab.webp" label="Renewable energy laboratory visit · Original photograph" actions={[{label:"Research & engineering",href:"#research-photos"},{label:"Education & enterprise",href:"#community"},{label:"Global engagement",href:"#vx-international"},{label:"Research collaboration",href:"#asset-vizion-alliance"}]}/>
 
         <CinematicScene id="research-photos"><ResearchPhotography /></CinematicScene>
         <CinematicScene id="community"><ImpactStories detail /></CinematicScene>

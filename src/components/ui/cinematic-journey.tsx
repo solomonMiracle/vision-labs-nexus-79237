@@ -83,6 +83,8 @@ export function CinematicJourney({ children, showRail = true, continuous = false
         scene.style.setProperty("--scene-scale", String(continuous ? 1.18 - t*.16 : 1.04+Math.abs(t-.5)*.1));
         scene.style.setProperty("--scene-pan", `${(t-.5)*(continuous?84:24)}px`);
         scene.style.setProperty("--scene-progress",String(t));
+        scene.style.setProperty("--scene-depth",String(reduce?0:Math.sin(t*Math.PI)*4));
+        scene.style.setProperty("--scene-elevation",`${reduce?0:(.5-t)*38}px`);
         scene.style.setProperty("--scene-pin",String(pinned));
         scene.style.setProperty("--scene-exit",String(exit));
         if (continuous && !calm) {

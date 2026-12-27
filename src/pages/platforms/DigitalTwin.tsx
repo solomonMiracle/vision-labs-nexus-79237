@@ -1,3 +1,4 @@
+import { LogisticsStory } from "@/components/ui/logistics-story";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { EvidenceStory } from "@/components/ui/evidence-impact";
 import { Helmet } from "react-helmet-async";
@@ -30,13 +31,7 @@ const Page = () => (
   <div className="min-h-screen bg-background">
     <Navigation />
       <CinematicJourney showRail={false} continuous>
-    <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-25">
-          <source src="/hero-tech-video.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-background/75 via-background/60 to-background" />
-      </div>
+    <LogisticsStory>
       <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10">
         <Link to="/platforms" className="text-[11px] tracking-[0.4em] uppercase text-foreground/75 hover:text-primary transition-colors">
           ← Platforms
@@ -55,7 +50,7 @@ const Page = () => (
           </p>
         </div>
       </div>
-    </section>
+    </LogisticsStory>
 
     <CinematicScene id="page-scene-1" image="/cinematic-software.webp" side="right"><div className="marketing-scene-inner"><section id="evidence" className="py-20 md:py-28 scroll-mt-16"><EvidenceStory detail /></section></div></CinematicScene>
     <CinematicScene id="page-scene-2" image="/cinematic-engineering.webp" side="left"><div className="marketing-scene-inner"><section className="py-20 md:py-28">

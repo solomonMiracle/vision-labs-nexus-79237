@@ -1,3 +1,4 @@
+import { MotionRouteHero } from "@/components/ui/motion-route-hero";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
@@ -37,20 +38,6 @@ const platforms = [
   },
 ];
 
-const initiatives = [
-  { icon: Landmark, name: "VizionResilience", focus: "Multi-agent causal reasoning for network fault diagnosis and coordinated recovery across vendors." },
-  { icon: FlaskConical, name: "Through-material RF imaging", focus: "Radar and AI reconstruction to investigate objects and defects inside walls, structures and composites." },
-  { icon: Leaf, name: "Self-powered sensor nodes", focus: "Piezoelectric and pico-hydro harvesting with AI power management for low-power sensing." },
-  { icon: Satellite, name: "Cross-medium communication", focus: "Research into data links through water, soil and concrete for buried and underwater infrastructure." },
-  { icon: Boxes, name: "Materials and crop twins", focus: "Sensor-fed digital modelling for low-carbon construction materials and agricultural monitoring." },
-  { icon: Stethoscope, name: "AI-assisted X-ray inspection", focus: "Applied computer vision research to highlight anomalies and support inspection operators." },
-  { icon: FlaskConical, name: "Smart wearable sensing", focus: "Applied engineering in flexible sensors and textile antennas for movement and environmental monitoring." },
-  { icon: Satellite, name: "Autonomous aerial systems", focus: "Planned research in drone-based environmental sensing and inspection; flight validation pending." },
-  { icon: Leaf, name: "Renewable energy systems", focus: "Development direction in intelligent renewable-energy monitoring and energy harvesting." },
-  { icon: FlaskConical, name: "Electronics and chip development", focus: "Planned development in PCB design, embedded electronics and chip architecture research." },
-  { icon: Boxes, name: "Inspection micro-robotics", focus: "Applied engineering in small vision-guided systems for confined or hazardous environments." }
-];
-
 const Platforms = () => {
   return (
     <>
@@ -67,29 +54,7 @@ const Platforms = () => {
       <CinematicJourney showRail={false} continuous>
 
       {/* Hero */}
-      <section className="relative pt-32 pb-20 border-b border-border/40 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <video autoPlay loop muted playsInline className="w-full h-full object-cover opacity-25">
-            <source src="/hero-tech-video.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/60 to-background" />
-        </div>
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10">
-          <div className="max-w-4xl">
-            <Badge variant="outline" className="mb-6 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
-              Platforms
-            </Badge>
-            <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
-              From research to
-              <br />
-              <span className="text-primary">working technology.</span>
-            </h1>
-            <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-              Our platforms and engineering initiatives apply multi-agent intelligence to research, sensing and connectivity. They remain in development and are not released products.
-            </p>
-          </div>
-        </div>
-      </section>
+      <MotionRouteHero eyebrow="Platforms in development" title="From research" accent="to working technology." description="Our technology platforms bring together research in multi-agent intelligence, sensing and connectivity. Each platform page describes its current stage." image="/cinematic-command.webp" label="Connected systems · Concept visualisation" actions={[{label:"Explore our platforms",href:"#page-scene-1"},{label:"Discuss a collaboration",href:"/contact"}]}/>
 
       {/* Platforms list */}
       <CinematicScene id="page-scene-1" image="/cinematic-twin.webp" side="right"><div className="marketing-scene-inner"><section className="py-20 md:py-28">
@@ -145,40 +110,11 @@ const Platforms = () => {
         </div>
       </section></div></CinematicScene>
 
-      {/* Technology Directions */}
-      <CinematicScene id="page-scene-2" image="/cinematic-research.webp" side="left"><div className="marketing-scene-inner"><section className="py-20 md:py-28 border-t border-border/40">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20">
-          <div className="max-w-6xl mx-auto">
-            <div className="mb-12 max-w-2xl">
-              <Badge variant="outline" className="mb-4 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
-                Technology Directions
-              </Badge>
-              <h2 className="font-display text-3xl md:text-5xl font-bold mb-4">
-                Built on our core.
-              </h2>
-              <p className="text-foreground/70 leading-relaxed">
-                Alongside our software platforms, we are exploring autonomous network resilience and RF engineering applications. These directions remain in development, without confirmed pilot or product milestones.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6">
-              {initiatives.map((init) => (
-                <div
-                  key={init.name}
-                  className="p-8 border border-border/40 hover:border-primary/40 transition-colors bg-background/40 space-y-4"
-                >
-                  <init.icon className="w-8 h-8 text-primary" />
-                  <h3 className="font-display text-xl font-bold">{init.name}</h3>
-                  <p className="text-sm text-foreground/60">{init.focus}</p>
-                  <span className="inline-block text-[10px] tracking-[0.4em] uppercase text-foreground/70 pt-2 border-t border-border/40 w-full">
-                    In Development
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section></div></CinematicScene>
-
+      <CinematicScene id="page-scene-2"><div className="marketing-scene-inner"><section className="py-16 md:py-20 border-t border-border/40"><div className="container mx-auto px-6 md:px-12 lg:px-20"><div className="max-w-3xl">
+        <h2 className="font-display text-3xl md:text-4xl font-bold mb-5">Explore the research behind our technology.</h2>
+        <p className="text-foreground/75 text-base leading-relaxed mb-7">Our engineering practice combines autonomous intelligence, resilient networks, RF and sensing. Learn more about our research or discuss a practical challenge.</p>
+        <Link to="/research" className="inline-flex text-primary border-b border-primary/60 pb-2">Explore research</Link>
+      </div></div></section></div></CinematicScene>
       <CinematicScene id="page-connect" image="/cinematic-factory.webp" footer><Footer /></CinematicScene>
       </CinematicJourney>
     </div>

@@ -17,7 +17,7 @@
 .research-photo-expand{position:absolute;right:12px;bottom:12px;width:35px;height:35px;background:rgba(6,14,24,.84);border:1px solid #a2bacf66;color:white;display:grid;place-items:center}
 .research-photo-card figcaption{padding:17px 19px 20px;border-top:2px solid var(--photo-accent)}
 .research-photo-feature figcaption{padding:clamp(24px,3.2vw,44px);border-top:0;border-left:2px solid var(--photo-accent);display:flex;flex-direction:column;justify-content:center}
-.research-photo-title{font-family:Orbitron,sans-serif;color:#e7effb;font-size:15px;font-weight:600;line-height:1.4;margin:0 0 8px}
+.research-photo-title{font-family:Orbitron,"Space Grotesk",sans-serif;color:#e7effb;font-size:15px;font-weight:600;line-height:1.4;margin:0 0 8px}
 .research-photo-feature .research-photo-title{font-size:clamp(19px,2.2vw,30px);line-height:1.28;margin-bottom:15px}
 .research-photo-description{font-size:14px;color:#b6c6da;line-height:1.55;margin:0}
 .research-photo-feature .research-photo-description{font-size:16px}

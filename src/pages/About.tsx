@@ -1,3 +1,4 @@
+import { MotionRouteHero } from "@/components/ui/motion-route-hero";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
@@ -56,43 +57,7 @@ const About = () => {
       <CinematicJourney showRail={false} continuous>
 
         {/* HERO — editorial type, restrained */}
-        <section className="relative overflow-hidden border-b border-border/40">
-          <div className="absolute inset-0 z-0">
-            <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-25">
-              <source src="/about-bg-video.mp4" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/85 to-background" />
-          </div>
-
-          <div className="container mx-auto px-6 lg:px-10 pt-32 pb-20 lg:pt-40 lg:pb-28 relative z-10">
-            <div className="grid lg:grid-cols-12 gap-10 items-end">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-                className="lg:col-span-8"
-              >
-                <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                  About — VizionMinds Technology Group
-                </p>
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl font-semibold leading-[1.02] tracking-tight">
-                  AI, RF and network engineers,
-                  <span className="block text-primary"> on one team.</span>
-                </h1>
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.15 }}
-                className="lg:col-span-4 lg:pl-6 border-l border-border/60"
-              >
-                <p className="text-base text-muted-foreground leading-relaxed">
-                  A UK deep tech group developing multi-agent AI for resilient sensing and connectivity, with engineering teams in the United Kingdom and Nigeria.
-                </p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        <MotionRouteHero eyebrow="About VizionMinds Technology Group" title="One technical core." accent="Many disciplines." description="A UK deep tech group developing multi-agent AI for resilient sensing and connectivity, with engineering teams in the United Kingdom and Nigeria." image="/cinematic-factory.webp" label="Engineering concept visualisation" actions={[{label:"Partner with us",href:"/contact"},{label:"Our capabilities",href:"/services"}]}/>
 
         {/* NUMBERED SECTIONS */}
         <CinematicScene id="page-scene-1" image="/cinematic-factory.webp" side="right"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">

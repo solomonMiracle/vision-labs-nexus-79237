@@ -197,3 +197,14 @@ html:has(.engineering-hero),body:has(.engineering-hero){overflow-x:clip;}
  .opening-slide .opening-slide-lead{font-size:13px;line-height:1.5;margin-bottom:16px;}
  .opening-slide-evidence{margin-top:10px;}
 }
+
+/* Tighter, reversible chapter timing without changing the established artwork. */
+.engineering-hero-calm{height:205svh}
+.engineering-hero-calm.engineering-static{height:auto}
+.engineering-hero-calm .opening-slide-lead{color:#d0d9e4;max-width:460px}
+.engineering-hero-calm .opening-slide-actions a{min-height:48px}
+.engineering-hero-calm .opening-slide-evidence{font-size:12px;color:#c1cfdd}
+.engineering-hero-calm .engineering-chapter-copy h2{font-weight:700}
+.engineering-hero-calm .engineering-still{font-size:12px;color:#becbd9}
+.engineering-hero-calm .engineering-timeline button{min-height:36px;font-size:11px}
+@media(max-width:767px){.engineering-hero-calm{height:210svh}.engineering-hero-calm.engineering-static{height:auto}.engineering-hero-calm .opening-slide-lead{font-size:15px}.engineering-hero-calm .engineering-timeline button{font-size:9px}.engineering-hero-calm .opening-slide-evidence{font-size:12px}}

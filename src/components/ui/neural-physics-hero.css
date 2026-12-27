@@ -1,0 +1,26 @@
+.neural-physics-hero{position:relative;isolation:isolate;min-height: min(850px,100svh);display:flex;align-items:center;padding:130px 0 116px;overflow:hidden;background:#070c13;border-bottom:1px solid hsl(var(--border)/.4);color:#f5f6f8}
+.neural-overview{position:relative;z-index:2;width:100%}
+.neural-overview .max-w-4xl{max-width: min(650px,53vw)}
+.neural-overview h1{font-size:clamp(2.6rem,4.2vw,4.6rem);text-wrap:balance}
+.neural-overview p{max-width:490px}
+.neural-field-art{position:absolute;inset:0;pointer-events:none;isolation:isolate}
+.neural-field-glow{position:absolute;inset:0;background:radial-gradient(ellipse at 72% 44%,#0d1b2c,transparent 49%);}
+.neural-field-canvas{position:absolute;right:0;top:3%;bottom:6%;width:61%}
+.neural-field-canvas canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.neural-field-fallback{position:absolute;inset:0 0 0 43%;background:url('/cinematic-command.webp') center/cover;opacity:.42;mask-image:linear-gradient(to right,transparent,#000 35%,#000)}
+.neural-field-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#070c13 5%,rgba(7,12,19,.90) 26%,rgba(7,12,19,.27) 48%,transparent 62%),linear-gradient(0deg,#070c13,transparent 25%)}
+.neural-field-footer{position:absolute;bottom:26px;left:5vw;right:5vw;display:flex;gap:16px;justify-content:flex-end;align-items:center;z-index:3;color:#aebed1;font-size:11px;line-height:1.5}
+.neural-field-footer span:first-child{margin-right:auto;text-transform:uppercase;letter-spacing:.14em}
+.neural-field-footer button{border:1px solid #3c5067;padding:11px 14px;white-space:nowrap;color:#dbe6f4;transition:background .2s}
+.neural-field-footer button:hover{background:#17283a}.neural-field-footer button:focus-visible{outline:2px solid #61b5ff;outline-offset:3px}
+@media(max-width:767px){
+ .neural-physics-hero{min-height:auto;padding:clamp(340px,55vh,450px) 0 100px;align-items:flex-end}
+ .neural-overview .max-w-4xl{max-width:none}.neural-overview h1{font-size:clamp(2.55rem,8.2vw,3.4rem)}
+ .neural-field-canvas{left:0;right:0;top:50px;width:100%;height:330px;bottom:auto}
+ .neural-field-glow{background:radial-gradient(ellipse at 50% 31%,#15273b,transparent 56%)}
+ .neural-field-fallback{inset:0 0 auto;height:390px;mask-image:linear-gradient(#000,transparent)}
+ .neural-field-shade{background:linear-gradient(180deg,rgba(7,12,19,.32),transparent 25%,#070c13 57%)}
+ .neural-field-instruction{display:none}
+ .neural-field-footer{left:24px;right:24px;bottom:18px;font-size:10px}
+}
+@media(min-width:768px){.neural-field-canvas{width:56%;top:5%;bottom:10%}.neural-field-glow{background:radial-gradient(ellipse at 73% 47%,#14263e,transparent 48%)}}

@@ -97,3 +97,17 @@ html[data-cinematic-motion=off] .cinematic-journey-continuous figure.cinematic-m
 .cinematic-journey-calm .cinematic-footer .cinematic-scene-content{padding:0;opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.cinematic-journey-calm .cinematic-scene-content{transform:none!important;opacity:1!important}}
 html[data-cinematic-motion=off] .cinematic-journey-calm .cinematic-scene-content{transform:none!important;opacity:1!important}
+/* Native scroll remains the shared timeline on every public marketing route.
+   Subject-specific shots move on a vertical camera path with a restrained
+   perspective change; accessible text remains physically stable. */
+html:has(.cinematic-journey),body:has(.cinematic-journey){overflow-x:clip}
+@media(min-width:768px) and (prefers-reduced-motion:no-preference){
+ .cinematic-journey-continuous:not(.cinematic-journey-calm) .cinematic-scene-visual img{
+ transform:perspective(1400px) translate3d(var(--scene-pan),var(--scene-elevation,0px),0) rotateX(calc(var(--scene-depth,0)*1deg)) scale(var(--scene-scale));
+ }
+ .cinematic-journey-continuous:not(.cinematic-journey-calm) .cinematic-left .cinematic-scene-visual img{
+ transform:perspective(1400px) translate3d(calc(-1 * var(--scene-pan)),var(--scene-elevation,0px),0) rotateX(calc(var(--scene-depth,0)*-1deg)) scale(var(--scene-scale));
+ }
+}
+.cinematic-journey-continuous:not(.cinematic-journey-calm) .cinematic-scene-content{opacity:calc(.78 + .22 * var(--scene-reveal) - .08 * var(--scene-exit))}
+.cinematic-journey-continuous .cinematic-footer .cinematic-scene-content{opacity:1}

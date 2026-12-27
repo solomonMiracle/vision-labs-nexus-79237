@@ -147,7 +147,7 @@ export default {
         "gradient-mesh": "var(--gradient-mesh)",
       },
       fontFamily: {
-        sans: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
         display: ['Orbitron', 'Space Grotesk', 'sans-serif'],
       },
       boxShadow: {

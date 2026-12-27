@@ -2,7 +2,7 @@
 .research-inner{width:min(1120px,calc(100% - 96px));margin-inline:auto}
 .research-hero{padding:clamp(145px,16vw,220px) 0 clamp(62px,8vw,106px);background:radial-gradient(ellipse at 85% 4%,#152b4629,transparent 57%),#090f17;border-bottom:1px solid #263547}
 .research-kicker{color:#91c9ff;letter-spacing:.17em;text-transform:uppercase;font-size:.8rem;font-weight:600;margin:0 0 24px}
-.research-hero h1,.research-proposal-copy h2{font-family:Orbitron,sans-serif;font-size:clamp(2.8rem,6.4vw,5.75rem);font-weight:600;letter-spacing:-.045em;line-height:1.09}
+.research-hero h1,.research-proposal-copy h2{font-family:Orbitron,"Space Grotesk",sans-serif;font-size:clamp(2.8rem,6.4vw,5.75rem);font-weight:600;letter-spacing:-.045em;line-height:1.09}
 .research-hero h1 em,.research-proposal-copy em{color:hsl(var(--primary));font-style:normal}
 .research-hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-top:37px}
 .research-hero-bottom p,.research-proposal-copy>p:not(.research-kicker){font-size:1.125rem;line-height:1.65;color:#c2ccda;max-width:530px}
@@ -14,7 +14,7 @@
 .research-secondary:hover{background:#13263a;border-color:#7fbaff}
 .research-primary:disabled,.research-secondary:disabled{opacity:.5;cursor:not-allowed}
 .research-section-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:35px}
-.research-section-heading h2{font-family:Orbitron,sans-serif;font-size:clamp(1.8rem,3.25vw,3rem);font-weight:600;letter-spacing:-.035em}
+.research-section-heading h2{font-family:Orbitron,"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3.25vw,3rem);font-weight:600;letter-spacing:-.035em}
 .research-section-heading p{max-width:450px;color:#b9c4d3;line-height:1.6}
 .research-filters{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
 .research-filters button{color:#b7c5d5;padding:10px 15px;border:1px solid #2c3d50;font-size:.875rem;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
@@ -27,7 +27,7 @@
 .research-question-trigger svg{color:#91c9ff;transition:transform .18s}
 .research-question.is-open .research-question-trigger svg{transform:rotate(180deg)}
 .research-area{display:flex;flex-direction:column;gap:7px}
-.research-area strong{font-family:Orbitron,sans-serif;font-size:.93rem;font-weight:550;line-height:1.4}
+.research-area strong{font-family:Orbitron,"Space Grotesk",sans-serif;font-size:.93rem;font-weight:550;line-height:1.4}
 .research-area small{font-size:.78rem;color:#98afc5;line-height:1.4}
 .research-question-text{font-size:clamp(1rem,1.55vw,1.27rem);line-height:1.48;font-weight:500}
 .research-detail:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:25px 36px;padding:0 54px 28px 0;animation:research-reveal .2s ease-out}
@@ -47,7 +47,7 @@
 .research-partners a:hover strong{color:#91c9ff}
 .research-form{border:1px solid #2d4055;padding:clamp(22px,3vw,39px);background:#0a1018}
 .research-form-heading{margin-bottom:25px}
-.research-form-heading h3{font-family:Orbitron,sans-serif;font-weight:550;font-size:1.35rem;line-height:1.3;margin-bottom:8px}
+.research-form-heading h3{font-family:Orbitron,"Space Grotesk",sans-serif;font-weight:550;font-size:1.35rem;line-height:1.3;margin-bottom:8px}
 .research-form-heading p,.research-form-note{font-size:.875rem;color:#aab8c8;line-height:1.5}
 .research-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px 16px}
 .research-form-grid label{display:flex;flex-direction:column;gap:8px;font-size:.875rem;color:#dce6f1;min-width:0;position:relative}

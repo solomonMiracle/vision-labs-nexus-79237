@@ -1,3 +1,4 @@
+import { MotionRouteHero } from "@/components/ui/motion-route-hero";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
@@ -113,18 +114,7 @@ export default function Research() {
       <Navigation />
       <CinematicJourney continuous calm showRail={false}>
         <main>
-          <section className="research-hero">
-            <div className="research-inner">
-              <motion.div initial={reduced ? false : {opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.38,ease:"easeOut"}}>
-                <p className="research-kicker">Research &amp; Innovation</p>
-                <h1>Better questions.<br/><em>Better technology.</em></h1>
-                <div className="research-hero-bottom">
-                  <p>Investigating the challenges that shape intelligent, resilient systems — from the circuit to the connected world.</p>
-                  <div className="research-actions"><a className="research-primary" href="#questions">Explore research questions</a><a className="research-secondary" href="#propose">Propose a challenge</a></div>
-                </div>
-              </motion.div>
-            </div>
-          </section>
+          <MotionRouteHero eyebrow="Research & innovation" title="Better questions." accent="Better technology." description="Investigating the challenges that shape intelligent, resilient systems — from the circuit to the connected world." image="/cinematic-chip.webp" label="Electronics research · Concept visualisation" actions={[{label:"Explore research questions",href:"#questions"},{label:"Propose a challenge",href:"#propose"}]}/>
           <CinematicScene id="questions">
             <div className="research-inner research-section">
               <div className="research-section-heading"><h2>Research questions</h2><p>Our areas of inquiry and proposed investigations. Development stages are distinguished from validated results.</p></div>

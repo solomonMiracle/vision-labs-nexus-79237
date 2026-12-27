@@ -1,3 +1,4 @@
+@import "./local-fonts.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,16 +10,16 @@ All colors MUST be HSL.
 @layer base {
   :root {
     /* Dark Theme with Red, Blue, and White */
-    --background: 220 15% 8%;
+    --background: 220 22% 7%;
     --foreground: 0 0% 98%;
     
     /* Primary Colors - Electric Blue */
-    --primary: 210 100% 55%;
+    --primary: 210 100% 53%;
     --primary-foreground: 0 0% 100%;
     --primary-glow: 210 100% 65%;
     
     /* Secondary Colors - Purple */
-    --secondary: 270 80% 65%;
+    --secondary: 8 62% 63%;
     --secondary-foreground: 0 0% 100%;
     
     /* Tertiary Colors - Pure White */
@@ -26,7 +27,7 @@ All colors MUST be HSL.
     --tertiary-foreground: 220 15% 8%;
     
     /* UI Element Colors */
-    --card: 222 47% 8%;
+    --card: 222 27% 8%;
     --card-foreground: 210 20% 98%;
     
     --popover: 222 47% 8%;
@@ -35,13 +36,13 @@ All colors MUST be HSL.
     --muted: 215 20% 15%;
     --muted-foreground: 215 10% 65%;
     
-    --accent: 190 100% 50%;
+    --accent: 209 80% 69%;
     --accent-foreground: 222 47% 5%;
     
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
     
-    --border: 215 20% 20%;
+    --border: 215 15% 22%;
     --input: 215 20% 25%;
     --ring: 190 100% 50%;
     
@@ -326,3 +327,70 @@ All colors MUST be HSL.
     opacity: 1;
   }
 }
+/* Heritage type system, locally hosted. */
+.font-display{font-family:"Orbitron","Space Grotesk",sans-serif!important;letter-spacing:-.035em;}
+.logistics-chapter h2,.vm-home-hero-copy h1{font-family:"Orbitron","Space Grotesk",sans-serif!important;letter-spacing:-.04em;}
+.cinematic-journey h1,.cinematic-journey h2{font-weight:500;line-height:1.07;}
+.cinematic-journey h3{font-weight:500;letter-spacing:-.025em;}
+.cinematic-journey .marketing-scene-inner .grid>*{box-shadow:none!important;border-radius:2px;}
+.cinematic-journey .marketing-scene-inner .grid>* svg{stroke-width:1.4;}
+.cinematic-journey section:first-child {scroll-margin-top:82px;}
+html{scrollbar-color:#238aff #070a10;}
+::-webkit-scrollbar-thumb{background:#596677;}
+::-webkit-scrollbar-thumb:hover{background:#8a98a9;}
+.cinematic-page-progress{top:80px!important;background:transparent!important}
+@media(max-width:960px){.cinematic-page-progress{top:69px!important}}
+.cinematic-journey{background:#05080d!important}
+.cinematic-journey .cinematic-scene-content{--scene-shift:0px;}
+.cinematic-journey .cinematic-motion-detail{opacity:1!important;translate:0 calc(var(--detail-offset,0px)*.38)!important;}
+@media(min-width:1024px) and (min-height:650px){.cinematic-journey-continuous .cinematic-scene:not(.cinematic-footer){padding-bottom:12svh!important}}
+
+/* Heritage display typography with restrained UI labels. */
+.cinematic-journey .marketing-scene-inner h3.font-display,
+.cinematic-journey .marketing-scene-inner .grid h2.font-display,
+.cinematic-journey .service-capability-card h3,
+.cinematic-journey .grid article h3.font-display,
+.vm-professional-footer h2,.vm-professional-footer h3 {
+ font-family:"Orbitron","Space Grotesk",sans-serif!important;
+ letter-spacing:-.035em;
+}
+.cinematic-journey .marketing-scene-inner h3,
+.cinematic-journey .service-capability-card h3{font-weight:600;line-height:1.2}
+.cinematic-journey .marketing-scene-inner .grid :is(p,span).text-sm{font-size:1rem;line-height:1.55}
+.cinematic-journey .marketing-scene-inner .grid>*{border-color:#344354!important;box-shadow:none!important}
+.cinematic-journey .marketing-scene-inner .grid>*:hover{border-color:#7891a8!important}
+.cinematic-journey .marketing-scene-inner .grid>* svg{stroke-width:1.6}
+.cinematic-journey .cinematic-footer .cinematic-footer-orbit,
+.cinematic-journey .cinematic-footer .cinematic-scene-visual,
+.cinematic-journey .cinematic-footer .cinematic-scene-caption{display:none}
+.cinematic-journey .cinematic-footer .cinematic-scene-stage{overflow:visible}
+.cinematic-journey .cinematic-footer .cinematic-scene-content{transform:none!important;opacity:1!important;padding:0}
+.cinematic-journey .cinematic-footer .cinematic-scene-shade{display:none}
+@media(min-width:1024px) and (min-height:650px){
+ .cinematic-journey-continuous:not(:has(.logistics-story)) .cinematic-scene:not(.cinematic-footer){padding-bottom:0!important}
+ .cinematic-journey-continuous:not(:has(.logistics-story)) .cinematic-scene:not(.cinematic-footer)>.cinematic-scene-stage{position:relative;top:auto;min-height:0}
+}
+.cinematic-journey-continuous:not(:has(.logistics-story)) .cinematic-scene-content{opacity:1!important;transform:none!important}
+.cinematic-journey-continuous:not(:has(.logistics-story)) .cinematic-motion-detail{translate:none!important;scale:none!important}
+.cinematic-journey:not(:has(.logistics-story)) .cinematic-scene-visual{opacity:.65}
+.cinematic-journey:not(:has(.logistics-story)) .cinematic-scene-shade{background:linear-gradient(90deg,#080c12f7,#080c12e5 50%,#080c12ad),linear-gradient(0deg,#080c12,transparent 26%,transparent 75%,#080c12)}
+.cinematic-journey .vm-route-copy h1{font-family:"Orbitron","Space Grotesk",sans-serif!important;font-size:clamp(2.8rem,4.7vw,5.25rem);letter-spacing:-.04em!important;font-weight:600!important}
+.cinematic-journey .vm-route-copy h1 span{color:#aecfeb;font-weight:500}
+.cinematic-journey .vm-route-eyebrow{font-size:12px}
+.cinematic-journey .vm-route-lead{font-size:clamp(16px,1.3vw,18px)}
+.cinematic-journey .vm-route-primary,.cinematic-journey .vm-route-secondary{font-size:14px}
+@media(max-width:760px){.cinematic-journey .vm-route-copy h1{font-size:clamp(2rem,7.8vw,3.25rem)}.cinematic-journey .vm-route-copy{padding-bottom:105px}.cinematic-journey .vm-route-eyebrow{font-size:11px}.cinematic-journey .vm-route-caption{font-size:12px}.cinematic-journey .vm-route-scroll{font-size:12px}}
+
+/* Consistent text hierarchy on all public marketing routes. */
+h1,h2{font-family:"Orbitron","Space Grotesk",sans-serif}
+h3,h4,h5,h6{font-family:"Space Grotesk",sans-serif}
+.cinematic-journey :is(h2,h3).font-display{font-weight:700}
+.cinematic-journey .vm-route-copy h1{font-weight:700!important;letter-spacing:-.045em!important}
+.cinematic-journey .vm-route-copy h1 span{font-weight:700}
+.cinematic-journey:has(.logistics-story) .vm-route-copy h1{font-family:"Orbitron","Space Grotesk",sans-serif!important;font-weight:600!important}
+.cinematic-journey:has(.logistics-story) .logistics-chapter h2{font-family:"Orbitron","Space Grotesk",sans-serif!important}
+.cinematic-page-progress{top:63px!important}
+.heritage-home .opening-slide-title,.heritage-home .engineering-chapter-copy h2,.heritage-home .physical-film-story h2{font-family:Orbitron,"Space Grotesk",sans-serif!important;font-weight:700}
+.heritage-home .cinematic-journey-calm{background:#080c12!important}
+.heritage-home .home-list-row:focus-visible,.heritage-home .heritage-flagship:focus-visible{outline:2px solid #8cc6ff;outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.heritage-home .cinematic-scene-content{transform:none!important;opacity:1!important}}

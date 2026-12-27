@@ -73,3 +73,10 @@
 @media(prefers-reduced-motion:reduce){.physical-film-compact{height:auto}}
 .physical-film-compact .physical-film-scene{will-change:opacity}
 .physical-film-compact .physical-film-scene[data-film-warm] .physical-film-shot{will-change:opacity,transform}
+
+/* Original photographic chapter composition; less travel, more direct response. */
+.physical-film-compact{height:calc((1 + var(--film-count)*.61)*100svh)}
+.physical-film-compact .physical-film-chapters button{min-height:34px}
+.physical-film-compact.physical-film-static{height:auto}
+@media(max-width:767px){.physical-film-compact{height:calc((1 + var(--film-count)*.65)*100svh)}.physical-film-compact .physical-film-chapters button{min-height:34px}.physical-film-compact.physical-film-static{height:auto}}
+@media(prefers-reduced-motion:reduce){.physical-film-compact{height:auto}}

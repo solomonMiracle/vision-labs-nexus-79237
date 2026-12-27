@@ -1,3 +1,4 @@
+import { MotionRouteHero } from "@/components/ui/motion-route-hero";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
@@ -48,33 +49,7 @@ const Services = () => {
       <CinematicJourney showRail={false} continuous>
 
       {/* Hero */}
-      <section className="services-intro relative min-h-[66vh] flex items-center overflow-hidden pt-28 pb-14">
-        <div className="absolute inset-0 z-0">
-          <img src="/cinematic-factory.webp" alt="" className="w-full h-full object-cover services-intro-art" decoding="async" />
-          <div className="absolute inset-0 services-intro-shade" />
-        </div>
-
-        <div className="container mx-auto px-6 md:px-12 lg:px-20 relative z-10">
-          <div className="max-w-4xl">
-            <Badge variant="outline" className="mb-6 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
-              Capabilities
-            </Badge>
-            <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
-              Engineering expertise,
-              <br />
-              <span className="text-primary">applied with purpose.</span>
-            </h1>
-            <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-              Explore our software, consulting and applied engineering capabilities, alongside collaborative research directions. We work from the problem to the architecture, prototype and evaluation.
-            </p>
-            <div className="flex flex-wrap gap-3 mt-8">
-              <Link to="/contact" className="bg-primary text-primary-foreground px-6 py-4 text-sm font-medium hover:bg-primary/90">Discuss your project</Link>
-              <a href="#service-disciplines" className="border border-foreground/35 px-6 py-4 text-sm font-medium hover:border-primary">Explore capabilities</a>
-            </div>
-          </div>
-          <p className="services-hero-caption">Concept visualisation</p>
-        </div>
-      </section>
+      <MotionRouteHero eyebrow="Engineering capabilities" title="Engineering expertise." accent="Applied with purpose." description="Explore our software, consulting and applied engineering capabilities, alongside collaborative research directions. We work from the problem to the architecture, prototype and evaluation." image="/cinematic-factory.webp" label="Engineering concept visualisation" actions={[{label:"Discuss your project",href:"/contact"},{label:"Explore capabilities",href:"#service-disciplines"}]}/>
 
       <nav id="service-disciplines" aria-label="Service disciplines" className="service-discipline-nav container mx-auto px-6 md:px-12 lg:px-20 scroll-mt-24">
         {disciplines.map(d=><a href={`#${d.id}`} key={d.id}><span style={{background:d.accent}}/>{d.name}</a>)}

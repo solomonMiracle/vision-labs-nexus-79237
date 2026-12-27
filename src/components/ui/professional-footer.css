@@ -1,0 +1,28 @@
+.vm-professional-footer{font-family:"Space Grotesk",Arial,sans-serif;position:relative;width:100%;background:#0a1119!important;color:#f3f6fa;border:0!important}
+.vm-footer-container{width:min(1260px,100% - 2 * clamp(24px,6vw,96px));margin:auto}
+.vm-footer-invitation{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:62px 0 46px;border-bottom:1px solid #30404e}
+.vm-footer-invitation h2{font-family:"Space Grotesk",Arial,sans-serif!important;font-size:clamp(2rem,3.3vw,3.2rem);font-weight:600;line-height:1.12;letter-spacing:-.045em;margin:0}
+.vm-footer-invitation p{color:#b9c5d1;font-size:16px;line-height:1.6;margin:13px 0 0}
+.vm-footer-cta{display:inline-flex;min-height:46px;align-items:center;white-space:nowrap;padding:13px 21px;border:1px solid #e6edf4;border-radius:4px;background:#f2f5f8;color:#0a1119;font-size:14px;font-weight:600;transition:background-color .18s}
+.vm-footer-cta:hover{background:#a8cdee;border-color:#a8cdee}
+.vm-footer-directory{display:grid;grid-template-columns:1.45fr repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);padding:44px 0 40px;border-bottom:1px solid #30404e}
+.vm-footer-about img{width:198px;max-width:100%;height:auto;display:block;margin-bottom:20px}
+.vm-footer-about p{color:#b9c5d1;font-size:14px;line-height:1.6;max-width:280px}
+.vm-footer-links h3,.vm-footer-legal h3{font-family:"Space Grotesk",Arial,sans-serif!important;font-size:14px;font-weight:600;letter-spacing:0;line-height:1.4;margin:0 0 12px;color:#f0f5f9}
+.vm-footer-links ul{display:flex;flex-direction:column;gap:9px;margin:0;padding:0;list-style:none}
+.vm-footer-links li :is(a,button){font-size:14px;color:#b9c5d1;line-height:1.5;display:inline-block;text-align:left}
+.vm-footer-links li :is(a,button):hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.vm-footer-legal{display:grid;grid-template-columns:1.45fr 1fr .98fr;gap:24px;align-items:start;padding:26px 0 32px}
+.vm-footer-legal h3{font-size:12px;margin-bottom:7px}
+.vm-footer-legal p{font-size:12px;color:#aab8c5;line-height:1.5;margin:0 0 4px}
+.vm-footer-copyright{text-align:right}
+.vm-professional-footer :is(a,button):focus-visible{outline:2px solid #a6d1ff;outline-offset:4px}
+@media(max-width:850px){.vm-footer-directory{grid-template-columns:repeat(3,minmax(0,1fr))}.vm-footer-about{grid-column:1/4}.vm-footer-legal{grid-template-columns:1.25fr 1fr}.vm-footer-copyright{grid-column:1/3;text-align:left}}
+@media(max-width:550px){.vm-footer-invitation{align-items:flex-start;flex-direction:column;padding:44px 0 32px;gap:19px}.vm-footer-directory{grid-template-columns:1fr 1fr;gap:28px 14px;padding:32px 0}.vm-footer-about{grid-column:1/3}.vm-footer-legal{grid-template-columns:1fr;gap:20px}.vm-footer-copyright{grid-column:auto}.vm-footer-invitation p{font-size:15px}}
+.vm-footer-invitation h2,.vm-footer-links h3,.vm-footer-legal h3{font-family:Orbitron,"Space Grotesk",sans-serif!important;font-weight:700}
+.vm-footer-invitation h2{letter-spacing:-.04em}
+.vm-professional-footer{font-family:"Space Grotesk",sans-serif}
+.vm-footer-invitation h2{font-family:Orbitron,sans-serif!important;font-size:clamp(1.7rem,3.1vw,2.75rem)}
+.vm-footer-links h3,.vm-footer-legal h3{font-family:"Space Grotesk",sans-serif!important}
+.vm-footer-cta{border:0;background:#1688f4;border-radius:0;color:#fff}
+.vm-footer-cta:hover{background:#3299ff;color:#fff}

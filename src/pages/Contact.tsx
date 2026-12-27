@@ -1,3 +1,4 @@
+import { MotionRouteHero } from "@/components/ui/motion-route-hero";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { useState } from "react";
@@ -66,44 +67,7 @@ const Contact = () => {
       <CinematicJourney showRail={false} continuous>
 
         {/* HERO — oversized editorial */}
-        <section className="relative overflow-hidden border-b border-border/40">
-          <div className="absolute inset-0 z-0">
-            <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-20">
-              <source src="/about-bg-video.mp4" type="video/mp4" />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-b from-background/85 via-background/90 to-background" />
-          </div>
-
-          <div className="container mx-auto px-6 lg:px-10 pt-32 pb-16 lg:pt-44 lg:pb-24 relative z-10">
-            <div className="max-w-6xl mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7 }}
-              >
-                <div className="flex items-center gap-4 mb-8">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-                    Contact
-                  </span>
-                  <span className="h-px w-16 bg-border" />
-                  <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-primary">
-                    Direct to leadership
-                  </span>
-                </div>
-
-                <h1 className="font-display text-5xl sm:text-6xl lg:text-8xl xl:text-9xl font-semibold leading-[0.95] tracking-tight">
-                  Bring us a
-                  <br />
-                  <span className="text-primary italic font-light">hard problem.</span>
-                </h1>
-
-                <p className="mt-10 text-base lg:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                  We work with research organisations, industry and public bodies on R&D, consortium bids and technology pilots. Tell us what you are trying to solve and we will reply within two working days.
-                </p>
-              </motion.div>
-            </div>
-          </div>
-        </section>
+        <MotionRouteHero eyebrow="Contact · Direct to leadership" title="Bring us a" accent="hard problem." description="We work with research organisations, industry and public bodies on R&D, consortium bids and technology pilots. Tell us what you are trying to solve." image="/cinematic-software.webp" label="Technology concept visualisation" actions={[{label:"Explore contact options",href:"#page-scene-1"}]}/>
 
         {/* DIRECTORY STRIP */}
         <CinematicScene id="page-scene-1" image="/cinematic-chip.webp" side="right"><div className="marketing-scene-inner"><section className="border-b border-border/40 bg-muted/10">

@@ -35,3 +35,27 @@
 .home-research-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #466d93;padding:11px 15px;color:#91c9ff;font-size:.9rem;font-weight:500;text-align:center;transition:background .15s,border-color .15s}
 .home-research-button:hover{background:#142b40;border-color:#82bfff}
 @media(max-width:1000px){.home-research-invitation{align-items:flex-start;flex-direction:column}.home-research-links{justify-content:flex-start}}
+
+/* Heritage refinement: one dark, uncluttered visual language, with an editorial product focus. */
+.heritage-home .cinematic-journey-calm .cinematic-scene-content{padding:clamp(64px,7vw,105px) 0;opacity:calc(.94 + .06 * var(--scene-reveal))!important;transform:translate3d(0,var(--scene-shift),0)!important}
+.heritage-home .cinematic-journey-calm .cinematic-footer .cinematic-scene-content{padding:0;transform:none!important;opacity:1!important}
+.heritage-home #research .cinematic-scene-content{padding:clamp(36px,5vw,66px) 0}
+.heritage-home .home-research-invitation{margin:0;padding:0;border:none}
+.heritage-home .home-kicker{font-size:.79rem;letter-spacing:.12em}
+.heritage-home .home-heading span{color:#e8eff7}
+.heritage-home .home-intro{margin-bottom:clamp(32px,5vw,62px)}
+.heritage-home .home-list-row h3{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.3rem}
+.heritage-home .home-list-row{padding:23px 0}
+.heritage-home .home-list-row:hover{background:#13233155}
+.heritage-flagship{display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;border-block:1px solid #304052;gap:clamp(24px,4vw,60px);padding:26px 0;margin-bottom:0}
+.heritage-flagship h3{font-family:Orbitron,sans-serif;font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.12}
+.heritage-flagship .home-text-link{margin-top:22px}
+.heritage-flagship .home-kicker{color:#8dcaff;line-height:1.4}
+.heritage-flagship-visual{position:relative;overflow:hidden;aspect-ratio:16/8.5}
+.heritage-flagship-visual img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease;display:block}
+.heritage-flagship-visual span{position:absolute;bottom:10px;right:12px;color:#d5e3f3;font-size:11px;background:#070c15b0;padding:4px 8px}
+.heritage-flagship:hover img{transform:scale(1.035)}
+.heritage-flagship + .home-list{border-top:0}
+.heritage-home #projects-evidence .home-evidence h3{font-family:"Space Grotesk",sans-serif;font-weight:600}
+@media(max-width:767px){.heritage-flagship{grid-template-columns:1fr;gap:24px}.heritage-flagship-visual{grid-row:1}.heritage-home .home-list-row h3{font-size:1.1rem}}
+@media(prefers-reduced-motion:reduce){.heritage-flagship img{transition:none}.heritage-flagship:hover img{transform:none}.heritage-home .cinematic-scene-content{transform:none!important;opacity:1!important}}

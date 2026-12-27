@@ -18,6 +18,7 @@ const smooth=(a:number,b:number,x:number)=>{const n=clamp((x-a)/(b-a));return n*
 type State={active:number;phase:"introduction"|"inspection"|"operation";reduced:boolean};
 export function PhysicalTechnologyFilm({id="technology",kinds=technologyFilms,compact=false}:{id?:string;kinds?:FilmKind[];compact?:boolean}){
  const section=useRef<HTMLElement>(null),stage=useRef<HTMLDivElement>(null);
+ const stillSelection=useRef(0);
  const [view,setView]=useState<State>({active:0,phase:"introduction",reduced:false});
  useEffect(()=>{
   const root=section.current,screen=stage.current;if(!root||!screen)return;
@@ -33,7 +34,7 @@ export function PhysicalTechnologyFilm({id="technology",kinds=technologyFilms,co
    if(!visible&&!still)return;
    const top=parseFloat(getComputedStyle(screen).top)||0,travel=Math.max(1,root.offsetHeight-screen.offsetHeight);
    const p=still?0:clamp((top-rect.top)/travel),n=p*kinds.length;
-   let a=Math.min(kinds.length-1,Math.floor(n)),local=p===1?1:n-a;
+   let a=still?stillSelection.current:Math.min(kinds.length-1,Math.floor(n)),local=still?0:p===1?1:n-a;
    // The final part of a chapter dissolves into the next photographed system.
    const cross=a<kinds.length-1?smooth(compact?.82:.88,1,local):0;
    const display=cross>.5?a+1:a;
@@ -57,7 +58,7 @@ export function PhysicalTechnologyFilm({id="technology",kinds=technologyFilms,co
     const separate=smooth(.08,.27,t);
     const join=smooth(compact?.36:.44,compact?.53:.62,t);
     const context=smooth(compact?.59:.68,compact?.78:.87,t);
-    const weights=[separate>=1?0:1,join>=1?0:separate,context>=1?0:join,context];
+    const weights=[1,separate,join,context];
     const frames=s.querySelectorAll<HTMLElement>(".physical-film-shot");
     frames.forEach((frame,j)=>{
       const scale=j===0?1.07+t*.055:j===1?1.04+Math.max(0,t-.24)*.17:j===2?1.08-(t-.5)*.045:1.12-(t-.7)*.18;
@@ -76,7 +77,7 @@ export function PhysicalTechnologyFilm({id="technology",kinds=technologyFilms,co
  },[kinds,compact]);
  function jump(index:number){
   const root=section.current,screen=stage.current;if(!root||!screen)return;
-  if(view.reduced){setView({active:index,phase:"introduction",reduced:true});return;}
+  if(view.reduced){stillSelection.current=index;setView({active:index,phase:"introduction",reduced:true});return;}
   const top=parseFloat(getComputedStyle(screen).top)||0;
   window.scrollTo({top:window.scrollY+root.getBoundingClientRect().top-top+(root.offsetHeight-screen.offsetHeight)*(index+.02)/kinds.length,behavior:"instant"});
  }
