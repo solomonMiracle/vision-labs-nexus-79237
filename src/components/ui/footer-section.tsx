@@ -4,7 +4,7 @@ import "./professional-footer.css";
 
 const footerSections = [
   {label:"Technology",links:[
-    ["All platforms","/platforms"],["Digital Twin","/platforms/digital-twin"],
+    ["All platforms","/platforms"],["VizionMinds Engineering","/platforms/digital-twin"],
     ["Analytical Intelligence","/platforms/analytical-intelligence"],["Space Intelligence","/platforms/space-intelligence"],["Engineering capabilities","/services"]
   ]},
   {label:"Group",links:[

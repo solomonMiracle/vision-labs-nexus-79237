@@ -5,7 +5,7 @@ import "./navigation-motion.css";
 
 const groups = [
   { name: "Platforms", items: [
-    ["All platforms", "/platforms"],["Digital Twin", "/platforms/digital-twin"],
+    ["All platforms", "/platforms"],["VizionMinds Engineering", "/platforms/digital-twin"],
     ["Analytical Intelligence", "/platforms/analytical-intelligence"],["Space Intelligence", "/platforms/space-intelligence"],
   ] },
   { name: "Services", href: "/services" },
