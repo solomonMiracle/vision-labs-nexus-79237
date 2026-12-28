@@ -6,7 +6,7 @@ import { Footer } from "@/components/ui/footer-section";
 import { Link } from "react-router-dom";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { PhotographicHero, type HeroTone } from "@/components/ui/photographic-hero";
-import { ENGINEERING_NAME, ENGINEERING_SANDBOX, ENGINEERING_FILES_ROUTE } from "@/lib/engineering-beta";
+import { ENGINEERING_NAME, ENGINEERING_PREVIEW_ROUTE } from "@/lib/engineering-beta";
 import "./home-design2.css";
 
 const Index = () => {
@@ -44,12 +44,11 @@ const Index = () => {
                 </div>
                 <div className="vm-home-shell vm-home-flagship-content">
                   <div className="vm-home-flagship-copy">
-                    <p className="vm-home-eyebrow">Engineering Sandbox · Free public beta</p>
+                    <p className="vm-home-eyebrow">Engineering R&amp;D · In development</p>
                     <h2>{ENGINEERING_NAME}.</h2>
-                    <p>Explore digital twins, inspect robotic arms and try electronics design and fabrication review in one browser-based workspace.</p>
+                    <p>Our first engineering pilot connects a real room sensor to a digital twin. The workspace is in private development.</p>
                     <div className="vm-home-beta-actions">
-                      <a className="vm-home-button vm-home-button-light" href={ENGINEERING_SANDBOX}>Open the Sandbox <ArrowRight size={18}/></a>
-                      <Link className="vm-home-beta-link" to={ENGINEERING_FILES_ROUTE}>Engineering files and quickstart</Link>
+                      <Link className="vm-home-button vm-home-button-light" to={ENGINEERING_PREVIEW_ROUTE}>Explore the research <ArrowRight size={18}/></Link>
                     </div>
                   </div>
                 </div>

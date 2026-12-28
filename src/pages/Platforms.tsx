@@ -31,10 +31,10 @@ const platforms = [
     name: "VizionMinds Engineering",
     slug: "/platforms/digital-twin",
     icon: Boxes,
-    tagline: "Engineering Sandbox and digital twins",
+    tagline: "Sensor-connected digital twins",
     description:
-      "A browser-based prototype for digital twins, robotics, electronics design, and fabrication review. Try it free, with no account required.",
-    status: "Prototype Beta",
+      "Research into how physical sensors keep a digital twin up to date. The pilot is in private development.",
+    status: "In Development",
   },
 ];
 

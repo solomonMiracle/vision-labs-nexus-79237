@@ -1,16 +1,4 @@
 VIZIONMINDS ENGINEERING
-Free public beta • No sign-in required
-December 2026
 
-1. Open https://vizionminds-engineering-lab.promisingfinch64.chatgpt.site/ in your browser.
-2. Try one activity:
-   - Digital Twin Studio: walk through a lab or run the practice sensor feed.
-   - Mechanical Design: rotate and compare the I1 and P1 arm concepts.
-   - Electronics Studio: generate and inspect a supported board draft.
-   - Fabrication Studio: inspect the example files or prepare a quote draft.
-3. Share your feedback using the company contact page. Include your device, browser,
-   steps to reproduce the problem, and what you expected to happen.
-
-This is a prototype test environment, not a production control or ordering system.
-Do not upload confidential material, real customer data or credentials when testing.
-Some 3D experiences require a graphics-enabled browser.
+The public Engineering Sandbox is paused while the room-sensor pilot is developed privately.
+Learn more at https://www.viziontechnology.com/platforms/digital-twin

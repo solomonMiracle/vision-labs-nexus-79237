@@ -7,7 +7,6 @@ import { Footer } from "@/components/ui/footer-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { ENGINEERING_NAME, ENGINEERING_SANDBOX, ENGINEERING_QUICKSTART } from "@/lib/engineering-beta";
 import { Boxes, Cpu, Activity, Layers, GitBranch, Gauge, ArrowRight } from "lucide-react";
 
 const capabilities = [
@@ -23,10 +22,10 @@ const Page = () => (
   <>
     <Helmet>
       <title>VizionMinds Engineering | Sandbox and Digital Twins</title>
-      <meta name="description" content="Explore the VizionMinds Engineering Sandbox, its digital twin research and free public prototype testing." />
+      <meta name="description" content="Explore VizionMinds Engineering research into sensor-connected digital twins." />
       <link rel="canonical" href="https://www.viziontechnology.com/platforms/digital-twin" />
       <meta property="og:title" content="VizionMinds Engineering | Sandbox and Digital Twins" />
-      <meta property="og:description" content="Explore the VizionMinds Engineering Sandbox, its digital twin research and free public prototype testing." />
+      <meta property="og:description" content="Explore VizionMinds Engineering research into sensor-connected digital twins." />
       <meta property="og:url" content="https://www.viziontechnology.com/platforms/digital-twin" />
             <meta property="og:type" content="website" />
         <meta property="og:site_name" content="VizionMinds Technology Group" />
@@ -49,34 +48,17 @@ const Page = () => (
         </Link>
         <div className="max-w-4xl mt-8">
           <Badge variant="outline" className="mb-6 border-primary/40 text-[11px] tracking-[0.4em] uppercase">
-            Public beta · Free · No sign-in
+            Research prototype · Private development
           </Badge>
           <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
             VizionMinds <span className="text-primary">Engineering</span>.
           </h1>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
-            A browser-based Sandbox for digital twins, robotics, electronics design and fabrication review. The wider research programme explores how sensor-fed models can represent materials, assets and environments.
+            We are developing a digital twin that shows how a real room changes through temperature and humidity readings. The public workspace is paused while we validate that first sensor connection.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild><a href={ENGINEERING_SANDBOX}>Open the Sandbox</a></Button>
-          </div>
         </div>
       </div>
     </LogisticsStory>
-
-    <CinematicScene id="engineering-files" image="/cinematic-twin.webp" side="left">
-      <div className="marketing-scene-inner">
-        <section className="container mx-auto max-w-6xl px-6 py-16 md:px-12 md:py-24" aria-labelledby="engineering-files-title">
-          <Badge variant="outline" className="mb-4 border-primary/40 uppercase tracking-widest">Tester resources</Badge>
-          <h2 id="engineering-files-title" className="font-display text-3xl md:text-5xl font-bold">Engineering files</h2>
-          <p className="mt-4 max-w-2xl text-foreground/75">Download the quickstart for {ENGINEERING_NAME}. Open the public beta without creating an account. This release is for testing, not live equipment control or manufacturing orders.</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Button asChild><a href={ENGINEERING_QUICKSTART} download>Download tester quickstart</a></Button>
-            <Button asChild variant="outline"><a href={ENGINEERING_SANDBOX}>Open the Sandbox</a></Button>
-          </div>
-        </section>
-      </div>
-    </CinematicScene>
 
     <CinematicScene id="page-scene-1" image="/cinematic-software.webp" side="right"><div className="marketing-scene-inner"><section id="evidence" className="py-20 md:py-28 scroll-mt-16"><EvidenceStory detail /></section></div></CinematicScene>
     <CinematicScene id="page-scene-2" image="/cinematic-engineering.webp" side="left"><div className="marketing-scene-inner"><section className="py-20 md:py-28">
