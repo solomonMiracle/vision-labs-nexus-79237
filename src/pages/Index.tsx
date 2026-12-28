@@ -6,6 +6,7 @@ import { Footer } from "@/components/ui/footer-section";
 import { Link } from "react-router-dom";
 import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { PhotographicHero, type HeroTone } from "@/components/ui/photographic-hero";
+import { ENGINEERING_NAME, ENGINEERING_SANDBOX, ENGINEERING_REQUEST_ROUTE, ENGINEERING_FILES_ROUTE } from "@/lib/engineering-beta";
 import "./home-design2.css";
 
 const Index = () => {
@@ -14,7 +15,7 @@ const Index = () => {
     <>
       <Helmet>
         <title>VizionMinds · Engineering Intelligence</title>
-        <meta name="description" content="Research-led engineering for intelligent, resilient systems. Explore VizionMinds' digital twin research, engineering capabilities and innovation collaborations." />
+        <meta name="description" content="Research-led engineering for intelligent, resilient systems. Explore VizionMinds Engineering, our browser-based engineering Sandbox, research and innovation collaborations." />
         <link rel="canonical" href="https://www.viziontechnology.com/" />
         <meta property="og:title" content="VizionMinds · Engineering Intelligence" />
         <meta property="og:description" content="Research-led engineering for intelligent, resilient systems." />
@@ -33,10 +34,14 @@ const Index = () => {
                 </div>
                 <div className="vm-home-shell vm-home-flagship-content">
                   <div className="vm-home-flagship-copy">
-                    <p className="vm-home-eyebrow">Flagship research platform · In development</p>
-                    <h2>Digital Twin.</h2>
-                    <p>Connecting the physical and digital worlds through sensor-fed models, simulation and operational intelligence.</p>
-                    <Link className="vm-home-button vm-home-button-light" to="/platforms/digital-twin">Explore Digital Twin <ArrowRight size={18}/></Link>
+                    <p className="vm-home-eyebrow">Engineering Sandbox · Free testing by invitation</p>
+                    <h2>{ENGINEERING_NAME}.</h2>
+                    <p>Explore digital twins, inspect robotic arms and try electronics design and fabrication review in one browser-based workspace.</p>
+                    <div className="vm-home-beta-actions">
+                      <Link className="vm-home-button vm-home-button-light" to={ENGINEERING_REQUEST_ROUTE}>Request free access <ArrowRight size={18}/></Link>
+                      <a className="vm-home-beta-link" href={ENGINEERING_SANDBOX}>Already invited? Open the Sandbox</a>
+                      <Link className="vm-home-beta-link" to={ENGINEERING_FILES_ROUTE}>Engineering files and quickstart</Link>
+                    </div>
                   </div>
                 </div>
                 <span className="vm-home-concept">Concept visualisation</span>

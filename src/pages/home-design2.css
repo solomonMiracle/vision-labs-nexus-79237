@@ -88,3 +88,9 @@ html[data-cinematic-motion=off] .vm-home-flagship-art img{transform:none;transit
 .design2-home .vm-motion-nav:not(.vm-nav-photo-light):not(.vm-nav-photo-dark) .vm-nav-links{color:#eef3f8}
 .design2-home .vm-motion-nav:not(.vm-nav-photo-light):not(.vm-nav-photo-dark) .vm-nav-contact{color:#fff}
 .design2-home .vm-professional-footer h3{color:#f0f5f9}
+
+/* Invite-only Sandbox CTAs follow the existing flagship display and mobile rhythm. */
+.vm-home-beta-actions{display:flex;align-items:flex-start;flex-direction:column;gap:.64rem}
+.vm-home-beta-link{color:#e7f5ff;font-weight:650;text-decoration:underline;text-underline-offset:.19em}
+.vm-home-beta-link:hover{color:#fff}
+.vm-home-beta-link:focus-visible{outline:2px solid #d2efff;outline-offset:5px}

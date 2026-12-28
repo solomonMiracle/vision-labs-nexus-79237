@@ -28,13 +28,13 @@ const platforms = [
     status: "In Development",
   },
   {
-    name: "Digital Twin Platform",
+    name: "VizionMinds Engineering",
     slug: "/platforms/digital-twin",
     icon: Boxes,
-    tagline: "Simulated systems and operational mirrors",
+    tagline: "Engineering Sandbox and digital twins",
     description:
-      "Researching digital twin architectures that mirror physical and operational systems for monitoring, simulation, and decision support across critical sectors.",
-    status: "In Development",
+      "A browser-based prototype for digital twins, robotics, electronics design, and fabrication review. Free testing is available by invitation.",
+    status: "Prototype Beta",
   },
 ];
 

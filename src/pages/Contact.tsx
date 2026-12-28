@@ -12,17 +12,19 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { ArrowUpRight } from "lucide-react";
+import { ENGINEERING_REQUEST_SUBJECT } from "@/lib/engineering-beta";
 
 const configured = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY &&
   !String(import.meta.env.VITE_SUPABASE_URL).includes("preview.invalid") &&
   String(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) !== "preview-only");
 
 const Contact = () => {
+  const enquiry = new URLSearchParams(window.location.search);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     company: "",
-    subject: new URLSearchParams(window.location.search).has("workshop") ? "Digital twin workshop pilot" : "",
+    subject: enquiry.has("engineering-beta") ? ENGINEERING_REQUEST_SUBJECT : enquiry.has("workshop") ? "Digital twin workshop pilot" : "",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -179,7 +181,7 @@ const Contact = () => {
                           <SelectValue placeholder="Select an enquiry type" />
                         </SelectTrigger>
                         <SelectContent>
-                          {["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Digital twin workshop pilot", "Robotic engineering", "Consortium or grant partnership", "Other"].map((option) => (
+                          {["Agentic and multi-agent AI", "RF, radar and sensing", "Computer vision", "Wearable technology", "6G, Open RAN and private 5G", "Digital twins and IoT", "Digital twin workshop pilot", ENGINEERING_REQUEST_SUBJECT, "Robotic engineering", "Consortium or grant partnership", "Other"].map((option) => (
                             <SelectItem key={option} value={option}>{option}</SelectItem>
                           ))}
                         </SelectContent>
