@@ -41,7 +41,7 @@ const Page = () => (
             In Development · R&D
           </Badge>
           <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
-            Digital
+            Digital{" "}
             <br />
             <span className="text-primary">Twin</span> Platform.
           </h1>

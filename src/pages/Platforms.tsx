@@ -93,10 +93,7 @@ const Platforms = () => {
                 return (
                   <motion.div
                     key={p.slug}
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    initial={false}
                   >
                     {isExternal ? (
                       <a href={p.slug} target="_blank" rel="noopener noreferrer">{inner}</a>

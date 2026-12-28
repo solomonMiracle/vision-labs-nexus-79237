@@ -19,21 +19,20 @@ export function EditorialHero({title,description,image,caption,actions,position=
   return <section id="intro" ref={root} className={"vm-ed-hero"+(photo?" vm-ed-photo-hero":"")}>
     <motion.img className="vm-ed-hero-art" src={image} alt="" decoding="async" fetchPriority="high" style={{objectPosition:position,y:reduced?0:y,scale:reduced?1:scale}}/>
     <div className="vm-ed-hero-shade" aria-hidden="true"/>
-    <motion.div className="vm-ed-shell vm-ed-hero-inner" initial={reduced?false:{opacity:.25,y:12}} animate={{opacity:1,y:0}} transition={{duration:.33,ease:"easeOut"}}>
+    <div className="vm-ed-shell vm-ed-hero-inner">
       <div className="vm-ed-hero-copy">
         <span className="vm-ed-redline" aria-hidden="true"/>
         <h1>{title}</h1>
         <p>{description}</p>
         <div className="vm-ed-actions">{actions.map((a,i)=><EditorialAction key={a.href} {...a} secondary={i>0}/>)}</div>
       </div>
-    </motion.div>
+    </div>
     <div className="vm-ed-art-caption">{caption}</div>
   </section>;
 }
 export function EditorialBand({id,dark=false,className="",children}:{id?:string;dark?:boolean;className?:string;children:ReactNode}) {
-  const reduced=useReducedMotion();
   return <section id={id} className={"vm-ed-band "+(dark?"vm-ed-dark ":"vm-ed-light ")+className}>
-    <motion.div className="vm-ed-shell" initial={reduced?false:{opacity:.86,y:10}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.06}} transition={{duration:.25,ease:"easeOut"}}>{children}</motion.div>
+    <div className="vm-ed-shell">{children}</div>
   </section>;
 }
 export function EditorialHeading({title,description}:{title:string;description?:string}) {

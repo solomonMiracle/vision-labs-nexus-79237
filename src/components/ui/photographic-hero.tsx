@@ -110,8 +110,7 @@ export function PhotographicHero({ onToneChange }: { onToneChange: (tone: HeroTo
         </div>
 
         <div className="vm-photo-content">
-          <AnimatePresence initial={false} mode="wait">
-            <motion.div key={scene.id} className="vm-photo-copy" initial={reduced?false:{opacity:0,y:12}} animate={{opacity:1,y:0}} exit={{opacity:0,y:reduced?0:-6}} transition={{duration:reduced?0:.28}} onFocusCapture={()=>setCopyFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setCopyFocused(false)}}>
+            <div className="vm-photo-copy" onFocusCapture={()=>setCopyFocused(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node|null))setCopyFocused(false)}}>
               <h1>{scene.title}</h1>
               {(active===0 || scene.id==="software") && <span className="vm-photo-redline" aria-hidden="true"/>}
               <p>{scene.description}</p>
@@ -119,8 +118,7 @@ export function PhotographicHero({ onToneChange }: { onToneChange: (tone: HeroTo
                 <Link className="vm-photo-primary" to={scene.href}>{scene.action}<ArrowRight size={18}/></Link>
                 <Link className="vm-photo-secondary" to={scene.secondaryHref}>{scene.secondary}</Link>
               </div>
-            </motion.div>
-          </AnimatePresence>
+            </div>
         </div>
         <p className="vm-photo-concept">Concept visualisation</p>
       </div>

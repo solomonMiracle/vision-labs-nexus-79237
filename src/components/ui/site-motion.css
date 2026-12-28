@@ -1,0 +1,95 @@
+/* Readability first: native scrolling with no independent text translation.
+   Artwork moves; headlines, descriptions and interactive controls stay anchored. */
+.cinematic-journey .cinematic-scene-content,
+.cinematic-journey .cinematic-motion-detail,
+.cinematic-journey .cinematic-route-intro h1 {
+  transform: none !important;
+  translate: none !important;
+  opacity: 1 !important;
+}
+.cinematic-journey .cinematic-scene:not(.cinematic-footer) { padding-bottom: 0 !important; }
+.cinematic-journey .cinematic-scene:not(.cinematic-footer) > .cinematic-scene-stage {
+  position: relative !important; top: auto !important; min-height: 0;
+}
+.cinematic-journey.cinematic-journey-continuous .cinematic-scene-stage::after { opacity: .35; }
+.cinematic-journey .cinematic-scene-visual { opacity: 1; }
+.cinematic-journey .cinematic-scene-content > * { min-width: 0; }
+
+/* Do not fade a headline out before its replacement has arrived. */
+.vm-photo-copy { overflow-wrap: break-word; }
+.vm-photo-stage.vm-photo-light .vm-photo-shot:not(.vm-photo-shot-robotics,.vm-photo-shot-software),
+.vm-photo-stage:not(.vm-photo-light) :is(.vm-photo-shot-robotics,.vm-photo-shot-software) { visibility: hidden; }
+.vm-ed-hero-copy, .vm-ed-heading > *, .vm-ed-split > *, .vm-ed-three > *,
+.vm-ed-cta > *, .vm-service-directory > *, .vm-home-evidence-grid > *,
+.vm-home-validation > *, .vm-impact-network > *, .vm-impact-uel > * {
+  min-width: 0;
+}
+.vm-editorial-page :is(h1,h2,h3,h4,p,figcaption),
+.design2-home :is(h1,h2,h3,h4,p,figcaption),
+.cinematic-journey :is(h1,h2,h3,h4,p,figcaption) { overflow-wrap: break-word; }
+.vm-ed-heading { align-items: flex-start; }
+.vm-ed-heading > :first-child { flex: 1 1 58%; }
+.vm-ed-heading > p { flex: 0 1 38%; align-self: end; }
+.vm-ed-heading h2, .vm-ed-cta h2 { text-wrap: balance; }
+.vm-editorial-page .vm-ed-hero-copy { max-width: min(690px, 57%); }
+.vm-route-copy { min-width: 0; }
+.vm-route-copy h1 { text-wrap: balance; }
+.vm-route-copy h1 span { text-wrap: balance; }
+.vm-ed-art-caption, .vm-route-caption { max-width: calc(100% - 48px); text-wrap: pretty; }
+.vm-editorial-page .vm-service-tabs nav { flex-wrap: wrap; overflow-x: visible; white-space: normal; row-gap: 0; }
+.vm-editorial-page .vm-service-tabs nav a { display: flex; align-items: center; min-width: 0; padding: 9px 0; }
+.vm-editorial-page .vm-service-tabs nav a:focus-visible { outline-offset: 3px; }
+@media(max-width: 1000px) {
+  .vm-editorial-page .vm-service-tabs nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 20px; }
+  .vm-editorial-page .vm-service-tabs nav a { border-bottom: 1px solid #d1dce4; font-size: 14px; line-height: 1.35; }
+}
+@media(min-width:768px) and (max-width:1000px) {
+  .vm-editorial-page .vm-ed-hero-copy { max-width: 64%; }
+  .vm-editorial-page .vm-ed-hero-shade { background: linear-gradient(90deg,#061423f5 0%,#071727d9 36%,#07172791 57%,transparent 100%); }
+}
+@media(max-width: 767px) {
+  .vm-editorial-page .vm-ed-hero-copy { max-width: 100%; }
+  .vm-ed-heading > p { max-width: none; }
+  .vm-ed-hero h1 { max-width: 100%; font-size: clamp(2rem, 8.1vw, 3.3rem); }
+  .vm-ed-hero p { line-height: 1.55; }
+  .vm-ed-actions > a { flex: 0 1 auto; max-width: 100%; text-wrap: balance; }
+  .vm-ed-art-caption { font-size: 12px; line-height: 1.25; }
+  .vm-photo-chapters { grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 4px 9px !important; }
+  .vm-photo-chapter-label { font-size: 12px !important; line-height: 1.2 !important; overflow-wrap: normal !important; }
+  .vm-photo-hero .vm-photo-stage { height: max(640px, calc(100svh - 140px)); min-height: 640px; }
+  .vm-photo-hero .vm-photo-content { padding: 0 25px 38px; }
+  .vm-photo-hero .vm-photo-concept { top: 74px; bottom: auto; padding: 3px 6px; border-radius: 2px; background: #091827a6; color: #fff; }
+}
+@media(max-width: 420px) {
+  .vm-editorial-page .vm-service-tabs nav { gap: 0 14px; }
+  .vm-editorial-page .vm-service-tabs nav a { font-size: 13px; padding-block: 11px; }
+  .vm-editorial-page .vm-ed-hero-inner { padding-block: 190px 64px; }
+  .vm-ed-hero-copy h1 { line-height: 1.12; letter-spacing: -.04em; }
+  .vm-editorial-page .vm-ed-actions { align-items: stretch; gap: 10px; }
+  .vm-editorial-page .vm-ed-actions > a { flex: 1 1 100%; min-height: 46px; }
+}
+
+/* A slow, one-shot camera move on previously static route heroes.
+   Separate CSS scale from the existing scroll-linked Framer transform. */
+@media(prefers-reduced-motion:no-preference) {
+  .vm-ed-hero-art, .vm-route-art img {
+    animation: vm-hero-camera 7s cubic-bezier(.22,.65,.36,1) both;
+    transform-origin: 74% 47%;
+  }
+  .vm-ed-hero-copy > .vm-ed-redline { animation: vm-accent-reveal .65s ease-out both; transform-origin: left center; }
+  img.vm-motion-entered { animation: vm-art-reveal 1.15s cubic-bezier(.18,.66,.34,1) both; transform-origin: center; }
+  :is(.vm-ed-redline,.vm-home-redline,.vm-route-eyebrow i).vm-motion-entered {
+    animation: vm-accent-reveal .7s ease-out both; transform-origin: left center;
+  }
+  :is(.vm-ed-three > div,.vm-home-impact-links > a,.vm-service-directory > div,.vm-publication-list article,.research-proposal-copy).vm-motion-entered {
+    animation: vm-section-accent 1s ease-out both;
+  }
+}
+@keyframes vm-hero-camera { from { scale: 1.01; } to { scale: 1.09; } }
+@keyframes vm-art-reveal { from { scale: 1.075; } to { scale: 1; } }
+@keyframes vm-accent-reveal { from { scale: .08 1; } to { scale: 1 1; } }
+@keyframes vm-section-accent { from { box-shadow: inset 0 2px #1688e899; } to { box-shadow: inset 0 2px transparent; } }
+@media(prefers-reduced-motion:reduce) {
+  .vm-motion-entered, .vm-ed-hero-art, .vm-route-art img { animation: none !important; }
+}
+html[data-cinematic-motion=off] :is(.vm-motion-entered,.vm-ed-hero-art,.vm-route-art img) { animation: none !important; }

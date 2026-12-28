@@ -2,12 +2,13 @@ import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
 import { VoiceAgent } from "@/components/VoiceAgent";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { MusicProvider } from "@/contexts/MusicContext";
 
 const MindsContent = () => {
   const [isAgentSpeaking, setIsAgentSpeaking] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   return (
     <>
@@ -26,7 +27,7 @@ const MindsContent = () => {
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pt-20">
         {/* Video Background */}
         <video
-          autoPlay
+          autoPlay={!reducedMotion}
           loop
           muted
           playsInline
@@ -39,9 +40,7 @@ const MindsContent = () => {
         
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={false}
             className="text-center max-w-4xl mx-auto"
           >
             <div className="inline-block mb-4 px-4 py-2 bg-primary/10 rounded-full border border-primary/20">
@@ -63,7 +62,7 @@ const MindsContent = () => {
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-20">
         {/* Video Background */}
         <video
-          autoPlay
+          autoPlay={!reducedMotion}
           loop
           muted
           playsInline
@@ -77,11 +76,8 @@ const MindsContent = () => {
         {/* Card Overlapping Video */}
         <div className="container mx-auto px-4 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative rounded-3xl border border-white/10 bg-black/20 backdrop-blur-xl p-8 md:p-12 overflow-hidden shadow-2xl"
+            initial={false}
+            className="relative rounded-3xl border border-white/10 bg-black/20 backdrop-blur-xl p-3 sm:p-8 md:p-12 overflow-hidden shadow-2xl"
           >
             <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent" />
             <div className="relative z-10">

@@ -40,9 +40,9 @@ const Page = () => (
             In Development · R&D
           </Badge>
           <h1 className="font-display font-bold tracking-tight leading-[0.95] text-5xl md:text-7xl mb-8">
-            Analytical
+            Analytical{" "}
             <br />
-            <span className="text-primary">Intelligence</span><br />Platform.
+            <span className="text-primary">Intelligence</span>{" "}<br />Platform.
           </h1>
           <p className="text-base md:text-lg text-foreground/70 max-w-2xl leading-relaxed font-light">
             Research into multi-agent reasoning over enterprise and operational data. We are developing an analytical platform that connects evidence, causal diagnosis and governed decision workflows, with human oversight built in.

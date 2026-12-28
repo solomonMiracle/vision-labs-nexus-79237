@@ -36,7 +36,6 @@ export function CinematicJourney({ children, showRail = true, continuous = false
     // Other marketing page introductions share the same cinematic camera movement.
     const routeIntro = Array.from(el.children).find((c):c is HTMLElement=>c instanceof HTMLElement&&c.tagName==="SECTION"&&!c.hasAttribute("data-cinematic-scene")&&c.id!=="intro"&&!c.classList.contains("physical-film"));
     if(routeIntro&&continuous&&!calm)routeIntro.classList.add("cinematic-route-intro");
-    const detailGroups = new Map<HTMLElement,HTMLElement[]>();
     const buttons = Array.from(rail.current?.querySelectorAll<HTMLAnchorElement>("a") || []);
     let frame = 0, previous = -1;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -48,12 +47,6 @@ export function CinematicJourney({ children, showRail = true, continuous = false
       const measurements = scenes.map(scene => ({scene, rect: scene.getBoundingClientRect(), stage: scene.firstElementChild as HTMLElement}));
       const positions = markers.map(marker => marker?.getBoundingClientRect().top ?? Infinity);
       const introRect=routeIntro?.getBoundingClientRect();
-      // All scroll measurements happen before changing presentation styles.
-      const detailReads=new Map<HTMLElement,number[]>();
-      if(continuous&&!calm)for(const {scene,rect} of measurements) {
-        if(rect.top>vh*1.15||rect.bottom<-vh*.15)continue;
-        detailReads.set(scene,(detailGroups.get(scene)||[]).map(item=>item.getBoundingClientRect().top));
-      }
       if(routeIntro&&introRect&&continuous&&!calm){
         const q=reduce?0:clamp(-introRect.top/Math.max(1,introRect.height));
         routeIntro.style.setProperty("--route-hero-progress",String(q));
@@ -74,10 +67,8 @@ export function CinematicJourney({ children, showRail = true, continuous = false
         const r = reveal * reveal * (3 - 2*reveal);
         // All chapters share the same reversible timeline. Native scroll is never intercepted.
         scene.style.setProperty("--scene-reveal", String(r));
-        if (calm) { scene.style.setProperty("--scene-shift", `${(1-r)*12}px`); continue; }
-        const pinned = reduce ? .5 : clamp((64 - rect.top) / Math.max(1, rect.height - stage.offsetHeight));
+        if (calm) continue;
         const exit = reduce ? 0 : clamp((64 - rect.bottom + Math.min(vh,stage.offsetHeight)*.28) / (vh*.38));
-        scene.style.setProperty("--scene-shift", `${(1-r)*(continuous?56:22)-exit*18}px`);
         scene.style.setProperty("--scene-light",String(reduce?1:.62+.38*r));
         scene.style.setProperty("--scene-film-offset",`${(1-r)*38-exit*18}px`);
         scene.style.setProperty("--scene-scale", String(continuous ? 1.18 - t*.16 : 1.04+Math.abs(t-.5)*.1));
@@ -85,46 +76,17 @@ export function CinematicJourney({ children, showRail = true, continuous = false
         scene.style.setProperty("--scene-progress",String(t));
         scene.style.setProperty("--scene-depth",String(reduce?0:Math.sin(t*Math.PI)*4));
         scene.style.setProperty("--scene-elevation",`${reduce?0:(.5-t)*38}px`);
-        scene.style.setProperty("--scene-pin",String(pinned));
         scene.style.setProperty("--scene-exit",String(exit));
-        if (continuous && !calm) {
-          const items=detailGroups.get(scene)||[],tops=detailReads.get(scene)||[];
-          items.forEach((item,i)=>{
-            const a=reduce?1:clamp((vh-(tops[i]??vh))/(vh*.43));
-            const eased=a*a*(3-2*a);
-            item.style.setProperty("--detail-reveal",String(eased));
-            item.style.setProperty("--detail-offset",`${(1-eased)*(32+(i%3)*10)}px`);
-            item.style.setProperty("--detail-scale",String(1.075-eased*.075));
-          });
-        }
       }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
-    // A brief sticky beat on wide screens, measured against each chapter's content.
-    const measure = () => {
-      const vh = window.innerHeight;
-      scenes.forEach(scene => {
-        const stage = scene.firstElementChild as HTMLElement;
-        scene.style.setProperty("--scene-sticky-top", `${Math.min(64, vh - stage.offsetHeight)}px`);
-      });
-      schedule();
-    };
-    if (continuous && !calm) scenes.forEach(scene=>{
-      const content=scene.querySelector<HTMLElement>(".cinematic-scene-content");
-      const items=Array.from(content?.querySelectorAll<HTMLElement>("h2, figure, .grid > div, .grid > article, .grid > a, .heritage-footer-logo")||[]);
-      items.forEach(item=>item.classList.add("cinematic-motion-detail"));
-      detailGroups.set(scene,items);
-    });
-    const resizeObserver = new ResizeObserver(measure);
-    scenes.forEach(scene => resizeObserver.observe(scene.firstElementChild as HTMLElement));
-    measure();
     const observer = new MutationObserver(schedule);
     observer.observe(document.documentElement, {attributes:true, attributeFilter:["data-cinematic-motion"]});
     window.addEventListener("scroll", schedule, {passive:true});
     window.addEventListener("resize", schedule, {passive:true});
     preference.addEventListener("change", schedule);
     schedule();
-    return () => { if(frame) cancelAnimationFrame(frame); observer.disconnect(); resizeObserver.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); preference.removeEventListener("change",schedule); };
+    return () => { if(frame) cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); preference.removeEventListener("change",schedule); };
   }, [continuous, calm]);
   return <div ref={root} className={`cinematic-journey${continuous?" cinematic-journey-continuous":""}${calm?" cinematic-journey-calm":""}`}>
     <div className="cinematic-page-progress" aria-hidden="true"><div ref={progress}/></div>

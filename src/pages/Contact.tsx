@@ -88,10 +88,7 @@ const Contact = () => {
                 {directory.map((d, i) => (
                   <motion.div
                     key={d.label}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: i * 0.05 }}
+                    initial={false}
                     className="bg-background py-8 px-6 lg:py-10 lg:px-8"
                   >
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground mb-3">
@@ -111,10 +108,7 @@ const Contact = () => {
           <div className="max-w-5xl mx-auto">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
               <motion.aside
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                initial={false}
                 className="lg:col-span-4 lg:sticky lg:top-28"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-4">
@@ -129,10 +123,7 @@ const Contact = () => {
               </motion.aside>
 
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
+                initial={false}
                 className="lg:col-span-8"
               >
                 <form onSubmit={handleSubmit} className="space-y-10">

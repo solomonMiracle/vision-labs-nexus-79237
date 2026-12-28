@@ -3,8 +3,8 @@ import { readVoicePreference, saveVoicePreference } from "@/lib/cookie-consent";
 import { Button } from "@/components/ui/button";
 import { Mic, Settings } from "lucide-react";
 import { toast } from "sonner";
-import { DeepgramAgent } from "@/utils/DeepgramAgent";
-import { OpenAIRealtimeAgent } from "@/utils/OpenAIRealtimeAgent";
+import type { DeepgramAgent } from "@/utils/DeepgramAgent";
+import type { OpenAIRealtimeAgent } from "@/utils/OpenAIRealtimeAgent";
 import {
   Select,
   SelectContent,
@@ -31,7 +31,7 @@ const VoiceAssistantUI = ({
   const isListening = status === "listening";
   
   return (
-    <div className="flex flex-col items-center gap-8 p-8 w-full max-w-4xl mx-auto">
+    <div className="flex flex-col items-center gap-8 p-3 sm:p-8 w-full max-w-4xl mx-auto">
 
       <AIVoiceInput 
         isActive={isSpeaking || isListening}
@@ -180,8 +180,10 @@ export const VoiceAgent = ({ onSpeakingChange }: { onSpeakingChange?: (speaking:
       let newAgent: DeepgramAgent | OpenAIRealtimeAgent;
       
       if (provider === "deepgram") {
+        const { DeepgramAgent } = await import("@/utils/DeepgramAgent");
         newAgent = new DeepgramAgent(handleMessage, handleStatusChange);
       } else {
+        const { OpenAIRealtimeAgent } = await import("@/utils/OpenAIRealtimeAgent");
         newAgent = new OpenAIRealtimeAgent(handleMessage, handleStatusChange);
       }
 
@@ -219,14 +221,14 @@ export const VoiceAgent = ({ onSpeakingChange }: { onSpeakingChange?: (speaking:
 
   if (status === "disconnected") {
     return (
-      <div className="flex flex-col items-center justify-center gap-8 p-8 w-full">
+      <div className="flex flex-col items-center justify-center gap-8 p-3 sm:p-8 w-full">
         <div className="text-center space-y-3">
           <p className="text-lg text-muted-foreground max-w-2xl">
             An AI-powered space by Vision Minds to help you think beyond limits
           </p>
         </div>
 
-        <Card className="w-full max-w-md p-6 space-y-4 bg-transparent backdrop-blur-md border-white/10">
+        <Card className="w-full max-w-md p-4 sm:p-6 space-y-4 bg-transparent backdrop-blur-md border-white/10">
           <div className="flex items-center gap-2">
             <Settings className="w-4 h-4 text-white/70" />
             <label className="text-sm font-medium text-white">Select Thoughts</label>

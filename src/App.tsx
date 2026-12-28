@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { SiteMotion } from "@/components/ui/site-motion";
 import { CookieBanner } from "@/components/ui/cookie-banner";
 import Index from "./pages/Index";
 const Services = lazy(() => import("./pages/Services"));
@@ -41,6 +42,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <CookieBanner />
+        <SiteMotion />
         <Suspense fallback={<div role="status" className="min-h-screen bg-background flex items-center justify-center text-foreground/70">Loading…</div>}>
         <RouteScroll />
         <Routes>

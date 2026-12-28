@@ -67,20 +67,19 @@ export function LogisticsStory({children}:{children:ReactNode}){
   useMotionValueEvent(p,"change",t=>setStage(t<.28?0:t<.70?1:2));
   const viewTilt=useTransform(p,[0,.17,.37,.59,.81,1],[0,0,22,22,0,0]);
   const viewScale=useTransform(p,[0,.17,.37,.59,.81,1],[1,1,1.19,1.19,1,1]);
-  const fade0=useTransform(p,[0,.19,.28],[1,1,0]),fade1=useTransform(p,[.28,.36,.61,.70],[0,1,1,0]),fade2=useTransform(p,[.70,.81,1],[0,1,1]);
   const go=(t:number)=>{const el=root.current;if(!el)return;const viewport=el.firstElementChild as HTMLElement;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY+(el.offsetHeight-viewport.offsetHeight)*t,behavior:"instant"});};
   return <section ref={root} id="intro" className={"logistics-story"+(still?" logistics-still":"")} aria-label="Digital twin logistics concept">
     <div className="logistics-viewport">
       <div className="logistics-art"><motion.div className="logistics-camera" style={{rotateX:still?0:viewTilt,scale:still?1:viewScale,transformPerspective:1400}}><LogisticsCanvas progress={p} enabled={!still}/></motion.div></div>
       <div className="logistics-shade" aria-hidden="true"/>
-      <motion.div className="logistics-copy logistics-intro" style={{opacity:still?1:fade0,pointerEvents:still||stage===0?"auto":"none"}} aria-hidden={!still&&stage!==0}>{children}</motion.div>
+      <motion.div className="logistics-copy logistics-intro" style={{visibility:still||stage===0?"visible":"hidden",pointerEvents:still||stage===0?"auto":"none"}} aria-hidden={!still&&stage!==0}>{children}</motion.div>
       {!still&&<>
-      <motion.div className="logistics-copy logistics-chapter" style={{opacity:fade1}} aria-hidden={stage!==1}>
+      <motion.div className="logistics-copy logistics-chapter" style={{visibility:stage===1?"visible":"hidden",pointerEvents:"none"}} aria-hidden={stage!==1}>
         <p className="logistics-kicker">Physical asset → digital representation</p>
         <h2>One journey.<br/>Two representations.</h2>
         <p>Position and condition signals can connect a moving physical asset to its digital model.</p>
       </motion.div>
-      <motion.div className="logistics-copy logistics-chapter" style={{opacity:fade2}} aria-hidden={stage!==2}>
+      <motion.div className="logistics-copy logistics-chapter" style={{visibility:stage===2?"visible":"hidden",pointerEvents:"none"}} aria-hidden={stage!==2}>
         <p className="logistics-kicker">From signals to decisions</p>
         <h2>Understand<br/>what happens next.</h2>
         <p>A digital twin can help researchers explore operational scenarios, identify anomalies and plan interventions before they are made physically.</p>
