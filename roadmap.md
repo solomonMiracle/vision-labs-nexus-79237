@@ -20,5 +20,6 @@
 
 # SEO corrections
 
-- [ ] Correct page-specific search and sharing details in browser and published HTML; verify every public page.
-- [ ] Verify Google ownership and submit the published sitemap after the verification tag is live.
+- [x] Correct page-specific search and sharing details in browser and generated publication HTML; verify every sitemap page.
+- [ ] Publish the corrected metadata and Google verification tag (paused at the user’s credit-saving request).
+- [ ] Verify Google ownership and submit the published sitemap after the verification tag is live; Google account connected, token saved in the homepage source.
