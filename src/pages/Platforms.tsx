@@ -33,7 +33,7 @@ const platforms = [
     icon: Boxes,
     tagline: "Engineering Sandbox and digital twins",
     description:
-      "A browser-based prototype for digital twins, robotics, electronics design, and fabrication review. Free testing is available by invitation.",
+      "A browser-based prototype for digital twins, robotics, electronics design, and fabrication review. Try it free, with no account required.",
     status: "Prototype Beta",
   },
 ];
