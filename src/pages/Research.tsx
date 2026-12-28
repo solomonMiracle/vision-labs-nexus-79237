@@ -111,7 +111,20 @@ export default function Research() {
       <title>Research &amp; Innovation | VizionMinds Technology Group</title>
       <meta name="description" content="Explore VizionMinds research questions across agentic AI, RF, digital twins, renewable energy, drones and space intelligence. Propose a research collaboration." />
       <link rel="canonical" href="https://www.viziontechnology.com/research" />
-    </Helmet>
+            <meta property="og:title" content="Research &amp; Innovation | VizionMinds Technology Group" />
+        <meta property="og:description" content="Explore VizionMinds research questions across agentic AI, RF, digital twins, renewable energy, drones and space intelligence. Propose a research collaboration." />
+        <meta property="og:url" content="https://www.viziontechnology.com/research" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="VizionMinds Technology Group" />
+        <meta property="og:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+        <meta property="og:image:width" content="1536" />
+        <meta property="og:image:height" content="1024" />
+        <meta property="og:image:alt" content="VizionMinds Technology Group" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Research &amp; Innovation | VizionMinds Technology Group" />
+        <meta name="twitter:description" content="Explore VizionMinds research questions across agentic AI, RF, digital twins, renewable energy, drones and space intelligence. Propose a research collaboration." />
+        <meta name="twitter:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+      </Helmet>
     <div className="research-page vm-editorial-page vm-research-page">
       <Navigation />
         <main>

@@ -48,6 +48,16 @@ const Platforms = () => {
         <meta property="og:title" content="Technologies and Products · VizionMinds" />
         <meta property="og:description" content="Explore our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
         <meta property="og:url" content="https://www.viziontechnology.com/platforms" />
+              <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="VizionMinds Technology Group" />
+        <meta property="og:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+        <meta property="og:image:width" content="1536" />
+        <meta property="og:image:height" content="1024" />
+        <meta property="og:image:alt" content="VizionMinds Technology Group" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Technologies and Products · VizionMinds" />
+        <meta name="twitter:description" content="Explore our developing technologies in autonomous AI, RF imaging, resilient networks and digital twins." />
+        <meta name="twitter:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
       </Helmet>
     <div className="min-h-screen bg-background">
       <Navigation />

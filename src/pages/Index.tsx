@@ -19,6 +19,16 @@ const Index = () => {
         <meta property="og:title" content="VizionMinds · Engineering Intelligence" />
         <meta property="og:description" content="Research-led engineering for intelligent, resilient systems." />
         <meta property="og:url" content="https://www.viziontechnology.com/" />
+              <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="VizionMinds Technology Group" />
+        <meta property="og:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+        <meta property="og:image:width" content="1536" />
+        <meta property="og:image:height" content="1024" />
+        <meta property="og:image:alt" content="VizionMinds Technology Group" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="VizionMinds · Engineering Intelligence" />
+        <meta name="twitter:description" content="Research-led engineering for intelligent, resilient systems." />
+        <meta name="twitter:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
       </Helmet>
       <div className="min-h-screen design2-home">
         <Navigation heroTone={heroTone} />

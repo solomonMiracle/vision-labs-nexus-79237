@@ -26,7 +26,17 @@ const Page = () => (
       <meta property="og:title" content="Analytical Intelligence Platform | VizionMinds" />
       <meta property="og:description" content="Research into a unified analytical platform for enterprise data, agentic reasoning, and governed decision workflows." />
       <meta property="og:url" content="https://www.viziontechnology.com/platforms/analytical-intelligence" />
-    </Helmet>
+            <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="VizionMinds Technology Group" />
+        <meta property="og:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+        <meta property="og:image:width" content="1536" />
+        <meta property="og:image:height" content="1024" />
+        <meta property="og:image:alt" content="VizionMinds Technology Group" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Analytical Intelligence Platform | VizionMinds" />
+        <meta name="twitter:description" content="Research into a unified analytical platform for enterprise data, agentic reasoning, and governed decision workflows." />
+        <meta name="twitter:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+      </Helmet>
   <div className="min-h-screen bg-background">
     <Navigation />
       <CinematicJourney showRail={false} continuous>

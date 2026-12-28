@@ -17,3 +17,8 @@
 
 - [x] Move the homepage “What we do” section to About without duplicating its existing overview.
 - [x] Preserve other homepage sections and verify the moved content and capabilities link on desktop and phone.
+
+# SEO corrections
+
+- [ ] Correct page-specific search and sharing details in browser and published HTML; verify every public page.
+- [ ] Verify Google ownership and submit the published sitemap after the verification tag is live.

@@ -18,7 +18,20 @@ export default function Impact() {
       <title>Impact & Partnerships · VizionMinds Technology Group</title>
       <meta name="description" content="Research with real-world purpose: university engagement, Enterprise 360, Manchester Metropolitan University, University of East London, VX International and TISG research collaboration."/>
       <link rel="canonical" href="https://www.viziontechnology.com/impact"/>
-    </Helmet>
+            <meta property="og:title" content="Impact & Partnerships · VizionMinds Technology Group" />
+        <meta property="og:description" content="Research with real-world purpose: university engagement, Enterprise 360, Manchester Metropolitan University, University of East London, VX International and TISG research collaboration." />
+        <meta property="og:url" content="https://www.viziontechnology.com/impact" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="VizionMinds Technology Group" />
+        <meta property="og:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+        <meta property="og:image:width" content="1536" />
+        <meta property="og:image:height" content="1024" />
+        <meta property="og:image:alt" content="VizionMinds Technology Group" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Impact & Partnerships · VizionMinds Technology Group" />
+        <meta name="twitter:description" content="Research with real-world purpose: university engagement, Enterprise 360, Manchester Metropolitan University, University of East London, VX International and TISG research collaboration." />
+        <meta name="twitter:image" content="https://www.viziontechnology.com/__l5e/assets-v1/4ca7ce82-51c7-4502-b54f-56967c4a82d8/og-card.jpg" />
+      </Helmet>
     <div className="vm-editorial-page vm-impact-page impact-editorial">
       <Navigation/>
       <main>
