@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { HeroMotionControl, useHeroMotion } from "./hero-motion";
 import "./editorial-page.css";
 
 type Action = { label: string; href: string };
@@ -12,12 +12,10 @@ export function EditorialAction({label,href,secondary=false}:Action & {secondary
 }
 export function EditorialHero({title,description,image,caption,actions,position="center",photo=false}:{title:string;description:string;image:string;caption:string;actions:Action[];position?:string;photo?:boolean}) {
   const root=useRef<HTMLElement>(null);
-  const reduced=useReducedMotion();
-  const {scrollYProgress}=useScroll({target:root,offset:["start start","end start"]});
-  const y=useTransform(scrollYProgress,[0,1],[0,42]);
-  const scale=useTransform(scrollYProgress,[0,1],[1,1.065]);
-  return <section id="intro" ref={root} className={"vm-ed-hero"+(photo?" vm-ed-photo-hero":"")}>
-    <motion.img className="vm-ed-hero-art" src={image} alt="" decoding="async" fetchPriority="high" style={{objectPosition:position,y:reduced?0:y,scale:reduced?1:scale}}/>
+  const heroMotion=useHeroMotion(root);
+  return <section id="intro" ref={root} className={"vm-ed-hero vm-hero-cinematic"+(photo?" vm-ed-photo-hero":"")} data-hero-motion={heroMotion.state}>
+    <img className="vm-ed-hero-art vm-hero-camera" src={image} alt="" decoding="async" fetchPriority="high" style={{objectPosition:position}}/>
+    <div className="vm-hero-light" aria-hidden="true"/>
     <div className="vm-ed-hero-shade" aria-hidden="true"/>
     <div className="vm-ed-shell vm-ed-hero-inner">
       <div className="vm-ed-hero-copy">
@@ -27,6 +25,7 @@ export function EditorialHero({title,description,image,caption,actions,position=
         <div className="vm-ed-actions">{actions.map((a,i)=><EditorialAction key={a.href} {...a} secondary={i>0}/>)}</div>
       </div>
     </div>
+    <HeroMotionControl motion={heroMotion}/>
     <div className="vm-ed-art-caption">{caption}</div>
   </section>;
 }

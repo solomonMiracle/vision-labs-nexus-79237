@@ -69,15 +69,21 @@
   .vm-editorial-page .vm-ed-actions > a { flex: 1 1 100%; min-height: 46px; }
 }
 
-/* A slow, one-shot camera move on previously static route heroes.
-   Separate CSS scale from the existing scroll-linked Framer transform. */
+/* Continuous photographic motion. Artwork is composited independently from text. */
 @media(prefers-reduced-motion:no-preference) {
-  .vm-ed-hero-art, .vm-route-art img {
-    animation: vm-hero-camera 7s cubic-bezier(.22,.65,.36,1) both;
-    transform-origin: 74% 47%;
+  .vm-hero-cinematic .vm-hero-camera {
+    animation: vm-hero-camera 12s ease-in-out infinite alternate;
+    transform-origin: 63% 45%;
+    will-change: transform;
   }
+  .vm-hero-cinematic .vm-hero-light::before {
+    animation: vm-hero-light-pass 8s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+  .vm-hero-cinematic[data-hero-motion="paused"] .vm-hero-camera,
+  .vm-hero-cinematic[data-hero-motion="paused"] .vm-hero-light::before { animation-play-state: paused; }
   .vm-ed-hero-copy > .vm-ed-redline { animation: vm-accent-reveal .65s ease-out both; transform-origin: left center; }
-  img.vm-motion-entered { animation: vm-art-reveal 1.15s cubic-bezier(.18,.66,.34,1) both; transform-origin: center; }
+  img.vm-motion-entered { animation: vm-art-reveal 1.8s cubic-bezier(.18,.66,.34,1) both; transform-origin: center; }
   :is(.vm-ed-redline,.vm-home-redline,.vm-route-eyebrow i).vm-motion-entered {
     animation: vm-accent-reveal .7s ease-out both; transform-origin: left center;
   }
@@ -85,11 +91,50 @@
     animation: vm-section-accent 1s ease-out both;
   }
 }
-@keyframes vm-hero-camera { from { scale: 1.01; } to { scale: 1.09; } }
-@keyframes vm-art-reveal { from { scale: 1.075; } to { scale: 1; } }
+@keyframes vm-hero-camera {
+  0% { transform: scale(1.065) translate3d(.9%,0,0); }
+  35% { transform: scale(1.145) translate3d(-1.2%,-.8%,0); }
+  70% { transform: scale(1.205) translate3d(-2.5%,.5%,0); }
+  100% { transform: scale(1.12) translate3d(.8%,1.25%,0); }
+}
+@keyframes vm-hero-light-pass {
+  0% { transform:translate3d(-55%,0,0); opacity:.03; }
+  30% { opacity:.65; }
+  76% { opacity:.34; }
+  100% { transform:translate3d(56%,0,0); opacity:0; }
+}
+.vm-hero-cinematic .vm-hero-light {
+  position:absolute; inset:0; z-index:-1; pointer-events:none; overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent 20%,#000 52%);
+}
+.vm-hero-cinematic .vm-hero-light::before {
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(112deg,transparent 27%,#c9e9ff08 36%,#d2ebff24 47%,#ecf8ff42 50%,#a9d5ff12 54%,transparent 66%);
+  opacity:0;
+}
+.vm-hero-cinematic .vm-hero-motion-control {
+  position:absolute; z-index:3; right:clamp(24px,5.8vw,88px); top:20px;
+  min-height:38px; display:inline-flex; align-items:center; gap:7px;
+  padding:7px 11px; font:500 12px/1.2 "Space Grotesk",sans-serif;
+  color:#f7faff; background:#091827bb; border:1px solid #ffffff52;
+  border-radius:4px; cursor:pointer; backdrop-filter:blur(6px);
+}
+.vm-hero-cinematic .vm-hero-motion-control:hover { background:#091827ed; }
+.vm-hero-cinematic .vm-hero-motion-control:focus-visible { outline:2px solid #1688f4; outline-offset:3px; }
+.vm-route-hero .vm-hero-motion-control { top:90px; right:7vw; }
+@media(max-width:767px) {
+  .vm-hero-cinematic .vm-hero-light { mask-image:linear-gradient(180deg,#000 0%,#000 38%,transparent 67%); }
+  .vm-hero-cinematic .vm-hero-motion-control { top:14px; right:24px; min-height:36px; }
+  .vm-route-hero .vm-hero-motion-control { top:78px; right:24px; }
+}
+
+@keyframes vm-art-reveal { from { scale: 1.13; } to { scale: 1; } }
 @keyframes vm-accent-reveal { from { scale: .08 1; } to { scale: 1 1; } }
 @keyframes vm-section-accent { from { box-shadow: inset 0 2px #1688e899; } to { box-shadow: inset 0 2px transparent; } }
 @media(prefers-reduced-motion:reduce) {
-  .vm-motion-entered, .vm-ed-hero-art, .vm-route-art img { animation: none !important; }
+  .vm-motion-entered, .vm-hero-camera, .vm-hero-light::before { animation: none !important; }
 }
-html[data-cinematic-motion=off] :is(.vm-motion-entered,.vm-ed-hero-art,.vm-route-art img) { animation: none !important; }
+html[data-cinematic-motion=off] :is(.vm-motion-entered,.vm-hero-camera),
+html[data-cinematic-motion=off] .vm-hero-light::before,
+.vm-hero-cinematic[data-hero-motion="reduced"] .vm-hero-camera,
+.vm-hero-cinematic[data-hero-motion="reduced"] .vm-hero-light::before { animation: none !important; }
