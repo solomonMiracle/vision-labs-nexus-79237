@@ -31,3 +31,24 @@
 @media(max-width:960px){.vm-nav-shell{height:64px;display:flex}.vm-nav-brand img{width:160px}}
 
 .vm-nav-group>button{text-transform:uppercase;letter-spacing:inherit;font-weight:inherit}
+
+/* The homepage photography determines the header contrast, including while pinned. */
+.vm-nav-photo-light,.vm-nav-photo-dark{background:transparent;border-bottom-color:transparent}
+.vm-nav-photo-light{color:#0a1a32;background:linear-gradient(180deg,rgba(246,248,251,.93),rgba(246,248,251,.64) 70%,transparent)}
+.vm-nav-photo-dark{color:#fff;background:linear-gradient(180deg,rgba(5,13,23,.45),transparent)}
+.vm-nav-photo-light .vm-nav-links{color:#0a1a32}
+.vm-nav-photo-dark .vm-nav-links{color:#f3f5f8}
+.vm-nav-photo-light .vm-nav-links a:hover,.vm-nav-photo-light .vm-nav-links button:hover,.vm-nav-photo-light .vm-nav-links .active{color:#1368b1}
+.vm-nav-photo-light .vm-nav-contact,.vm-nav-photo-dark .vm-nav-contact{background:transparent;border:1px solid currentColor;color:inherit;border-radius:3px;letter-spacing:.03em;text-transform:none;font-size:13px}
+.vm-nav-photo-light .vm-nav-contact:hover{background:#0a1a32;color:#fff;border-color:#0a1a32}
+.vm-nav-photo-dark .vm-nav-contact:hover{background:#fff;color:#0a1a32;border-color:#fff}
+.vm-nav-photo-light .vm-nav-dropdown{color:#09203a;background:#f7f9fc;border-color:#becbd9}
+.vm-nav-photo-light .vm-nav-dropdown a:hover{background:#e6edf5}
+.vm-nav-photo-light .vm-nav-mobile-toggle{border-color:#091b3455}
+.vm-nav-photo-light .vm-nav-links,.vm-nav-photo-dark .vm-nav-links{font-size:13px;letter-spacing:.02em;text-transform:none;font-weight:500}
+.vm-nav-photo-light .vm-nav-group>button,.vm-nav-photo-dark .vm-nav-group>button{text-transform:none}
+
+/* Preserve the authentic globe wordmark while letting the white background blend into the first photographic slide. */
+.vm-nav-photo-light{background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.94) 68%,rgba(255,255,255,0) 100%)}
+.vm-nav-photo-light .vm-nav-brand{mix-blend-mode:multiply}
+.vm-nav-photo-light .vm-nav-brand img{background:transparent;border:0;box-shadow:none}

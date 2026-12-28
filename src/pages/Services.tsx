@@ -1,15 +1,12 @@
-import { MotionRouteHero } from "@/components/ui/motion-route-hero";
-import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
 import { Helmet } from "react-helmet-async";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
-import { Brain, GraduationCap, FlaskConical, ArrowRight, Plane, Sun, Cpu, Code2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { EditorialHero, EditorialBand, EditorialHeading, EditorialFigure, EditorialAction } from "@/components/ui/editorial-page";
+import { PhysicalTechnologyFilm, type FilmKind } from "@/components/ui/physical-technology-film";
+import { Brain, GraduationCap, FlaskConical, Plane, Sun, Cpu, Code2, Search, Settings, CheckCircle } from "lucide-react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import "./services-editorial.css";
-
 const services = [
   { icon: Brain, title: "Agentic and multi-agent AI", description: "Teams of specialised agents diagnose problems, plan responses and act within clear limits. Causal reasoning helps explain why something happened so people can check the decision.", deliverables: ["Network operations and decision-support agents", "Multi-agent orchestration with LangGraph and LangChain", "Causal inference and retrieval-augmented generation", "Human approval points, audit trails and evaluation"] },
   { icon: FlaskConical, title: "RF, radar and sensing", description: "Radio-frequency and radar engineering for through-material imaging and non-destructive testing. We investigate low-power sensor nodes that harvest energy from vibration and water flow.", deliverables: ["Radar imaging and NDT development", "RF front-end design", "Radar signal processing and AI reconstruction", "Piezoelectric and pico-hydro energy harvesting"] },
@@ -25,103 +22,65 @@ const services = [
   { icon: FlaskConical, title: "Robotic engineering", description: "Applied engineering for inspection and intervention in confined or hazardous environments, combining mechanical design, embedded control and AI perception.", deliverables: ["Vision-guided inspection", "Micro-robotic platform research", "Embedded control", "Perception and system integration"] }
 ];
 
-const disciplines = [
-  { id:"intelligent-software", name:"Intelligent software & AI", image:"/cinematic-twin.webp", accent:"#68b8ff", intro:"Design, develop and evaluate intelligent software and connected platforms, from user-facing applications to decision-support agents.", items:[0,9,3,4] },
-  { id:"connected-systems", name:"Connected systems & electronics", image:"/cinematic-chip.webp", accent:"#65d5cf", intro:"Explore resilient connectivity and the hardware that makes sensing, communications and computation possible.", items:[1,2,8,5] },
-  { id:"physical-engineering", name:"Engineering the physical world", image:"/cinematic-engineering.webp", accent:"#e9b673", intro:"Collaborative research and prototyping directions in robotics, drones and intelligent renewable-energy systems.", items:[11,6,7] },
+
+const researchDirections = new Set([2,3,5,6,7,8,11]);
+const technicalGroups = [
+  {title:"Intelligent software & AI",items:[0,9,3,4]},
+  {title:"Connected systems & electronics",items:[1,2,8,5]},
+  {title:"Physical engineering",items:[11,6,7]},
 ];
-
-const directionItems = new Set([6,7,8,11,2,5,3]);
-const Services = () => {
-  const reduced = useReducedMotion();
-  return (
-    <>
-      <Helmet>
-        <title>Capabilities · VizionMinds</title>
-        <meta name="description" content="Multi-agent AI, RF and radar sensing, Open RAN and 5G resilience and digital twins, applied through computer vision, wearables and robotics." />
-        <link rel="canonical" href="https://www.viziontechnology.com/services" />
-        <meta property="og:title" content="Capabilities · VizionMinds" />
-        <meta property="og:description" content="Multi-agent AI, RF and radar sensing, Open RAN and 5G resilience and digital twins, applied through computer vision, wearables and robotics." />
-        <meta property="og:url" content="https://www.viziontechnology.com/services" />
-      </Helmet>
-    <div className="min-h-screen bg-background services-editorial">
-      <Navigation />
-      <CinematicJourney showRail={false} continuous>
-
-      {/* Hero */}
-      <MotionRouteHero eyebrow="Engineering capabilities" title="Engineering expertise." accent="Applied with purpose." description="Explore our software, consulting and applied engineering capabilities, alongside collaborative research directions. We work from the problem to the architecture, prototype and evaluation." image="/cinematic-factory.webp" label="Engineering concept visualisation" actions={[{label:"Discuss your project",href:"/contact"},{label:"Explore capabilities",href:"#service-disciplines"}]}/>
-
-      <nav id="service-disciplines" aria-label="Service disciplines" className="service-discipline-nav container mx-auto px-6 md:px-12 lg:px-20 scroll-mt-24">
-        {disciplines.map(d=><a href={`#${d.id}`} key={d.id}><span style={{background:d.accent}}/>{d.name}</a>)}
-        <a href="#training"><span style={{background:"#a9b9ee"}}/>Workshops &amp; training</a>
-      </nav>
-
-      {/* Service chapters: editorial visual, readable capabilities, and clear intent. */}
-      {disciplines.map((discipline,index)=><CinematicScene id={discipline.id} key={discipline.id}>
-        <section className="service-discipline container mx-auto px-6 md:px-12 lg:px-20" style={{"--discipline-accent":discipline.accent} as React.CSSProperties}>
-          <div className={`service-discipline-heading ${index%2===1?"service-discipline-reversed":""}`}>
-            <motion.figure className="service-discipline-image" initial={reduced?false:{opacity:.55,scale:.985}} whileInView={{opacity:1,scale:1}} viewport={{once:false,amount:.24}} transition={{duration:.34}}>
-              <img src={discipline.image} alt="" loading="lazy" decoding="async" width={1360} height={768}/>
-              <figcaption>Concept visualisation</figcaption>
-            </motion.figure>
-            <div>
-              <p className="service-discipline-kicker">Engineering discipline</p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight">{discipline.name}</h2>
-              <p className="text-foreground/75 text-base md:text-lg max-w-xl mt-5 leading-relaxed">{discipline.intro}</p>
+const films: FilmKind[] = ["drone", "energy", "satellite"];
+export default function Services() {
+  const [showFilm,setShowFilm]=useState(false);
+  return <>
+    <Helmet>
+      <title>Engineering & Software Services · VizionMinds</title>
+      <meta name="description" content="Enterprise software, web and mobile applications, intelligent automation, applied engineering, consulting and research development."/>
+      <link rel="canonical" href="https://www.viziontechnology.com/services"/>
+    </Helmet>
+    <div className="vm-editorial-page vm-services-page">
+      <Navigation/>
+      <main>
+        <EditorialHero title="Engineering technology. Delivering solutions." description="Software, intelligent systems and applied engineering for real-world challenges." image="/editorial/services-hero.webp" caption="Engineering concept visualisation" actions={[{label:"Discuss your project",href:"/contact"},{label:"Explore capabilities",href:"#service-disciplines"}]}/>
+        <div className="vm-service-tabs" id="service-disciplines"><nav className="vm-ed-shell" aria-label="Service disciplines">
+          <a href="#intelligent-software">Software &amp; digital transformation</a><a href="#connected-systems">Connected systems</a><a href="#physical-engineering">Applied engineering</a><a href="#training">Training &amp; consultancy</a>
+        </nav></div>
+        <EditorialBand id="intelligent-software">
+          <EditorialHeading title="Software & digital transformation"/>
+          <div className="vm-ed-split">
+            <EditorialFigure src="/hero-concepts/software.webp" alt="Conceptual enterprise dashboard on monitor, laptop and tablet" caption="Enterprise software and web application concept"/>
+            <div className="vm-ed-list">
+              <div><h3>Enterprise software</h3><p>Tailored business systems, operational dashboards, workflow platforms, secure data integration and APIs.</p></div>
+              <div><h3>Web & mobile applications</h3><p>Responsive websites, customer portals, progressive web applications and mobile application development.</p></div>
+              <div><h3>Intelligent automation</h3><p>AI-enabled workflows, retrieval-augmented systems and multi-agent orchestration, with human oversight and evaluation.</p></div>
+              <div><EditorialAction label="Discuss your software project" href="/contact"/></div>
             </div>
           </div>
-          <div className="service-capabilities-grid">
-            {discipline.items.map(i=>{const service=services[i];return <motion.article key={service.title} initial={reduced?false:{opacity:.78,y:12}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.28}} className="service-capability-card">
-              <div className="flex items-start gap-4"><service.icon className="w-7 h-7 shrink-0 service-accent"/><div>
-                <p className="service-stage">{directionItems.has(i)?"Research & development direction":i===0?"Core R&D & AI engineering":"Engineering capability"}</p>
-                <h3 className="font-display text-xl md:text-2xl font-semibold leading-tight mt-2">{service.title}</h3>
-              </div></div>
-              <p className="text-foreground/75 leading-relaxed text-base">{service.description}</p>
-              <ul className="space-y-2">{service.deliverables.map(d=><li key={d} className="text-sm md:text-base text-foreground/70 flex gap-2"><span className="service-bullet" aria-hidden="true"/> {d}</li>)}</ul>
-            </motion.article>})}
+        </EditorialBand>
+        <div className="vm-ed-showcase" id="physical-engineering">
+          <article className="vm-ed-tile"><img src="/cinematic-factory.webp" alt="" loading="lazy" decoding="async"/><span className="vm-ed-redline"/><h3>Engineering & connected systems</h3><p>Integrated hardware, sensing, electronics, communications and intelligent control. Robotics and autonomous systems are active development directions.</p><span className="vm-ed-tile-caption">Concept visualisation</span><a href="#connected-systems" className="vm-ed-inline-link">Explore engineering capabilities</a></article>
+          <article className="vm-ed-tile" id="training"><img src="/cinematic-energy.webp" alt="" loading="lazy" decoding="async"/><span className="vm-ed-redline"/><h3>Research, training & consultancy</h3><p>Technical feasibility, evaluation, knowledge exchange and proposed hands-on workshops for engineers, students and founders.</p><span className="vm-ed-tile-caption">Concept visualisation</span><Link className="vm-ed-inline-link" to="/contact?workshop=1">Enquire about training</Link></article>
+        </div>
+        <EditorialBand id="connected-systems">
+          <EditorialHeading title="Engineering capabilities" description="Explore our areas of technical practice and research. Development directions are distinguished from deployable commercial services."/>
+          <div className="vm-service-directory">
+            {technicalGroups.map(group=><div key={group.title}><h3>{group.title}</h3>{group.items.map(i=>{const s=services[i];return <details key={s.title} className="vm-service-detail"><summary><span>{s.title}</span><small>{researchDirections.has(i)?"R&D direction":"Capability"}</small><span className="vm-service-plus" aria-hidden="true">+</span></summary><div><p>{s.description}</p><ul>{s.deliverables.map(d=><li key={d}>{d}</li>)}</ul></div></details>})}</div>)}
           </div>
-          <Link to="/contact" className="service-discipline-link">Discuss a project in this area</Link>
+          <div className="vm-service-training-line"><div><h3>Workshops &amp; professional development</h3><p>{services[10].deliverables.join(" · ")}</p></div><Link className="vm-ed-inline-link" to="/impact#research-photos">See laboratory and workshop photography</Link></div>
+        </EditorialBand>
+        <section id="technology" className="vm-ed-dark vm-service-film">
+          <div className="vm-ed-shell vm-service-film-intro"><div><span className="vm-ed-redline"/><h2>Engineering in motion.</h2><p>Explore how systems come together, from component inspection to operation.</p></div><button type="button" className="vm-ed-button vm-ed-button-secondary" aria-expanded={showFilm} aria-controls="service-motion-study" onClick={()=>setShowFilm(p=>!p)}>{showFilm?"Close motion studies":"Explore the motion studies"}</button></div>
+          {showFilm&&<div id="service-motion-study"><PhysicalTechnologyFilm id="technology-film" kinds={films} compact/></div>}
         </section>
-      </CinematicScene>)}
-
-      <CinematicScene id="training"><section className="container mx-auto px-6 md:px-12 lg:px-20">
-        <div className="service-training-panel">
-          <div>
-            <p className="service-discipline-kicker">Workshops &amp; training</p>
-            <h2 className="font-display text-3xl md:text-5xl font-bold leading-tight">Learn by building.</h2>
-            <p className="text-base md:text-lg text-foreground/75 leading-relaxed mt-5">We are developing practical learning opportunities for students, engineering teams and founders, with hands-on formats to connect theory with application.</p>
-            <Link to="/contact?workshop=1" className="inline-flex items-center mt-7 px-6 py-4 bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90">Enquire about training</Link>
+        <EditorialBand>
+          <EditorialHeading title="From discovery to delivery"/>
+          <div className="vm-ed-three vm-service-process">
+            {[[Search,"Discover","Define the problem, requirements, constraints and success criteria."],[Settings,"Engineer","Design and build the appropriate software or engineering solution."],[CheckCircle,"Validate","Test, evaluate and refine the solution against agreed criteria."]].map(([Icon,title,body])=>{const Symbol=Icon as typeof Search;return <div key={String(title)}><Symbol size={27} strokeWidth={1.5}/><h3>{String(title)}</h3><p>{String(body)}</p></div>})}
           </div>
-          <div className="service-training-topics">
-            {services[10].deliverables.map(topic=><div key={topic} className="flex items-center gap-3 border-b border-border/50 pb-4"><GraduationCap className="w-5 h-5 text-primary shrink-0"/><span className="text-base text-foreground/85">{topic}</span></div>)}
-            <div className="pt-3"><p className="text-sm text-foreground/65 mb-3">See the context behind our engineering and knowledge exchange.</p><Link to="/impact#research-photos" className="text-primary text-sm font-medium hover:text-white">View laboratory and workshop photography</Link></div>
-          </div>
-        </div>
-      </section></CinematicScene>
-      {/* CTA */}
-      <CinematicScene id="consulting"><div className="marketing-scene-inner"><section className="py-20 md:py-28 border-t border-border/40">
-        <div className="container mx-auto px-6 md:px-12 lg:px-20">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <h2 className="font-display text-3xl md:text-5xl font-bold">
-              Consulting, engineering & research partnerships
-            </h2>
-            <p className="text-foreground/70 max-w-2xl mx-auto">
-              Bring us your technical challenge. We welcome project enquiries, consulting engagements and research consortia in software, AI, connectivity, sensing, robotics, energy and digital twins. Together we can scope requirements, feasibility and appropriate development milestones.
-            </p>
-            <Button asChild size="lg" className="rounded-none px-10 py-6 text-[11px] tracking-[0.4em] uppercase">
-              <Link to="/contact">
-                Start a Conversation <ArrowRight className="ml-3 w-4 h-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section></div></CinematicScene>
-
-      <CinematicScene id="page-connect" footer><Footer /></CinematicScene>
-      </CinematicJourney>
+        </EditorialBand>
+        <EditorialBand dark id="consulting"><div className="vm-ed-cta"><div><h2>Let’s build what comes next.</h2><p>Bring us your technical challenge. We welcome consulting, software development, engineering and research collaboration enquiries.</p></div><EditorialAction href="/contact" label="Discuss your project"/></div></EditorialBand>
+      </main>
+      <Footer compact hideInvitation/>
     </div>
-  </>
-  );
-};
-
-export default Services;
+  </>;
+}

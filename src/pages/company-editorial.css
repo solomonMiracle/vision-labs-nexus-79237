@@ -1,0 +1,35 @@
+.vm-company-page .vm-ed-hero{min-height:clamp(460px,44vw,680px)}
+.vm-company-page .vm-ed-hero-copy{max-width:min(610px,55%)}
+.vm-company-page .vm-ed-hero h1{max-width:15ch}
+.vm-company-index{background:white;border-bottom:1px solid #d4dfe7}
+.vm-company-index .vm-ed-shell{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.vm-company-index a{font-weight:650;font-size:15px;color:#27445e;padding:19px 0;transition:color .18s;text-decoration:none}
+.vm-company-index a:hover{color:#0877db;text-decoration:underline;text-underline-offset:4px}
+.vm-company-intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,6vw,84px);align-items:start}
+.vm-company-intro h2{font-family:Orbitron,"Space Grotesk",sans-serif;font-weight:650;font-size:clamp(2rem,4vw,4.35rem);line-height:1.13;letter-spacing:-.045em;margin:0;color:#102338}
+.vm-company-lead{font-size:clamp(18px,1.65vw,23px);line-height:1.45;font-weight:550;margin:0 0 20px;color:#172e44}
+.vm-company-intro .vm-ed-body{margin:0 0 22px}
+.vm-company-disciplines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vm-company-disciplines article{min-width:0;display:flex;flex-direction:column;background:#11263b}
+.vm-company-discipline-image{aspect-ratio:1.6;overflow:hidden;background:#0b1522}
+.vm-company-discipline-image img{width:100%;height:100%;object-fit:cover;transition:transform .32s ease-out}
+.vm-company-disciplines article:hover img{transform:scale(1.035)}
+.vm-company-disciplines article>div:last-child{padding:24px 25px 20px;flex:1;display:flex;flex-direction:column}
+.vm-company-disciplines h3{font-size:clamp(1.25rem,1.9vw,1.8rem);font-weight:650;color:white;margin:0 0 11px;line-height:1.17;letter-spacing:-.025em}
+.vm-company-disciplines p{font-size:16px;line-height:1.55;color:#c9d9e9;margin:0 0 13px}
+.vm-company-disciplines p.vm-company-caption{font-size:12px;color:#a7bdd3;margin-top:auto;margin-bottom:0}
+.vm-company-more{margin-top:25px}
+.vm-company-evidence{display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(30px,5vw,72px);align-items:center}
+.vm-company-collaboration .vm-ed-inline-link{display:inline-flex;margin-top:15px}
+.vm-company-entities{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#c4d2de;border:1px solid #c4d2de}
+.vm-company-entities article{background:#fff;padding:clamp(24px,3.8vw,48px)}
+.vm-company-location{color:#1d6aa6;font-size:14px;font-weight:650;margin-bottom:11px}
+.vm-company-entities h3{font-family:Orbitron,"Space Grotesk",sans-serif;font-size:clamp(1.3rem,2.3vw,2.2rem);line-height:1.2;letter-spacing:-.035em;margin-bottom:9px;font-weight:650;color:#102338}
+.vm-company-entities p{font-size:16px;color:#43566a;line-height:1.5}
+.vm-company-entities dl{margin-top:28px;border-top:1px solid #d4dfe7;padding-top:14px}
+.vm-company-entities dt{font-size:13px;color:#59728c;font-weight:650;margin-top:14px}
+.vm-company-entities dd{font-size:16px;color:#18364f;line-height:1.45;margin-top:5px}
+.vm-company-policy-row{display:flex;flex-wrap:wrap;gap:25px;margin-top:24px}
+.vm-company-policy-row a{font-size:15px;font-weight:600;color:#075da7;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:767px){.vm-company-page .vm-ed-hero{min-height:610px}.vm-company-page .vm-ed-hero-copy{max-width:100%}.vm-company-index .vm-ed-shell{justify-content:flex-start;flex-wrap:wrap;gap:0 22px;padding-block:8px}.vm-company-index a{padding:8px 0;font-size:14px}.vm-company-intro,.vm-company-evidence,.vm-company-disciplines,.vm-company-entities{grid-template-columns:1fr}.vm-company-disciplines{gap:16px}}
+@media(prefers-reduced-motion:reduce){.vm-company-disciplines article:hover img{transform:none}}

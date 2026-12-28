@@ -13,7 +13,7 @@ const groups = [
   { name: "Impact", href: "/impact" },
   { name: "Company", items: [["About VizionMinds", "/about"],["Contact", "/contact"]] },
 ];
-export const Navigation = () => {
+export const Navigation = ({ heroTone = null }: { heroTone?: "light" | "dark" | null } = {}) => {
   const {pathname}=useLocation();const [menu,setMenu]=useState(false),[open,setOpen]=useState("");
   const nav=useRef<HTMLElement>(null);
   const [scrolled,setScrolled]=useState(false);
@@ -25,9 +25,10 @@ export const Navigation = () => {
     document.addEventListener("keydown",key);document.addEventListener("click",outside);
     return()=>{document.removeEventListener("keydown",key);document.removeEventListener("click",outside);};
   },[]);
-  return <nav ref={nav} className={"vm-motion-nav"+(scrolled||menu?" vm-nav-scrolled":"")} aria-label="Main navigation">
+  const photoTone = menu ? null : heroTone;
+  return <nav ref={nav} className={"vm-motion-nav"+(scrolled||menu?" vm-nav-scrolled":"")+(photoTone?" vm-nav-photo-"+photoTone:"")} aria-label="Main navigation">
     <div className="vm-nav-shell">
-      <Link className="vm-nav-brand" to="/" aria-label="VizionMinds Technology Group home"><img src="/vizionminds-brand-dark.webp" alt="VizionMinds Technology Group" width={186} height={57}/></Link>
+      <Link className="vm-nav-brand" to="/" aria-label="VizionMinds Technology Group home"><img src={photoTone==="light"?"/vizionminds-brand-light.webp":"/vizionminds-brand-dark.webp"} alt="VizionMinds Technology Group" width={186} height={57}/></Link>
       <div className="vm-nav-links">
         {groups.map(g=>g.items?<div className="vm-nav-group" key={g.name} onMouseLeave={()=>setOpen(v=>v===g.name?"":v)}>
           <button aria-expanded={open===g.name} className={g.items.some(([,href])=>pathname===href||pathname.startsWith(href+"/"))?"active":""} onClick={()=>setOpen(g.name)} onMouseEnter={()=>setOpen(g.name)}>{g.name}<ChevronDown size={13}/></button>

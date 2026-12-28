@@ -10,9 +10,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { ArrowUpRight } from "lucide-react";
+
+const configured = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY &&
+  !String(import.meta.env.VITE_SUPABASE_URL).includes("preview.invalid") &&
+  String(import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY) !== "preview-only");
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -23,11 +26,18 @@ const Contact = () => {
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
+  const [draft, setDraft] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!configured) {
+      const body = ["Name: " + formData.name, "Email: " + formData.email, "Organisation: " + (formData.company || "Not specified"), "", formData.message].join("\n");
+      setDraft("mailto:miracle.agholor@viziontechnology.com?subject=" + encodeURIComponent(formData.subject) + "&body=" + encodeURIComponent(body));
+      return;
+    }
     setSubmitting(true);
     try {
+      const { supabase } = await import("@/integrations/supabase/client");
       const { error } = await supabase.functions.invoke("send-contact-message", { body: formData });
       if (error) throw error;
       toast.success("Thank you for your message. We'll respond shortly.");
@@ -41,6 +51,7 @@ const Contact = () => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setDraft("");
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -172,7 +183,7 @@ const Contact = () => {
                       <Label htmlFor="subject" className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground">
                         04 · Enquiry type *
                       </Label>
-                      <Select name="subject" value={formData.subject} onValueChange={(subject) => setFormData((prev) => ({ ...prev, subject }))} required>
+                      <Select name="subject" value={formData.subject} onValueChange={(subject) => { setDraft(""); setFormData((prev) => ({ ...prev, subject })); }} required>
                         <SelectTrigger id="subject" className="h-12 rounded-none bg-transparent border-0 border-b border-border/60 focus:border-primary focus:ring-0 px-0 text-base">
                           <SelectValue placeholder="Select an enquiry type" />
                         </SelectTrigger>
@@ -203,17 +214,18 @@ const Contact = () => {
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pt-4">
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground max-w-xs">
-                      Enquiries and beta feedback. Response within two working days.
+                      {configured ? "Enquiries and beta feedback. Response within two working days." : "Prepare an email draft to review and send. Nothing is sent automatically."}
                     </p>
                     <Button
                       type="submit"
                       disabled={submitting}
                       className="group h-12 px-8 rounded-none bg-primary text-primary-foreground hover:bg-primary/90 font-medium self-start sm:self-auto"
                     >
-                      {submitting ? "Sending…" : "Send message"}
+                      {submitting ? "Sending…" : configured ? "Send message" : "Prepare email"}
                       <ArrowUpRight className="w-4 h-4 ml-2 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                     </Button>
                   </div>
+                  {draft && <div role="status" className="border border-border p-4"><p className="mb-3">Your message is ready. Open your email app to review and send it.</p><a className="underline text-primary" href={draft}>Open email draft</a></div>}
                 </form>
               </motion.div>
             </div>

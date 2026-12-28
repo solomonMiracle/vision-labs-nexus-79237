@@ -1,206 +1,109 @@
-import { MotionRouteHero } from "@/components/ui/motion-route-hero";
-import { ResearchPhotography } from "@/components/ui/research-photography";
-import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
-import { ImpactStories } from "@/components/ui/evidence-impact";
 import { Helmet } from "react-helmet-async";
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
-import { ArrowUpRight } from "lucide-react";
+import { ResearchPhotography } from "@/components/ui/research-photography";
+import { EnterpriseInnovation } from "@/components/ui/enterprise-innovation";
+import { EditorialHero, EditorialBand, EditorialHeading, EditorialFigure, EditorialAction } from "@/components/ui/editorial-page";
+import "./impact-redesign.css";
 
-const focusAreas = [
-  { n: "01", region: "Autonomous networks", title: "Finding causes, not only faults.", body: "Our research investigates interoperability barriers and multi-agent architectures for autonomous resilience across Open RAN, private 5G and cloud-native networks. The aim is to explain a fault and coordinate recovery across system boundaries." },
-  { n: "02", region: "Sensing and materials", title: "Intelligence close to the physical system.", body: "Research themes include miniaturised energy harvesting, RF imaging and AI-enabled sensing. We explore communication through water, soil and concrete, and digital modelling for materials and agricultural environments." },
-  { n: "03", region: "Research partnerships", title: "A multidisciplinary collaboration network.", body: "Our research and collaboration network includes Manchester Metropolitan University, the University of Salford, the University of Uyo, TISG Ltd and Twin-Insight. Discussions with the University of East London are ongoing. We welcome research organisations, industry and public bodies working on sensing, connectivity and autonomous systems." }
+const collaborations=[
+  {title:"Network resilience",description:"Multi-agent causal reasoning for fault diagnosis and recovery in Open RAN, private 5G and cloud-native networks."},
+  {title:"Physical intelligence",description:"RF and radar imaging, low-power sensors, energy harvesting and digital twins."},
+  {title:"Field systems",description:"Computer vision, wearable technology and robotics for inspection and monitoring, as research and development directions."},
 ];
-
-const principles = [
-  {
-    code: "P-01",
-    label: "Outcome over output",
-    body: "We measure engagements against the client problem they solve, not the volume of deliverables produced.",
-  },
-  {
-    code: "P-02",
-    label: "Augment, do not displace",
-    body: "Our systems support engineering judgement. Human approval, clear agent boundaries and audit trails remain part of the design.",
-  },
-  {
-    code: "P-03",
-    label: "Governance from day one",
-    body: "Every project is scoped against the regulatory and ethical frameworks of the region it operates in.",
-  },
-  {
-    code: "P-04",
-    label: "Long-horizon research",
-    body: "We commit to research timelines that match the difficulty of the problem, not the cadence of a sales cycle.",
-  },
-];
-
-const sectors = [
-  { tag: "Connectivity", title: "Network resilience", summary: "Multi-agent causal reasoning for fault diagnosis and recovery in disaggregated networks. We contribute AI integration and system-validation expertise to collaborative research." },
-  { tag: "Sensing", title: "Physical intelligence", summary: "RF and radar imaging, low-power sensors and digital twins. We work at the boundary between hardware, signals and autonomous decisions." },
-  { tag: "Applied engineering", title: "Field systems", summary: "Computer vision, wearable technology and robotics carry the core into inspection, monitoring and intervention. These remain development directions, not deployed product claims." }
-];
-
-const Impact = () => {
-  return (
-    <>
-      <Helmet>
-        <title>Research and Partnerships · VizionMinds</title>
-        <meta name="description" content="Explore research in autonomous network resilience, sensing and digital twins, and collaborate with VizionMinds on consortia and technology pilots." />
-        <link rel="canonical" href="https://www.viziontechnology.com/impact" />
-        <meta property="og:title" content="Research and Partnerships · VizionMinds" />
-        <meta property="og:description" content="Explore research in autonomous network resilience, sensing and digital twins, and collaborate with VizionMinds on consortia and technology pilots." />
-        <meta property="og:url" content="https://www.viziontechnology.com/impact" />
-      </Helmet>
-
-      <div className="min-h-screen bg-background text-foreground impact-editorial">
-        <Navigation />
-      <CinematicJourney showRail={false} continuous>
-
-        {/* HERO */}
-        <MotionRouteHero eyebrow="Impact & collaboration" title="Research with" accent="real-world purpose." description="Explore laboratory visits, practical demonstrations, education and entrepreneurship initiatives, and research collaboration. We distinguish current activities from plans and development milestones." image="/research-photos/renewable-lab.webp" label="Renewable energy laboratory visit · Original photograph" actions={[{label:"Research & engineering",href:"#research-photos"},{label:"Education & enterprise",href:"#community"},{label:"Global engagement",href:"#vx-international"},{label:"Research collaboration",href:"#asset-vizion-alliance"}]}/>
-
-        <CinematicScene id="research-photos"><ResearchPhotography /></CinematicScene>
-        <CinematicScene id="community"><ImpactStories detail /></CinematicScene>
-        {/* REGIONAL FOCUS */}
-        <CinematicScene id="page-scene-2"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <div className="max-w-6xl mx-auto">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-12">
-              Research and collaboration
-            </p>
-
-            <div className="space-y-14 lg:space-y-20">
-              {focusAreas.map((f, i) => (
-                <motion.div
-                  key={f.n}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.6, delay: i * 0.05 }}
-                  className="grid lg:grid-cols-12 gap-8 lg:gap-12 border-t border-border/50 pt-10"
-                >
-                  <div className="lg:col-span-3">
-                    <p className="font-mono text-sm text-primary">{f.n}</p>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground mt-2">{f.region}</p>
-                  </div>
-                  <div className="lg:col-span-9">
-                    <h2 className="font-display text-2xl lg:text-4xl font-medium leading-tight tracking-tight mb-4">
-                      {f.title}
-                    </h2>
-                    <p className="text-base lg:text-lg text-muted-foreground leading-relaxed max-w-3xl">
-                      {f.body}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+export default function Impact() {
+  return <>
+    <Helmet>
+      <title>Impact & Partnerships · VizionMinds Technology Group</title>
+      <meta name="description" content="Research with real-world purpose: university engagement, Enterprise 360, Manchester Metropolitan University, University of East London, VX International and TISG research collaboration."/>
+      <link rel="canonical" href="https://www.viziontechnology.com/impact"/>
+    </Helmet>
+    <div className="vm-editorial-page vm-impact-page impact-editorial">
+      <Navigation/>
+      <main>
+        <EditorialHero title="Research with real‑world purpose." description="Engineering knowledge, enterprise development and collaboration across communities." image="/editorial/impact-research-hero.webp" position="center 53%" caption="Research instrumentation · Concept visualisation" actions={[{label:"Explore our impact",href:"#community"},{label:"Explore collaborations",href:"#academic-partnerships"}]}/>
+        <section id="africa-innovation" className="vm-ed-band vm-ed-light vm-impact-enterprise"><div id="community"><EnterpriseInnovation/></div></section>
+        <EditorialBand id="research-photos">
+          <EditorialHeading title="Engineering knowledge into opportunity."/>
+          <div className="vm-ed-split">
+            <EditorialFigure src="/research-photos/renewable-lab.webp" alt="Renewable energy laboratory containing photovoltaic panels, test instrumentation and workstations" caption="Renewable energy laboratory visit · Original photograph"/>
+            <div className="vm-ed-list">
+              <div><h3>Laboratory visits</h3><p>Exposure to engineering tools, prototyping facilities and research environments through visits and demonstrations.</p></div>
+              <div><h3>Practical training</h3><p>Developing workshops in digital twins, electronics, software and intelligent systems.</p></div>
+              <div><h3>Enterprise development</h3><p>Connecting technical knowledge to project development and entrepreneurship, including planned Enterprise 360 activities.</p></div>
+              <div><Link to="/services#training" className="vm-ed-inline-link">Explore workshops and training</Link></div>
             </div>
           </div>
-        </section></div></CinematicScene>
-
-        {/* SECTORS */}
-        <CinematicScene id="page-scene-3"><div className="marketing-scene-inner"><section className="border-t border-border/40 bg-muted/10">
-          <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
-            <div className="max-w-6xl mx-auto">
-              <div className="flex items-end justify-between gap-6 mb-10">
-                <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-                    Collaboration areas
-                  </p>
-                  <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-2xl">
-                    Three areas for collaborative R&D.
-                  </h2>
+          <div className="vm-academic-partnerships" id="academic-partnerships">
+            <EditorialHeading title="Academic collaboration." description="Connecting university expertise with practical learning, engineering research and enterprise development."/>
+            <article className="vm-university-story" id="university-of-east-london">
+              <EditorialFigure src="/research-photos/fabrication-workshop.webp" alt="Participants gathered around digital fabrication equipment during a University of East London Maker Club activity" caption="University of East London · Maker Club and practical engineering activity"/>
+              <div className="vm-university-copy">
+                <p className="vm-impact-status">Training and knowledge exchange</p>
+                <h3>University of East London</h3>
+                <p>Engagement through Maker Club activities and practical engineering learning, including digital fabrication, electronics and prototyping. We are exploring further opportunities around renewable energy, fabrication and technology training.</p>
+                <a className="vm-ed-inline-link" href="https://www.uel.ac.uk/about-uel/events/2026/october/cdt-maker-club-introduction-world-making" target="_blank" rel="noopener noreferrer">Explore UEL Maker Club</a>
+                <a className="vm-ed-inline-link" href="https://www.uel.ac.uk/about/our-schools/school-architecture-computing-engineering/dfuel-home/about-dfuel" target="_blank" rel="noopener noreferrer">Explore UEL Digital Fabrication Lab</a>
+              </div>
+            </article>
+            <details className="vm-impact-photo-gallery"><summary>Browse original laboratory and workshop photographs</summary><ResearchPhotography/></details>
+            <article className="vm-university-mmu" id="manchester-metropolitan-university">
+              <div className="vm-university-copy">
+                <p className="vm-impact-status">Research and enterprise collaboration</p>
+                <h3>Manchester Metropolitan University</h3>
+                <p>VizionMinds is working with Manchester Metropolitan University (MMU) and the University of Uyo on Enterprise 360, connecting enterprise development, innovation and practical technical skills. Research collaboration also creates opportunities to explore connected systems and applied engineering.</p>
+                <Link to="/impact#enterprise-360" className="vm-ed-inline-link">Explore Enterprise 360</Link>
+                <figure className="vm-mmu-campus-photo">
+                  <img src="/editorial/mmu-chester-street.jpg" alt="Manchester Metropolitan University buildings and university signage on Chester Street, Manchester" width={1000} height={667} loading="lazy" decoding="async"/>
+                  <figcaption>Manchester Metropolitan University · Chester Street, 20 May 2026. <a href="https://commons.wikimedia.org/wiki/File:Chester_Street_-_geograph.org.uk_-_8323295.jpg" target="_blank" rel="noopener noreferrer">Chester Street by DS Pugh</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> · web-sized reproduction.</figcaption>
+                </figure>
+              </div>
+              <div className="vm-mmu-facilities">
+                <h4>Engineering facilities at MMU</h4>
+                <p>Potential areas for future joint research, prototyping and technical skills development.</p>
+                <div className="vm-mmu-facility-list">
+                  <div><h5>Mechatronics and robotics</h5><p>Cyber-physical systems, collaborative robotics, smart factory automation and industrial IoT at the Dalton building.</p></div>
+                  <div><h5>Engineering laboratories</h5><p>Electrical and electronic engineering, mechanical testing, manufacturing workshops and circuit-board fabrication.</p></div>
+                  <div><h5>Digital manufacturing</h5><p>PrintCity offers additive manufacturing, CAD, 3D scanning and prototyping expertise.</p></div>
                 </div>
+                <div className="vm-university-links"><a className="vm-ed-inline-link" href="https://www.mmu.ac.uk/about-us/faculties/science-engineering/about/new-dalton-building" target="_blank" rel="noopener noreferrer">MMU engineering facilities</a><a className="vm-ed-inline-link" href="https://printcity.mmu.ac.uk/about/" target="_blank" rel="noopener noreferrer">PrintCity</a><a className="vm-ed-inline-link" href="https://www.mmu.ac.uk/business-services/centre-for-enterprise" target="_blank" rel="noopener noreferrer">Centre for Enterprise</a></div>
+                <p className="vm-mmu-note">MMU owns and operates these facilities. Specific joint laboratory projects and access would be agreed separately.</p>
               </div>
-
-              <div className="grid md:grid-cols-3 gap-px bg-border/50 border border-border/50">
-                {sectors.map((s) => (
-                  <motion.div
-                    key={s.title}
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                    className="bg-background p-8 lg:p-10 flex flex-col gap-6 min-h-[18rem]"
-                  >
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-primary">{s.tag}</p>
-                    <h3 className="font-display text-2xl lg:text-3xl font-medium tracking-tight">{s.title}</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed mt-auto">{s.summary}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+            </article>
           </div>
-        </section></div></CinematicScene>
-
-        {/* PRINCIPLES */}
-        <CinematicScene id="page-scene-4"><div className="marketing-scene-inner"><section className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
-          <div className="max-w-6xl mx-auto">
-            <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-3">
-              How we measure impact
-            </p>
-            <h2 className="font-display text-3xl lg:text-5xl font-semibold tracking-tight max-w-3xl mb-12">
-              Four operating principles that define every engagement.
-            </h2>
-
-            <div className="grid md:grid-cols-2 gap-x-12 gap-y-10">
-              {principles.map((p, i) => (
-                <motion.div
-                  key={p.code}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.05 }}
-                  className="border-t border-border/50 pt-6"
-                >
-                  <div className="flex items-baseline gap-4 mb-3">
-                    <span className="font-mono text-xs text-primary">{p.code}</span>
-                    <h3 className="font-display text-xl lg:text-2xl font-medium">{p.label}</h3>
-                  </div>
-                  <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">{p.body}</p>
-                </motion.div>
-              ))}
-            </div>
+        </EditorialBand>
+        <EditorialBand id="research-communities" dark>
+          <EditorialHeading title="Connecting research communities." description="Convening innovators, researchers and industry to share knowledge and create opportunities for collaboration."/>
+          <div className="vm-impact-network">
+            <article className="vm-ed-tile" id="vx-international">
+              <img src="/editorial/vx-branded-keynote.webp" alt="A keynote speaker on the VX International stage with an audience and VX branded backdrop" loading="lazy" decoding="async" style={{objectPosition:"center 38%"}}/>
+              <span className="vm-ed-redline"/><h3>VX International</h3><p>Technology conference and business summit connecting founders, innovators, researchers and industry.</p><span className="vm-ed-tile-caption">Conference keynote · VX branded backdrop edit</span><a className="vm-ed-inline-link" href="https://vxsummit.com" target="_blank" rel="noopener noreferrer">Explore VX International</a>
+            </article>
+            <article className="vm-ed-tile" id="asset-vizion-alliance">
+              <img src="/editorial/asset-conference-networking.webp" alt="Delegates in conversation at the ASSET 2026 conference" loading="lazy" decoding="async" style={{objectPosition:"left center"}}/>
+              <span className="vm-ed-redline"/><h3>ASSET VIZION Alliance</h3><p>A separate international research and innovation initiative connecting academic, technical and industry communities.</p><span className="vm-ed-tile-caption">ASSET 2026 · Original conference photograph</span><a className="vm-ed-inline-link" href="https://vizionalliance.org" target="_blank" rel="noopener noreferrer">Explore the Alliance</a>
+            </article>
           </div>
-        </section></div></CinematicScene>
-
-        {/* CTA */}
-        <CinematicScene id="page-scene-5"><div className="marketing-scene-inner"><section className="border-t border-border/40">
-          <div className="container mx-auto px-6 lg:px-10 py-20 lg:py-28">
-            <div className="max-w-5xl mx-auto text-center">
-              <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground mb-6">
-                Engage
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-6xl font-semibold tracking-tight leading-[1.05]">
-                Building a consortium in
-                <span className="block text-primary">sensing, connectivity or autonomous AI?</span>
-              </h2>
-              <div className="mt-10 flex flex-wrap gap-4 justify-center">
-                <Link
-                  to="/contact"
-                  className="group inline-flex items-center gap-2 px-7 py-3 bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
-                >
-                  Start a conversation
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </Link>
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2 px-7 py-3 border border-border text-sm font-medium hover:bg-foreground/5 transition-colors"
-                >
-                  About the group
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section></div></CinematicScene>
-
-        <CinematicScene id="page-connect" footer><Footer /></CinematicScene>
-      </CinematicJourney>
-      </div>
-    </>
-  );
-};
-
-export default Impact;
+        </EditorialBand>
+        <EditorialBand id="page-scene-2">
+          <EditorialHeading title="Collaborative research & development" description="We welcome research organisations, industry and public bodies exploring connectivity, sensing and autonomous systems."/>
+          <div className="vm-ed-three">{collaborations.map(c=><div key={c.title}><h3>{c.title}</h3><p>{c.description}</p></div>)}</div>
+          <article className="vm-impact-uel" id="tisg">
+            <div><h3>TISG Ltd</h3><p className="vm-impact-status">Industry research &amp; development collaboration</p></div>
+            <div><p>VizionMinds founder Miracle Agholor has contributed to collaborative research and development with TISG Ltd as an AI and software specialist. His work has focused on applied AI systems, data and software architecture, and responsible AI governance in engineering contexts.</p><Link to="/research" className="vm-ed-inline-link">Explore our research</Link></div>
+          </article>
+          <details className="vm-impact-principles" id="page-scene-4"><summary>Our operating principles</summary><div className="vm-ed-list">
+            <div><h3>Outcome over output</h3><p>Measure engagements against the client problem they solve.</p></div>
+            <div><h3>Augment, do not displace</h3><p>Support engineering judgement with human approval and clear audit trails.</p></div>
+            <div><h3>Governance from day one</h3><p>Scope work against applicable regulatory and ethical frameworks.</p></div>
+            <div><h3>Long-horizon research</h3><p>Match research timelines to the complexity of the problem.</p></div>
+          </div></details>
+          <div id="page-scene-3" className="vm-impact-research-link"><Link to="/research" className="vm-ed-inline-link">Explore research questions and publications</Link></div>
+        </EditorialBand>
+        <EditorialBand dark id="page-scene-5"><div className="vm-ed-cta"><div><h2>Let’s build what comes next, together.</h2><p>Partner with VizionMinds to advance research, innovation and enterprise.</p></div><EditorialAction label="Start a conversation" href="/contact"/></div></EditorialBand>
+      </main>
+      <Footer compact hideInvitation/>
+    </div>
+  </>;
+}

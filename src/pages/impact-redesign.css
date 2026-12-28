@@ -1,0 +1,76 @@
+.vm-impact-enterprise{background:#f4f6f8!important}
+.vm-impact-enterprise .enterprise-innovation .container{width:100%;max-width:1536px;padding-inline:clamp(24px,5.8vw,88px)}
+.vm-impact-enterprise .enterprise-innovation .max-w-6xl{max-width:none}
+.vm-impact-enterprise .enterprise-innovation-heading h2{font-size:clamp(1.85rem,3.15vw,3.4rem);line-height:1.12;max-width:23ch}
+.vm-impact-enterprise .enterprise-innovation-programme{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,80px)}
+.vm-impact-enterprise .enterprise-innovation-programme h3{font-size:clamp(19px,1.9vw,26px);margin:0;line-height:1.25;color:#102339}
+.vm-impact-enterprise .enterprise-innovation-programme-copy{display:flex;flex-direction:column;gap:12px}
+.vm-impact-enterprise .enterprise-innovation-kicker{margin:0}
+.enterprise-innovation-targets{display:flex;align-items:center;gap:35px;margin-top:5px}
+.enterprise-innovation-targets>div{display:flex;align-items:baseline;gap:10px}
+.enterprise-innovation-targets strong{font-size:26px;font-weight:700;color:#0e5d9a}
+.enterprise-innovation-targets span{font-size:13px;color:#425970}
+.enterprise-innovation-note{font-size:12px!important;color:#53697a}
+.vm-impact-enterprise .enterprise-innovation-gallery{gap:22px}
+.vm-impact-enterprise .enterprise-innovation-image{aspect-ratio:1.6}
+.vm-impact-enterprise .enterprise-innovation-credit{font-size:12px}
+.vm-impact-network{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.vm-impact-network .vm-ed-tile{min-height:390px;padding:clamp(22px,3vw,42px)}
+.vm-impact-network .vm-ed-tile:before{background:linear-gradient(0deg,#061327f0,#061327b3 38%,#06132717 83%)}
+.vm-impact-network .vm-ed-tile h3{font-size:clamp(1.45rem,2.3vw,2.5rem)}
+.vm-impact-photo-gallery,.vm-impact-principles{margin-top:28px;border-block:1px solid #cad7e1}
+.vm-impact-photo-gallery summary,.vm-impact-principles summary{padding:16px 0;cursor:pointer;font-size:15px;font-weight:650;color:#164e7d}
+.vm-impact-photo-gallery>.research-photography{width:100%;max-width:none;padding:25px 0}
+.vm-impact-photo-gallery .research-photography .max-w-6xl{max-width:none}
+.vm-impact-photo-gallery .research-photo-header{display:none}
+.vm-impact-photo-gallery .research-photo-card{background:#fff;border-color:#cbd9e3}
+.vm-impact-photo-gallery .research-photo-title{color:#183652}
+.vm-impact-photo-gallery .research-photo-description{color:#43576b}
+.vm-impact-photo-gallery .research-photo-actions>*{color:#165a90}
+.vm-impact-photo-gallery .research-photo-dialog{color:#edf4ff}
+.vm-impact-photo-gallery .research-photo-dialog p{color:#bed0e2}
+.vm-impact-uel{margin-top:28px;padding-top:25px;display:grid;grid-template-columns:1fr 1.6fr;align-items:start;gap:26px;border-top:1px solid #cad7e1}
+.vm-impact-uel h3{font-size:23px;font-weight:650;letter-spacing:-.025em}
+.vm-impact-status{font-size:13px;color:#1b659a;margin-top:5px;font-weight:600}
+.vm-impact-uel>p{color:#43566b;line-height:1.6;font-size:16px}
+.vm-impact-principles>.vm-ed-list{padding-bottom:20px}
+.vm-impact-research-link{margin-top:22px}
+@media(max-width:767px){.vm-impact-enterprise .enterprise-innovation-programme,.vm-impact-network,.vm-impact-uel{grid-template-columns:1fr}.vm-impact-enterprise .enterprise-innovation-programme{gap:26px}.vm-impact-network .vm-ed-tile{min-height:340px}.enterprise-innovation-targets{gap:23px;flex-wrap:wrap}.enterprise-innovation-targets>div{gap:6px}}
+/* Documentary images stay separate from the caption and description so the
+   original event branding and the people are visible without a dark overlay. */
+.vm-impact-network .vm-ed-tile{min-height:0;justify-content:flex-start;display:grid;grid-template-rows:auto auto auto 1fr auto auto;padding:0 0 30px;background:#102336}
+.vm-impact-network .vm-ed-tile::before{display:none}
+.vm-impact-network .vm-ed-tile img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;z-index:auto;background:#081627;margin-bottom:26px;transform:none!important}
+.vm-impact-network .vm-ed-tile>:not(img){margin-left:clamp(20px,3vw,34px);margin-right:clamp(20px,3vw,34px)}
+.vm-impact-network .vm-ed-tile h3{max-width:none}
+.vm-impact-network .vm-ed-tile .vm-ed-inline-link{align-self:end;justify-self:start}
+@media(max-width:767px){.vm-impact-network .vm-ed-tile{min-height:0;padding-bottom:24px}.vm-impact-network .vm-ed-tile img{margin-bottom:20px}}
+#tisg{scroll-margin-top:95px}
+#tisg>div:last-child{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+#tisg>div:last-child p{color:#43566b;line-height:1.6;font-size:16px;margin:0}
+
+/* Purposeful documentary photographs belong with the university activity. */
+.vm-academic-partnerships{margin-top:clamp(48px,7vw,94px);padding-top:clamp(32px,4.5vw,60px);border-top:1px solid #cad7e1}
+.vm-university-story{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,4vw,64px);align-items:center}
+.vm-university-story .vm-ed-figure>div{aspect-ratio:4/3}
+.vm-university-story .vm-ed-figure img{object-fit:cover;object-position:center 45%;height:100%}
+.vm-university-copy{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.vm-university-copy h3{font-family:Orbitron,"Space Grotesk",sans-serif;font-size:clamp(1.5rem,2.4vw,2.5rem);font-weight:650;line-height:1.18;letter-spacing:-.035em;color:#102339;margin:0}
+.vm-university-copy p:not(.vm-impact-status),.vm-mmu-facilities>p,.vm-mmu-facility-list p{color:#43566b;font-size:16px;line-height:1.6;margin:0}
+.vm-university-copy .vm-impact-status{margin:0;font-size:14px}
+.vm-university-mmu{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(32px,5vw,76px);margin-top:clamp(35px,5vw,68px);padding-top:clamp(30px,4vw,56px);border-top:1px solid #cad7e1;align-items:start}
+.vm-mmu-facilities{background:#e9eff5;padding:clamp(20px,3vw,40px);border-top:3px solid #0a6dcc;min-width:0}
+.vm-mmu-facilities h4{font-size:clamp(20px,2vw,26px);font-weight:650;line-height:1.2;margin:0 0 10px}
+.vm-mmu-facility-list{margin:20px 0}
+.vm-mmu-facility-list>div{border-top:1px solid #c9d5e1;padding:13px 0}
+.vm-mmu-facility-list h5{font-size:17px;font-weight:650;margin-bottom:4px;color:#183650}
+.vm-university-links{display:flex;flex-wrap:wrap;gap:14px 20px}
+.vm-mmu-facilities p.vm-mmu-note{font-size:13px;line-height:1.55;margin-top:18px;color:#4e6172}
+@media(max-width:767px){.vm-university-story,.vm-university-mmu{grid-template-columns:1fr;gap:24px}.vm-university-story .vm-ed-figure>div{aspect-ratio:4/3}}
+@media(min-width:1024px){.vm-impact-page .vm-ed-hero-copy{max-width:min(720px,58%)}}
+
+/* Openly licensed documentary campus photography; preserve the full frame. */
+.vm-mmu-campus-photo{width:100%;margin:14px 0 0;min-width:0}
+.vm-mmu-campus-photo img{display:block;width:100%;height:auto;aspect-ratio:1000/667;object-fit:contain;background:#e9eff5}
+.vm-mmu-campus-photo figcaption{margin-top:9px;font-size:13px;line-height:1.55;color:#586a7a}
+.vm-mmu-campus-photo figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}

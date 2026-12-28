@@ -1,14 +1,13 @@
-import { MotionRouteHero } from "@/components/ui/motion-route-hero";
+import { EditorialHero, EditorialBand, EditorialHeading, EditorialFigure, EditorialAction } from "@/components/ui/editorial-page";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link, useLocation } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { ChevronDown, Check, Copy } from "lucide-react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/ui/footer-section";
-import { CinematicJourney, CinematicScene } from "@/components/ui/cinematic-journey";
+
 import { researchDirections, researchThemes, collaborationTypes, type ResearchDirection } from "@/data/research-directions";
-import { supabase } from "@/integrations/supabase/client";
 import "./research.css";
 
 const companyEmail = "miracle.agholor@viziontechnology.com";
@@ -87,6 +86,9 @@ export default function Research() {
     if (!configured) { setStatus("email"); return; }
     setStatus("sending");
     try {
+      // Load the backend only when the site actually has its configuration.
+      // Public research content and the email preparation fallback must render independently.
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase.functions.invoke("send-contact-message", {
         body: { name: proposal.name.trim(), email: proposal.email.trim(), company: proposal.company.trim(), subject: "Research challenge: " + proposal.title.trim(), message: brief },
       });
@@ -110,14 +112,36 @@ export default function Research() {
       <meta name="description" content="Explore VizionMinds research questions across agentic AI, RF, digital twins, renewable energy, drones and space intelligence. Propose a research collaboration." />
       <link rel="canonical" href="https://www.viziontechnology.com/research" />
     </Helmet>
-    <div className="research-page min-h-screen bg-background">
+    <div className="research-page vm-editorial-page vm-research-page">
       <Navigation />
-      <CinematicJourney continuous calm showRail={false}>
         <main>
-          <MotionRouteHero eyebrow="Research & innovation" title="Better questions." accent="Better technology." description="Investigating the challenges that shape intelligent, resilient systems — from the circuit to the connected world." image="/cinematic-chip.webp" label="Electronics research · Concept visualisation" actions={[{label:"Explore research questions",href:"#questions"},{label:"Propose a challenge",href:"#propose"}]}/>
-          <CinematicScene id="questions">
-            <div className="research-inner research-section">
-              <div className="research-section-heading"><h2>Research questions</h2><p>Our areas of inquiry and proposed investigations. Development stages are distinguished from validated results.</p></div>
+          <EditorialHero title="Questions that become technology." description="Research, experimentation and physical validation across intelligent and connected systems." image="/editorial/research-hero.webp" caption="RF laboratory concept visualisation" actions={[{label:"Explore research areas",href:"#research-disciplines"},{label:"Propose a research question",href:"#propose"}]}/>
+          <EditorialBand id="research-disciplines">
+            <EditorialHeading title="Research across disciplines" description="From connected infrastructure to sensing and autonomous systems, explore the engineering questions shaping our research."/>
+            <div className="vm-ed-gallery">
+              {[
+                {name:"Connected intelligence",image:"/hero-concepts/infrastructure.webp",filter:"Sensing & connectivity",caption:"5G & 6G network resilience, intelligent connectivity and space communications"},
+                {name:"Sensing & physical systems",image:"/cinematic-chip.webp",filter:"Sensing & connectivity",caption:"RF sensing, electronics and signal reconstruction"},
+                {name:"Autonomous systems",image:"/hero-concepts/drone.webp",filter:"Applied engineering",caption:"Drone technology, energy and embedded systems"},
+              ].map(item=><a className="vm-ed-tile" href="#questions" key={item.name} onClick={()=>{setTheme(item.filter);setExpanded(null);}}><img src={item.image} alt="" loading="lazy" decoding="async"/><h3>{item.name}</h3><p>{item.caption}</p><span className="vm-ed-tile-caption">Concept visualisation</span></a>)}
+            </div>
+          </EditorialBand>
+          <EditorialBand dark id="research-evidence">
+            <EditorialHeading title="From research to evidence"/>
+            <div className="vm-ed-split">
+              <EditorialFigure src="/research-photos/renewable-lab.webp" alt="Photovoltaic panels, test instruments and engineering workstations seen during a laboratory visit" caption="Renewable energy laboratory visit · Original photograph"/>
+              <div className="vm-ed-list">
+                <div><h3>Research questions</h3><p>Define meaningful, testable questions based on engineering needs.</p></div>
+                <div><h3>Prototypes</h3><p>Develop systems through focused experimentation. Our existing digital twin platform is in development.</p></div>
+                <div><h3>Validation</h3><p>Evaluate measurement, repeatability and real-world performance. Software testing and physical trials are distinguished.</p></div>
+                <div><h3>Industry collaboration</h3><p>Our founder's collaborative research with TISG Ltd brings experience in applied AI, software engineering and AI governance.</p><Link className="vm-ed-inline-link" to="/impact#tisg">Explore TISG collaboration</Link></div>
+                <div><h3>Academic collaboration</h3><p>Enterprise 360 with Manchester Metropolitan University and the University of Uyo, alongside practical training and Maker Club engagement at the University of East London.</p><Link className="vm-ed-inline-link" to="/impact#academic-partnerships">Explore university collaboration</Link></div>
+                <div><Link className="vm-ed-inline-link" to="/platforms/digital-twin#evidence">Explore project evidence</Link></div>
+              </div>
+            </div>
+          </EditorialBand>
+          <EditorialBand id="questions" className="vm-research-question-band">
+            <EditorialHeading title="Research questions" description="Explore proposed investigations and their evaluation criteria. Share a related challenge with our team."/>
               <div className="research-filters" aria-label="Filter research questions">
                 {researchThemes.map(t=><button type="button" key={t} aria-pressed={theme===t} onClick={()=>{setTheme(t);setExpanded(null);}}>{t}</button>)}
               </div>
@@ -138,17 +162,29 @@ export default function Research() {
                   </article>;
                 })}
               </div>
-              <div className="research-evidence-link"><p>Explore the current digital twin project and its development milestones.</p><Link to="/#projects-evidence">Projects &amp; evidence</Link></div>
+              <div className="research-evidence-link"><p>Explore the current digital twin project and its development milestones.</p><Link to="/platforms/digital-twin#evidence">Projects &amp; evidence</Link></div>
+          </EditorialBand>
+          <EditorialBand id="publications" className="vm-publications-band">
+            <EditorialHeading title="Publications & research outputs" description="Selected journal and conference research by Miracle Agholor and collaborators. Open the source records for authorship, affiliations and full details."/>
+            <div className="vm-publication-list">
+              {[
+                {title:"AI-Enabled Wake Scheduling for Low-Power IoT Devices: Simulated Benchmarks for Event-Driven NB-IoT Traffic and Beam-Sweep Paging",venue:"Telecom · 2026",link:"https://www.mdpi.com/2673-4001/7/6/157"},
+                {title:"Wireless Power Transfer Scheduling and Aperture Sharing for FR3 Ultra-Massive MIMO 6G Base Stations: A Reproducible Benchmark of Heuristic and Learning-Based Policies",venue:"Telecom · 2026",link:"https://www.mdpi.com/2673-4001/7/6/153"},
+                {title:"Green Radio Frequency–Free-Space Optics Subsystem Design Considerations for Energy-Aware 5G/6G Satellite-Cellular-Wi-Fi Applications",venue:"APCCAS · 2026 · Lead author: Mfonobong Uko; co-author: Miracle Agholor",link:"https://epapers2.org/apccas2026/ESR/session_view.php?session_id=38",status:"Conference paper",linkLabel:"View programme"},
+                {title:"Decentralized Healthcare Crowdfunding: Leveraging Smart Contracts for Global Medical Research and Treatment",venue:"IEEE 3ICT · 2024",link:"https://uel-repository.worktribe.com/output/440358"},
+              ].map(p=><article key={p.link}><div><p className="vm-publication-venue">{p.venue}</p><h3>{p.title}</h3></div><span className={"vm-published-status"+(p.status?" vm-conference-status":"")}>{p.status||"Published"}</span><a className="vm-ed-inline-link" href={p.link} target="_blank" rel="noopener noreferrer">{p.linkLabel||"View publication"}</a></article>)}
             </div>
-          </CinematicScene>
+          </EditorialBand>
           <section className="research-collaboration" id="propose" ref={formSection}>
             <div className="research-inner research-proposal-layout">
               <div className="research-proposal-copy">
                 <p className="research-kicker">Collaborate with us</p>
-                <h2>Bring us a<br/><em>research challenge.</em></h2>
+                <h2>Bring us a <br/><em>research challenge.</em></h2>
                 <p>Universities, researchers, founders and industry teams are invited to share a question, problem or proposed research collaboration.</p>
                 <div className="research-partners">
                   <Link to="/about"><strong>VizionMinds Technology Group</strong><span>Applied research and engineering</span></Link>
+                  <Link to="/impact#manchester-metropolitan-university"><strong>Manchester Metropolitan University</strong><span>Research collaboration and Enterprise 360</span></Link>
+                  <Link to="/impact#university-of-east-london"><strong>University of East London</strong><span>Maker Club, training and knowledge exchange</span></Link>
                   <Link to="/impact#asset-vizion-alliance"><strong>ASSET VIZION Alliance</strong><span>Academic and research collaboration</span></Link>
                   <Link to="/impact#vx-international"><strong>VX International</strong><span>Knowledge exchange and innovation engagement</span></Link>
                 </div>
@@ -179,8 +215,7 @@ export default function Research() {
             </div>
           </section>
         </main>
-        <CinematicScene id="connect" footer><Footer compact/></CinematicScene>
-      </CinematicJourney>
+        <Footer compact/>
     </div>
   </>;
 }

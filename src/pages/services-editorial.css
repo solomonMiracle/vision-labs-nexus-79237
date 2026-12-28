@@ -24,3 +24,27 @@
 .services-editorial .cinematic-scene:has(.service-discipline) .cinematic-scene-shade{background:radial-gradient(ellipse at 80% 15%,rgba(27,61,96,.23),transparent 50%)}
 .services-editorial .cinematic-scene:has(.service-training-panel) .cinematic-scene-shade{background:linear-gradient(135deg,#101827,transparent)}
 @media(max-width:767px){.service-discipline-heading,.service-capabilities-grid,.service-training-panel{grid-template-columns:1fr}.service-discipline-reversed .service-discipline-image{order:0}.service-discipline-nav a{min-width:100%;padding:12px 0}.services-intro-art{opacity:.47}.services-intro-shade{background:linear-gradient(90deg,#080c12bd,#080c1240),linear-gradient(0deg,#080c12,transparent 38%)}.services-hero-caption{margin-top:20px}.service-discipline-heading{gap:22px}}
+
+/* New light/dark service route; legacy styles remain isolated to their old class. */
+.vm-service-tabs{border-bottom:1px solid #d1dce4;background:#fff}
+.vm-service-tabs nav{display:flex;justify-content:space-between;gap:22px;overflow-x:auto;padding-block:17px;font-size:14px;font-weight:600;white-space:nowrap;color:#133d62}
+.vm-service-tabs a:hover{color:#096fca;text-decoration:underline}
+.vm-service-directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3.5vw,48px)}
+.vm-service-directory>div>h3{font-size:19px;font-weight:700;line-height:1.3;padding-bottom:15px;border-bottom:2px solid #2c719e}
+.vm-service-detail{border-bottom:1px solid #d1dce5}
+.vm-service-detail summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;padding:16px 0;cursor:pointer;list-style:none;font-weight:600;font-size:15px}
+.vm-service-detail summary::-webkit-details-marker{display:none}
+.vm-service-detail small{grid-row:2;grid-column:1;font-size:12px;color:#536677;font-weight:400}
+.vm-service-plus{grid-column:2;grid-row:1/3;color:#096fca;font-size:24px;line-height:1;font-weight:400}
+.vm-service-detail[open] .vm-service-plus{transform:rotate(45deg)}
+.vm-service-detail>div{padding:0 0 18px;color:#405366;font-size:15px;line-height:1.55}
+.vm-service-detail ul{margin:12px 0 0;padding-left:18px;list-style:disc}
+.vm-service-detail li{margin-block:5px}
+.vm-service-training-line{border-top:1px solid #cfdde7;margin-top:34px;padding-top:23px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.vm-service-training-line h3{font-size:20px;font-weight:650;margin-bottom:8px}
+.vm-service-training-line p{font-size:15px;color:#405366;line-height:1.5}
+.vm-service-film-intro{padding-block:38px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.vm-service-film-intro h2{font-family:Orbitron,"Space Grotesk",sans-serif;font-size:clamp(1.8rem,3vw,3rem);font-weight:650;letter-spacing:-.04em;line-height:1.15;margin-bottom:10px}
+.vm-service-film-intro p{color:#c6d5e3;font-size:16px}
+.vm-service-process svg{color:#126fb8;margin-bottom:12px}
+@media(max-width:767px){.vm-service-directory{grid-template-columns:1fr;gap:28px}.vm-service-training-line,.vm-service-film-intro{flex-direction:column;align-items:flex-start}.vm-service-tabs nav{justify-content:initial;gap:24px}}

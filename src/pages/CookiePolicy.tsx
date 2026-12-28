@@ -16,7 +16,7 @@ const sections = [
 ];
 
 const inventory = [
-  { name: "cookie-consent", provider: "VizionMinds · local storage", purpose: "Records your privacy selection and prevents unnecessary repeat prompts.", lifetime: "Choice expires after 90 days. The record is replaced on renewal or removed when you clear site storage.", category: "Essential" },
+  { name: "cookie-consent / vm_cookie_consent", provider: "VizionMinds · local storage, first-party cookie and session storage", purpose: "Records your privacy selection so it is respected across pages and visits; keeps a session fallback if persistent storage is restricted.", lifetime: "90 days when persistent storage is available. The fallback lasts for your current browser session (or current page when storage is blocked). Clear site data to remove saved choices.", category: "Essential" },
   { name: "sb-<project-ref>-auth-token", provider: "Supabase Auth · local storage / preview auth storage", purpose: "Maintains an authenticated session if you sign in to a feature that requires an account.", lifetime: "Session-dependent. Sign out or clear site storage to remove the locally saved session.", category: "Essential · if signed in" },
   { name: "voiceProvider", provider: "VizionMinds · local storage", purpose: "Remembers your chosen voice assistant provider when you permit preference storage and make a selection.", lifetime: "Until consent expires, is withdrawn, or site storage is cleared. Expired preferences are disregarded and cleared when the app next checks consent.", category: "Optional · preferences" },
 ];
@@ -49,7 +49,7 @@ export default function CookiePolicy() {
             <p className="vm-policy-kicker"><Link to="/">Home</Link><span aria-hidden="true">/</span> Cookie Policy</p>
             <h1 className="font-display">Cookie Policy</h1>
             <p className="vm-policy-intro">Understand how VizionMinds Technology Group uses cookies and similar technologies, and control what is stored on your device.</p>
-            <p className="vm-policy-date">Last updated: 26 December 2026</p>
+            <p className="vm-policy-date">Last updated: 28 December 2026</p>
           </div>
         </header>
         <div className="container mx-auto px-6 lg:px-10">
@@ -108,7 +108,7 @@ export default function CookiePolicy() {
                   <li><strong>Reject optional:</strong> keeps essential storage only and removes the saved voice assistant preference.</li>
                   <li><strong>Manage preferences:</strong> select whether optional preference storage is enabled, then save your choice.</li>
                 </ul>
-                <p>You can change or withdraw your choice at any time using Cookie settings in the footer. Your selection is valid for {CONSENT_DAYS} days; after that, the website asks you again. You may also delete cookies and local storage using your browser settings. Clearing essential storage may sign you out or reset your browser preferences.</p>
+                <p>You can change or withdraw your choice at any time using Cookie settings in the footer. Your selection is valid for {CONSENT_DAYS} days when persistent browser storage is available; after that, the website asks you again. If your browser blocks persistent storage, the website remembers the selection for the session where possible. You may also delete cookies and local storage using your browser settings. Clearing essential storage may sign you out or reset your browser preferences.</p>
                 <button type="button" className="vm-cookie-button" onClick={openCookieSettings}>Manage cookie settings</button>
               </section>
               <section id="policy-updates">

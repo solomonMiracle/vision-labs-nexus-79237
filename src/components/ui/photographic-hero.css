@@ -1,0 +1,147 @@
+/* Photography-led introduction. Original brand, live type, no baked-in UI. */
+.vm-photo-hero { height: 290svh; position: relative; background: #0b1420; isolation: isolate; }
+.vm-photo-stage { --photo-ink:#fff; --photo-muted:#e3eaf4; --photo-button:#f4f6f8; --photo-button-ink:#071326; --photo-rule:#f7fafc; --photo-dim:rgba(255,255,255,.28); position:sticky; top:0; height:100svh; min-height:520px; overflow:hidden; color:var(--photo-ink); background:#0b1420; display:flex; align-items:center; isolation:isolate; }
+.vm-photo-light { --photo-ink:#07172e; --photo-muted:#243750; --photo-button:#07172e; --photo-button-ink:white; --photo-rule:#091b34; --photo-dim:rgba(7,23,46,.3); }
+.vm-photo-stage.vm-photo-light { background:#f2f5f8; }
+.vm-photo-art,.vm-photo-shot,.vm-photo-camera,.vm-photo-shade,.vm-photo-shot>.vm-photo-light { position:absolute; inset:0; pointer-events:none; }
+.vm-photo-art{ z-index:-1; overflow:hidden; }
+.vm-photo-shot{ overflow:hidden; background:#0b1420; }
+.vm-photo-shot-robotics{background:#eff1f3}
+.vm-photo-camera{ transform-origin:76% 45%; overflow:hidden; }
+.vm-photo-image,.vm-photo-video { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; object-position:center; }
+.vm-photo-image{transform-origin:75% 50%;animation:vm-photo-dolly 9s cubic-bezier(.2,.68,.4,1) both;will-change:transform}
+.vm-photo-shot-drone .vm-photo-image { animation-name:vm-photo-flight; }
+.vm-photo-shot-infrastructure .vm-photo-image{animation-name:vm-photo-architecture}
+.vm-photo-shot-digital-twin .vm-photo-image{animation-name:vm-photo-tracking}
+.vm-photo-stage[data-playing=false] .vm-photo-image,.vm-photo-stage[data-playing=false] .vm-photo-shot>.vm-photo-light{animation-play-state:paused}
+@keyframes vm-photo-dolly{from{transform:scale(1.015) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1%,.2%,0)}}
+@keyframes vm-photo-flight{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.075) translate3d(-1.4%,-.8%,0)}}
+@keyframes vm-photo-architecture{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.075) translate3d(-1.25%,-.65%,0)}}
+@keyframes vm-photo-tracking{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.11) translate3d(-1.5%,-1%,0)}}
+.vm-photo-video{opacity:0;transition:opacity .22s}
+.vm-photo-video.is-ready{opacity:1}
+.vm-photo-shade{background:linear-gradient(90deg,rgba(5,13,23,.74) 0%,rgba(5,13,23,.44) 36%,rgba(5,13,23,.04) 72%,transparent),linear-gradient(0deg,rgba(4,11,18,.55),transparent 20%),linear-gradient(180deg,rgba(4,11,18,.22),transparent 18%)}
+.vm-photo-shot-robotics .vm-photo-shade{background:linear-gradient(90deg,rgba(248,249,250,.9) 0%,rgba(248,249,250,.67) 34%,rgba(248,249,250,.05) 59%,transparent),linear-gradient(0deg,rgba(242,246,249,.62),transparent 20%)}
+.vm-photo-shot-microchip .vm-photo-shade{background:linear-gradient(90deg,rgba(3,7,12,.65),rgba(3,7,12,.24) 44%,transparent 70%),linear-gradient(0deg,rgba(3,7,12,.7),transparent 25%)}
+.vm-photo-shot>.vm-photo-light{opacity:0;mix-blend-mode:screen}
+.vm-photo-shot-microchip>.vm-photo-light { background:radial-gradient(ellipse at 78% 43%,#3b92ff55,transparent 22%); animation:vm-photo-glow 4.8s ease-in-out infinite alternate; }
+.vm-photo-shot-infrastructure>.vm-photo-light,.vm-photo-shot-digital-twin>.vm-photo-light{background:linear-gradient(111deg,transparent 45%,#8bcfff16 52%,#81bfff3d 54%,transparent 62%);animation:vm-photo-scan 6s ease-in-out infinite;transform:translateX(100%)}
+@keyframes vm-photo-glow{0%{opacity:.05}100%{opacity:.68}}
+@keyframes vm-photo-scan{0%{opacity:0;transform:translateX(-35%)}45%{opacity:.55}100%{opacity:0;transform:translateX(35%)}}
+.vm-photo-content{width:100%;max-width:1536px;margin:auto;padding:0 clamp(25px,5vw,88px);position:relative;z-index:2}
+.vm-photo-copy{max-width:min(680px,48vw);padding:82px 0 90px}
+.vm-photo-copy :is(h1,h2){font-family:Orbitron,"Space Grotesk",sans-serif;font-size:clamp(2.8rem,5.05vw,5.6rem);line-height:1.13;font-weight:650;letter-spacing:-.052em;margin:0;color:inherit;text-wrap:balance}
+.vm-photo-copy p{max-width:34rem;font-family:"Space Grotesk",sans-serif;font-size:clamp(1.12rem,1.58vw,1.55rem);line-height:1.48;font-weight:400;color:var(--photo-muted);margin:24px 0 35px;letter-spacing:-.02em}
+.vm-photo-redline{display:block;width:64px;height:3px;background:#d82e33;margin-top:26px}
+.vm-photo-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 24px;font-family:"Space Grotesk",sans-serif}
+.vm-photo-primary{display:inline-flex;align-items:center;gap:20px;min-height:52px;padding:13px 22px;background:var(--photo-button);color:var(--photo-button-ink);font-size:15px;font-weight:600;border-radius:3px;transition:filter .2s}
+.vm-photo-primary:hover{filter:brightness(.88)}
+.vm-photo-secondary{display:inline-flex;align-items:center;min-height:42px;color:inherit;border-bottom:1px solid var(--photo-dim);font-size:15px;font-weight:500}
+.vm-photo-secondary:hover{border-bottom-color:currentColor}
+.vm-photo-concept{position:absolute;right:clamp(25px,5vw,88px);bottom:91px;z-index:2;font:12px "Space Grotesk",sans-serif;color:var(--photo-muted);text-shadow:0 1px 3px #0002;pointer-events:none}
+.vm-photo-controls{position:absolute;z-index:4;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:15px clamp(25px,5vw,88px) 23px;color:inherit}
+.vm-photo-control-left{display:flex;align-items:center;gap:16px;flex-shrink:0}
+.vm-photo-play,.vm-photo-motion,.vm-photo-next{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:500 12px "Space Grotesk",sans-serif;white-space:nowrap}
+.vm-photo-motion,.vm-photo-next{border-left:1px solid var(--photo-dim);padding-left:16px}
+.vm-photo-motion[aria-pressed=true]{font-weight:650}
+.vm-photo-motion:disabled{cursor:default;opacity:.85}
+.vm-photo-chapters{display:flex;align-items:center;gap:clamp(12px,2vw,31px)}
+.vm-photo-chapters button{position:relative;display:flex;align-items:flex-start;flex-direction:column;gap:7px;min-height:44px;justify-content:center;color:inherit;font:500 12px "Space Grotesk",sans-serif;opacity:.65;white-space:nowrap}
+.vm-photo-chapters button.active,.vm-photo-chapters button:hover{opacity:1}
+.vm-photo-chapter-line{height:2px;width:100%;background:var(--photo-dim);border-radius:2px;position:relative;overflow:hidden}
+.vm-photo-chapters button.active .vm-photo-chapter-line:before{content:"";position:absolute;inset:0;background:var(--photo-rule);transform-origin:left;animation:vm-photo-timer 6s linear both}
+.vm-photo-stage[data-playing=false] .vm-photo-chapters button.active .vm-photo-chapter-line:before{animation:none;transform:none}
+@keyframes vm-photo-timer{from{transform:scaleX(.03)}to{transform:scaleX(1)}}
+.vm-photo-hero :is(button,a):focus-visible{outline:2px solid #1688f4;outline-offset:5px}
+.vm-photo-hero-reduced{height:auto;min-height:100svh}
+.vm-photo-hero-reduced .vm-photo-stage{position:relative;min-height:100svh;height:auto}
+.vm-photo-hero-reduced .vm-photo-image,.vm-photo-hero-reduced .vm-photo-shot>.vm-photo-light{animation:none!important}
+@media(max-width:1000px){
+ .vm-photo-copy{max-width:54vw}
+ .vm-photo-copy :is(h1,h2){font-size:clamp(2.65rem,5.5vw,4.4rem)}
+ .vm-photo-controls{gap:12px;flex-wrap:wrap}
+ .vm-photo-chapters{gap:12px}
+ .vm-photo-chapter-label{font-size:11px}
+}
+@media(max-width:767px){
+ .vm-photo-hero{height:245svh}
+ .vm-photo-hero-reduced{height:auto;min-height:100svh}
+ .vm-photo-stage{display:flex;align-items:flex-end;min-height:560px}
+ .vm-photo-art{inset:0 0 0;overflow:hidden}
+ .vm-photo-camera{inset:0 0 28%;transform-origin:70% 30%}
+ .vm-photo-image,.vm-photo-video{object-position:73% center}
+ .vm-photo-shot-drone .vm-photo-image{object-position:72% 38%}
+ .vm-photo-shot-digital-twin .vm-photo-image{object-position:64% center}
+ .vm-photo-shot-infrastructure .vm-photo-image{object-position:78% center}
+ .vm-photo-shade,.vm-photo-shot-microchip .vm-photo-shade{background:linear-gradient(180deg,rgba(5,13,23,.12),transparent 18%,transparent 37%,rgba(5,13,23,.65) 53%,#09121d 71%,#09121d)}
+ .vm-photo-shot-robotics .vm-photo-shade{background:linear-gradient(180deg,rgba(245,247,249,.18),transparent 22%,transparent 38%,rgba(245,247,249,.75) 52%,#f5f7f9 72%)}
+ .vm-photo-content{margin:0;width:100%;padding:0 25px 118px}
+ .vm-photo-copy{padding:0;max-width:100%}
+ .vm-photo-copy :is(h1,h2){font-size:clamp(2rem,8.75vw,3.5rem);line-height:1.13;letter-spacing:-.04em;text-wrap:balance}
+ .vm-photo-copy p{font-size:17px;margin:13px 0 18px;line-height:1.43;max-width:36rem}
+ .vm-photo-redline{width:44px;height:2px;margin-top:15px}
+ .vm-photo-actions{gap:8px 18px}
+ .vm-photo-primary{font-size:13px;min-height:46px;padding:10px 13px;gap:10px}
+ .vm-photo-primary svg{width:15px}
+ .vm-photo-secondary{font-size:13px;min-height:38px}
+ .vm-photo-controls{padding:7px 25px max(12px,env(safe-area-inset-bottom));flex-direction:column;align-items:stretch;gap:4px}
+ .vm-photo-control-left{justify-content:space-between;gap:8px}
+ .vm-photo-play,.vm-photo-motion,.vm-photo-next{min-height:44px;font-size:11px}
+ .vm-photo-motion{padding-left:8px}
+ .vm-photo-next{padding:0;border:none}
+ .vm-photo-chapters{gap:8px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .vm-photo-chapters button{min-height:34px;white-space:normal;gap:5px}
+ .vm-photo-chapter-label{font-size:9px;line-height:1.08}
+ .vm-photo-concept{font-size:10px;bottom:auto;top:76px;right:25px}
+}
+@media(max-width:767px) and (max-height:700px){
+ .vm-photo-content{padding-bottom:111px}
+ .vm-photo-copy :is(h1,h2){font-size:clamp(1.75rem,7.9vw,2.9rem)}
+ .vm-photo-copy p{font-size:15px;margin:10px 0 12px}
+ .vm-photo-camera{inset:0 0 32%}
+ .vm-photo-redline{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.vm-photo-image,.vm-photo-shot>.vm-photo-light,.vm-photo-chapter-line:before{animation:none!important}.vm-photo-video{display:none}}
+html:has(.vm-photo-hero),body:has(.vm-photo-hero){overflow-x:clip}
+
+/* Approved Design 2: one viewport, then a clean and persistent white control strip.
+   The page scrolls normally into the flagship story rather than holding the visitor. */
+.vm-photo-hero,.vm-photo-hero-reduced{height:auto;min-height:0;background:#fff}
+.vm-photo-stage,.vm-photo-hero-reduced .vm-photo-stage{position:relative;top:auto;height:calc(100svh - 72px);min-height:520px}
+.vm-photo-controls{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;min-height:72px;padding:11px clamp(25px,5vw,88px);background:#fff;color:#081b32;border-bottom:1px solid #e1e7ed;--photo-dim:#d6dfe7;--photo-rule:#d82e33}
+.vm-photo-control-left{justify-self:start}
+.vm-photo-motion{justify-self:end;border:0;padding:0}
+.vm-photo-play:disabled{opacity:.45;cursor:default}
+.vm-photo-chapters{justify-content:center;gap:clamp(12px,2vw,29px)}
+.vm-photo-chapters button{min-width:76px;color:#20374e;opacity:.8}
+.vm-photo-chapters button.active{color:#071a31;opacity:1}
+.vm-photo-chapters button.active .vm-photo-chapter-line:before{animation:vm-photo-timer 6s linear both}
+.vm-photo-controls[data-playing=false] .vm-photo-chapters button.active .vm-photo-chapter-line:before{animation:none;transform:none}
+.vm-photo-copy{padding:75px 0 42px}
+.vm-photo-concept{bottom:19px}
+.vm-photo-shot-robotics .vm-photo-shade{background:linear-gradient(90deg,rgba(250,251,252,.91) 0%,rgba(250,251,252,.65) 34%,rgba(250,251,252,.04) 60%,transparent)}
+@media(max-width:1000px){.vm-photo-controls{gap:12px}.vm-photo-chapters{gap:13px}.vm-photo-chapters button{min-width:48px}}
+@media(max-width:767px){
+ .vm-photo-stage,.vm-photo-hero-reduced .vm-photo-stage{height:calc(100svh - 104px);min-height:535px}
+ .vm-photo-content{padding:0 25px 40px}
+ .vm-photo-copy{padding:0}
+ .vm-photo-controls{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:3px 25px 11px;min-height:90px}
+ .vm-photo-control-left{grid-column:1;grid-row:1}
+ .vm-photo-motion{grid-column:2;grid-row:1}
+ .vm-photo-chapters{grid-column:1/-1;grid-row:2;display:grid;gap:9px;grid-template-columns:repeat(5,minmax(0,1fr))}
+ .vm-photo-chapters button{min-width:0;min-height:33px}
+ .vm-photo-chapter-label{font-size:10px;line-height:1.15}
+ .vm-photo-shot-robotics .vm-photo-shade{background:linear-gradient(180deg,rgba(245,247,249,.18),transparent 22%,transparent 37%,rgba(245,247,249,.75) 53%,#f5f7f9 72%)}
+ .vm-photo-concept{bottom:auto;top:76px}
+}
+@media(max-width:767px) and (max-height:700px){.vm-photo-stage,.vm-photo-hero-reduced .vm-photo-stage{min-height:520px}.vm-photo-content{padding-bottom:35px}}
+
+/* Sixth slide uses the same existing carousel controls and a restrained daylight dolly. */
+.vm-photo-shot-software{background:#eff1f3}
+.vm-photo-shot-software .vm-photo-shade{background:linear-gradient(90deg,#f2f4f7ed 0%,#f2f4f7bd 27%,#f2f4f726 49%,transparent 71%)}
+.vm-photo-stage[data-scene=software] .vm-photo-copy{max-width:min(625px,47vw)}
+.vm-photo-stage[data-scene=software] .vm-photo-copy h1{font-size:clamp(2.5rem,4.35vw,4.9rem)}
+.vm-photo-stage[data-scene=software] .vm-photo-primary{background:#096fca;color:white}
+.vm-photo-shot-software .vm-photo-image{object-position:64% center}
+.vm-photo-chapters button{min-width:0}
+@media(max-width:767px){.vm-photo-chapters{grid-template-columns:repeat(6,minmax(0,1fr))}.vm-photo-chapter-label{font-size:9px;overflow-wrap:anywhere}.vm-photo-stage[data-scene=software] .vm-photo-copy{max-width:100%}.vm-photo-stage[data-scene=software] .vm-photo-copy h1{font-size:clamp(1.9rem,7.8vw,3.25rem)}.vm-photo-shot-software .vm-photo-shade{background:linear-gradient(180deg,transparent 15%,transparent 34%,#f5f7f9b8 52%,#f5f7f9 72%)}.vm-photo-shot-software .vm-photo-image{object-position:77% center}}

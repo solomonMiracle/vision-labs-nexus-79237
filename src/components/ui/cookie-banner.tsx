@@ -3,15 +3,14 @@ import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "./dialog";
 import { Switch } from "./switch";
-import { CookieConsent, CONSENT_CHANGED, CONSENT_DAYS, CONSENT_KEY, OPEN_COOKIE_SETTINGS, clearUnconsentedPreferences, getCookieConsent, setCookieConsent } from "@/lib/cookie-consent";
+import { ConsentPersistence, CookieConsent, CONSENT_CHANGED, CONSENT_DAYS, CONSENT_KEY, OPEN_COOKIE_SETTINGS, clearUnconsentedPreferences, getCookieConsent, setCookieConsent } from "@/lib/cookie-consent";
 import "./cookie-privacy.css";
 
 export const CookieBanner = () => {
   const [consent, setConsent] = useState<CookieConsent | null>(() => getCookieConsent());
   const [settings, setSettings] = useState(false);
   const [preferences, setPreferences] = useState(false);
-  const [remembered, setRemembered] = useState(true);
-  const [temporaryChoice, setTemporaryChoice] = useState(false);
+  const [persistence, setPersistence] = useState<ConsentPersistence>("persistent");
   const [message, setMessage] = useState("");
   const previousFocus = useRef<HTMLElement | null>(null);
   const manageButton = useRef<HTMLButtonElement>(null);
@@ -25,9 +24,9 @@ export const CookieBanner = () => {
       setSettings(true);
     };
     const storage = (e: StorageEvent) => {
-      if (e.key === CONSENT_KEY || e.key === null) { setTemporaryChoice(false); sync(); }
+      if (e.key === CONSENT_KEY || e.key === null) sync();
     };
-    const onFocus = () => { if (!temporaryChoice) sync(); };
+    const onFocus = () => sync();
     window.addEventListener(CONSENT_CHANGED, sync);
     window.addEventListener(OPEN_COOKIE_SETTINGS, open);
     window.addEventListener("storage", storage);
@@ -41,22 +40,21 @@ export const CookieBanner = () => {
       window.removeEventListener("focus", onFocus);
       window.clearInterval(timer);
     };
-  }, [temporaryChoice]);
+  }, []);
 
   function choose(allowPreferences: boolean) {
-    const persisted = setCookieConsent(allowPreferences);
-    setRemembered(persisted);
-    setTemporaryChoice(!persisted);
+    const saved = setCookieConsent(allowPreferences);
+    setPersistence(saved);
     setConsent(getCookieConsent());
     setSettings(false);
-    setMessage(persisted ? "Cookie preferences saved." : "Your choice applies for this visit. Browser storage is unavailable.");
+    setMessage(saved === "persistent" ? "Cookie preferences saved." : saved === "session" ? "Your choice is saved for this browser session." : "Your choice applies to this visit because browser storage is unavailable.");
   }
   function openSettings() {
     previousFocus.current = manageButton.current;
     setPreferences(consent?.preferences === true);
     setSettings(true);
   }
-  const showBanner = !settings && !consent && !temporaryChoice;
+  const showBanner = !settings && !consent;
 
   return <>
     <div className="sr-only" role="status" aria-live="polite">{message}</div>
@@ -115,7 +113,7 @@ export const CookieBanner = () => {
         </div>
         <div className="vm-cookie-dialog-foot">
           <p>Your choice is remembered for {CONSENT_DAYS} days where browser storage is available. <Link className="vm-cookie-text-link" onClick={() => setSettings(false)} to="/cookies">Read the Cookie Policy.</Link></p>
-          {!remembered && <p role="status">Your browser could not save the previous choice. Preferences apply to this visit only.</p>}
+          {persistence !== "persistent" && <p role="status">{persistence === "session" ? "Your previous choice is saved for this browser session." : "Your browser could not save the previous choice. Preferences apply to this visit only."}</p>}
           <div className="vm-cookie-action-row">
             <button type="button" className="vm-cookie-button" onClick={() => choose(false)}>Reject optional</button>
             <button type="button" className="vm-cookie-button" onClick={() => choose(true)}>Accept all</button>

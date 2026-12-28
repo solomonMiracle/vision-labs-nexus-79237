@@ -23,7 +23,7 @@ export function EvidenceStory({ detail = false }: { detail?: boolean }) {
             {[
               ["Research question", "How can sensor-driven models improve reliability, monitoring and engineering decisions?"],
               ["Our role", "VizionMinds R&D: digital twin platform architecture and prototype development."],
-              ["Current status", "Phone-link software testing reported; the physical device trial is pending."],
+              ["Current status", "Prototype development and software validation; physical system validation is pending."],
               ["Next milestone", "Connect physical sensors, record telemetry and validate stale-data detection."],
             ].map(([label,value])=><div key={label} className="border-t border-border/50 pt-3"><dt className="text-primary text-xs font-mono uppercase tracking-wider mb-2">{label}</dt><dd className="text-foreground/75 leading-relaxed">{value}</dd></div>)}
           </dl>
@@ -65,6 +65,7 @@ export function ImpactStories({ detail = false }: { detail?: boolean }) {
         <h3 className="font-display text-xl md:text-2xl font-medium">{card.name}</h3>
         <p className="text-sm text-foreground/75 leading-relaxed">{card.text}</p>
         {card.targets && <div className="grid grid-cols-2 gap-5 w-full pt-2"><div><p className="font-display text-xl text-primary">250</p><p className="text-xs text-muted-foreground">Students targeted</p></div><div><p className="font-display text-xl text-primary">30</p><p className="text-xs text-muted-foreground">Teams targeted</p></div><p className="col-span-2 text-[11px] text-muted-foreground">Planned targets, not outcomes achieved.</p></div>}
+        {card.targets && <a href="#africa-innovation" className="inline-flex items-center gap-2 text-xs text-primary hover:text-foreground">Explore enterprise &amp; innovation in Africa <ArrowRight size={14}/></a>}
         {card.href && <a href={card.href} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-2 text-xs text-primary hover:text-foreground">{card.link} <ArrowUpRight size={14}/></a>}
       </article>)}
     </div>}

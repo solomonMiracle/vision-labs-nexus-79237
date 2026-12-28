@@ -14,14 +14,14 @@ const footerSections = [
   {label:"Policies",links:[["Cookie policy","/cookies"],["Carbon Reduction Plan","/carbon-reduction-plan"]]},
 ];
 
-export function Footer({ compact = false }: { compact?: boolean } = {}) {
+export function Footer({ compact = false, hideInvitation = false }: { compact?: boolean; hideInvitation?: boolean } = {}) {
   const year = new Date().getFullYear();
   return <footer className={"vm-professional-footer"+(compact?" vm-footer-compact":"")}>
     <div className="vm-footer-container">
-      <div className="vm-footer-invitation">
+      {!hideInvitation && <div className="vm-footer-invitation">
         <div><h2>Let’s build what comes next.</h2><p>Research partnerships, engineering projects and technology pilots.</p></div>
         <Link to="/contact" className="vm-footer-cta">Start a conversation</Link>
-      </div>
+      </div>}
       <div className="vm-footer-directory">
         <div className="vm-footer-about">
           <Link to="/" aria-label="VizionMinds Technology Group home"><img src="/vizionminds-brand-dark.webp" width={260} height={81} alt="VizionMinds Technology Group"/></Link>
